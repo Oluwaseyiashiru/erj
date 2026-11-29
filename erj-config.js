@@ -155,8 +155,8 @@
       },
 
       figures: {
-        trained: '446+',
-        placed: '382+',
+        trained: '462+',
+        placed: '370+',
         cohortsCompleted: 12
       },
 
