@@ -34,7 +34,7 @@
                 { label: 'Proof It Works', href: 'index.html#tobi' },
                 { label: 'The Five Parts', href: 'index.html#pledge' },
                 { label: 'Live Remote Jobs', href: 'index.html#jobs-live' },
-                { label: 'Join Cohort 13', href: 'index.html#enrol' }
+                { label: 'Join Cohort 14', href: 'index.html#enrol' }
             ]
         },
         {
