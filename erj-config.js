@@ -57,8 +57,8 @@
       blogReact: 'Hello ERJ \u2014 I just read "{title}" on the blog.\n\nMy reaction: {reaction}\n\n{url}',
       blogComment: 'BLOG COMMENT\n\nPost: {title}\n{url}\n\nMy comment: {comment}\n\nName (optional):',
       capacity: 'Hello ERJ \u2014 I would like one of the placement engagements. Are there still places open this month?',
-      /* Career Development \u2014 Self-Study (register.html#careerdev). {track} is the buyer's choice. */
-      careerdev: 'CAREER DEVELOPMENT \u2014 SELF-STUDY\n\nTrack: {track}\nFull name:\nEmail:\nTarget role:\n\nI am paying by transfer to Business Play Ltd and will send the receipt here. Please issue my access code for The Mentorine School once payment is verified.',
+      /* Mentorine Year Partner (register.html#careerdev): a question before buying. Payment is on Mentorine's Paystack page. */
+      careerdev: 'Hello ERJ \u2014 I am looking at the Mentorine Year Partner (every course at The Mentorine School for a year) and I have a question first:\n\n',
       /* Foundation participants claiming the included access (dashboard.html). No payment is asked for. */
       /* Affiliate ambassador enquiries (home, testimonials, jobs pages): data-wa-msg="ambassador". */
       ambassador: 'AMBASSADOR\n\nHello ERJ \u2014 I would like to become an Everything Remote Job ambassador. Please tell me what it involves, how ambassadors are rewarded and how to get started.\n\nFull name:\nWhere I would share ERJ (WhatsApp groups, LinkedIn, school, church, community):\nRoughly how many people I reach:',
@@ -71,7 +71,7 @@
       jobHunterAsk: 'Hello ERJ \u2014 I am looking at The Job Hunter and I have a question first:\n\n',
       /* Foundation Training page: a question before enrolling. */
       ftAsk: 'Hello ERJ \u2014 I am looking at Foundation Training and I have a question before I enrol:\n\n',
-      careerdevIncluded: 'MENTORINE ACCESS\n\nI am enrolled in Foundation Training and I am ready for my included career-development access at The Mentorine School.\n\nFull name:\nEmail:\nTarget role:\nAssessment done: yes / not yet'
+      careerdevIncluded: 'MENTORINE ACCESS\n\nI am in Foundation Training and I need help activating my included 3-month Mentorine partnership.\n\nFull name:\nEmail:\nWhat happened:'
     },
 
     /* CV scan result (erj-capture.js): the next-step card shown under the score. Highest matching `min` wins.
@@ -106,8 +106,8 @@
         { min: 0, head: 'Do not guess where to start.',
           lead: 'Start from the ground up with a structured career track at The Mentorine School.',
           options: [
-            { label: 'Career Development \u2014 Self-Study', price: '\u20a650,000', cta: 'Start my career track', href: 'register.html#careerdev',
-              what: 'A guided track: a roadmap, courses and practical exercises in the field you choose, at your own pace.' }
+            { label: 'Mentorine Year Partner', price: '\u20a615,000', cta: 'Start my career track', href: 'register.html#careerdev',
+              what: 'Every course at The Mentorine School for a year: roadmaps, courses and practical exercises, at your own pace.' }
           ] }
       ]
     },
@@ -222,16 +222,17 @@
           href:'fromintenttooffer/', pay:'https://selar.com/from_intent_to_offer', badge:'New' },
         { id:'selflearn',  name:'The Self-Learn Pack',                 naira:35000,  unit:'one-time', part:'capacity',
           href:'selflearn/', pay:'https://selar.com/77v230274x' },
-        /* Delivered by the partner school (see `partners.mentorine`). Paid to
-           ERJ; the Registrar verifies payment and issues the Mentorine code.
-           No Paystack link yet, so it is paid by transfer and confirmed on the
-           official line — the same route as CV Fix. */
-        { id:'careerdev',  name:'Career Development — Self-Study',  naira:50000,  unit:'one-time', part:'capacity',
-          href:'register.html#careerdev', pay:'https://wa.me/2348032925957', badge:'New',
-          partner:'mentorine', accessDays:30,
-          /* The stated value of the Foundation bonus: the same ₦50,000 this
-             store charges for it. Never a strike-through on ERJ's own price. */
-          valueNaira:50000 },
+        /* Sold and delivered by the partner school (see `partners.mentorine`):
+           a Mentorine Year Partner, paid on Mentorine's own Paystack page.
+           Mentorine confirms the payment with Paystack and emails the access
+           code itself. Every course, 365 days. */
+        { id:'careerdev',  name:'Mentorine Year Partner',  naira:15000,  unit:'one-time', part:'capacity',
+          href:'register.html#careerdev', pay:'https://paystack.shop/pay/TMS-Quarterly', badge:'New',
+          partner:'mentorine', accessDays:365,
+          /* The stated value of the Foundation bonus: a 3-month Mentorine
+             partnership, which Mentorine sells for ₦5,000. Never a
+             strike-through on ERJ's own price. */
+          valueNaira:5000 },
         { id:'stage1',     name:'Stage 1 \u2014 Remote Mindset Blueprint',  naira:70000,  unit:'one-time', part:'capacity',
           href:'register.html#stage1', pay:'https://paystack.shop/pay/Stage1' },
         { id:'stage3',     name:'Stage 3 \u2014 Async Communication Mastery',naira:70000, unit:'one-time', part:'capacity',
@@ -263,10 +264,12 @@
           domain: 'thementorineschool.com',
           url: 'https://thementorineschool.com/',
           login: 'https://thementorineschool.com/login.html',
-          benefitDays: 30,
+          benefitDays: 90,
           clockStarts: 'activation',
           includedWith: ['foundation', 'dreamjob'],
-          scope: 'One self-study career track: its roadmap, available courses and practical exercises.'
+          /* Self-serve: name, email and the code from the ERJ dashboard. */
+          activate: 'https://thementorineschool.com/access.html?via=erj',
+          scope: 'A 3-month Mentorine partnership: every course, its roadmaps and practical exercises.'
         }
       },
 
