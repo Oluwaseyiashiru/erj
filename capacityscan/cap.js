@@ -386,9 +386,9 @@
       wrap.appendChild(el('p', 'csc-next-lead', 'A better CV will not fix this. Choose how you want to build it.'));
       var t = CD_TRACK.hasOwnProperty(r.fam.id) ? CD_TRACK[r.fam.id] : '';
       options = [
-        { label: 'Career Development \u2014 Self-Study', price: '\u20a650,000', cta: 'Start my career track',
+        { label: 'Mentorine Year Partner', price: '\u20a615,000', cta: 'Start my career track',
           href: '../register.html' + (t ? '?track=' + encodeURIComponent(t) : '') + '#careerdev',
-          what: 'A guided track at The Mentorine School' + (t ? ' (' + t + ')' : '') + ': a roadmap, courses and practical exercises, at your own pace.' }
+          what: 'Every course at The Mentorine School for a year' + (t ? ', including ' + t : '') + ': roadmaps, courses and practical exercises, at your own pace.' }
       ];
     }
     var cards = el('div', 'csc-nx');

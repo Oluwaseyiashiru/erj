@@ -94,10 +94,10 @@ Any page still advertising an open instalment window after that date is stale an
 | From Intent to Offer (book) | ₦15,000 | The whole method — eighteen chapters, six appendices, instant download |
 | The Job Hunter — One Hunt | ₦50,000 | Aim and Supply — up to 25 roles open to Nigeria scored against the CV, application packs for the top 3; ERJ prepares, the buyer submits |
 | The Job Hunter — Hunt Month | ₦120,000 | The same, weekly for 30 days, up to 20 packs; one payment, no auto-renew |
+| Mentorine Year Partner | ₦15,000 | Capacity — every course at The Mentorine School for 365 days; paid on Mentorine's Paystack, code emailed by Mentorine |
 | CV Fix — one CV, one field | ₦30,000 | Representation — the same work, done for you once |
 | The Self-Learn Pack — Stages 1–4 | ₦35,000 | Capacity and Representation |
 | The Interview Sprint | ₦40,000 | Conversion — two one-to-one sessions before a booked remote interview, test or trial task; paid by transfer, confirmed on WhatsApp |
-| Career Development — Self-Study | ₦50,000 | Capacity — one self-study career track at The Mentorine School, 30 days from activation |
 | Stage 1 — Remote Mindset Blueprint | ₦70,000 | Capacity |
 | Stage 3 — Async Communication Mastery | ₦70,000 | Capacity |
 | Stage 4 — Start Your Remote Career | ₦100,000 | Representation and Aim |
@@ -128,14 +128,15 @@ There are two routes:
 
 | Route | Payment | Delivery |
 |---|---|---|
-| Remote Job Foundation Training, Stages 1–4 | The Foundation fee; the benefit is included | ERJ training plus 30-day access to one self-study career track |
-| Career Development — Self-Study | ₦50,000, separately | The track the buyer chooses, through the learning portal at The Mentorine School |
+| Remote Job Foundation Training, Stages 1–4 | The Foundation fee; the benefit is included | ERJ training plus a 3-month Mentorine partnership (every course, ₦5,000 value) |
+| Mentorine Year Partner | ₦15,000, separately | Every course for a year, through the learning portal at The Mentorine School |
 
 - **Who gets the included benefit:** everyone who pays for Foundation Training, and Get Your Dream Job Offer buyers because that bundle contains Foundation Training. Single stages and the Self-Learn Pack do not include it.
 - **The assessment decides the use, not the eligibility.** A capacity gap gets assigned learning and practical work; sufficient capacity means ERJ prioritises the other gaps and the access stays available.
-- **Scope:** one self-study track with its roadmap, available courses and practical exercises. Live mentoring and certificates are not promised; list them only if that is decided.
-- **Clock:** 30 days from activation. The welcome email states the activation deadline; the portal shows the real expiry date.
-- **Flow:** product chosen → registration details (name, email, target role, track where applicable) → payment → Registrar verifies → unique access code tied to the person, track and duration → activation email (portal link, code, first task) → participant activates. Foundation participants are never asked for a second payment; ERJ assigns their track after assessment.
+- **Scope:** every course at The Mentorine School, with roadmaps and practical exercises. Live mentoring is not promised.
+- **Clock:** 3 months (90 days) from the participant's first activation; the Mentorine dashboard shows the days left.
+- **Flow (Foundation benefit):** the participant goes to thementorineschool.com/access.html?via=erj and enters their name, email and the access code from their ERJ dashboard (ERJM-CORE-… / ERJM-FULL-…). Mentorine checks it with `erj-passcode.js` and records it. No second payment, no Registrar step.
+- **Flow (Year Partner):** paid on Mentorine's Paystack page; Mentorine confirms with Paystack and emails the access code.
 - **Ownership:** ERJ owns Foundation enrolment, the assessment and next steps. The Mentorine School owns track access and materials. Both keep one shared record of payment verification, assigned track, code issue, activation and expiry.
 - **Distinct from the Self-Learn Pack:** Career Development builds the skills of the role; Self-Learn teaches ERJ's remote-job process.
 - **Where it appears:** the Foundation Training page (`#careerdev`, beside pricing, with its FAQ), the store card (`register.html#careerdev`, with the track picker; the card's choice travels into the basket and the WhatsApp confirmation), "How payment works", the participant dashboard, the home FAQ, the comparison page, and the Capacity Audit's below-threshold result where a matching track exists.
