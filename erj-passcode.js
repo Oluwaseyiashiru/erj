@@ -162,6 +162,20 @@
     return COHORTS[COHORTS.length - 1];
   }
 
+  /* The cohort a participant with no saved cohort belongs to: the one that is
+     RUNNING (its enrolment has closed and its last class day has not passed),
+     so students stay in their cohort until it ends. Only between cohorts does
+     it return the one now enrolling. Not for naming what the site is selling:
+     that is nextCohort(). */
+  function studentCohort(date) {
+    var now = (date ? new Date(date) : new Date()), run = null;
+    for (var i = 0; i < COHORTS.length; i++) {
+      var c = COHORTS[i], gate = c.closes ? new Date(c.closes) : startsAt(c);
+      if (gate <= now && now <= new Date(c.ends + 'T23:59:59+01:00')) run = c;
+    }
+    return run || nextCohort(date);
+  }
+
   /* ═════════════════════════════════════════════════════════════════
      CV ENGINE PASS  ·  ERJCV-<YYMM>-<SSSSSS><CC>
      ═════════════════════════════════════════════════════════════════
@@ -447,6 +461,7 @@
     codeFor: codeFor,
     currentCohort: currentCohort,
     nextCohort: nextCohort,
+    studentCohort: studentCohort,
     cohorts: COHORTS.slice(),
     cohortByNumber: cohortByNumber,
     validate: validate,

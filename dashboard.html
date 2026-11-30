@@ -939,21 +939,18 @@ html[data-theme="day"] .erj-mark-day{display:inline-block!important;}</style>
 <link href="/favicon-96.png" rel="icon" sizes="96x96" type="image/png"/>
 <link href="/appletouchicon.png" rel="apple-touch-icon"/>
 <script>
-/* The cohort a new registration belongs to. Reads erj-passcode.js rather than
-   hard-coding a number, so this never goes stale again: nextCohort() is the one
-   still enrolling, currentCohort() the one actually running. */
-/* The cohort a NEW registration joins is the one still ENROLLING, which is
-   nextCohort() — not currentCohort(). On 11 Sep 2026 currentCohort() is 10
-   (running to 27 Sep) while registrations being taken are for 11, so using
-   currentCohort() here would label every new student with the cohort that is
-   already closed. An existing student is never labelled from this function:
-   their own session.cohort wins, and this is only the fallback. */
+/* The cohort a participant belongs to when none is saved on their account.
+   Reads erj-passcode.js rather than hard-coding a number. studentCohort() is
+   the cohort that is RUNNING (enrolment closed, classes not yet over), so a
+   student stays in their cohort until it ends; only between cohorts does it
+   give the one now enrolling. An existing student is never labelled from this
+   function: their own session.cohort wins, and this is only the fallback. */
 function enrollingCohortLabel(){
   try{
-    var P = window.ERJPasscode; if(!P) return 'Cohort 11';
-    var c = P.nextCohort() || P.currentCohort();
-    return c ? 'Cohort ' + c.n : 'Cohort 11';
-  }catch(e){ return 'Cohort 11'; }
+    var P = window.ERJPasscode; if(!P) return 'Cohort 13';
+    var c = P.studentCohort ? P.studentCohort() : (P.nextCohort() || P.currentCohort());
+    return c ? 'Cohort ' + c.n : 'Cohort 13';
+  }catch(e){ return 'Cohort 13'; }
 }
 /* The cohort THIS student is in: what they registered under, falling back to
    the one currently enrolling for a brand-new account. */
@@ -1662,6 +1659,10 @@ function redeemCode() {
     return;
   }
 
+  if (r.cohort && !session.cohort) {
+    session.cohort = 'Cohort ' + r.cohort.n;
+    try { localStorage.setItem('rjm_session', JSON.stringify(session)); erjRememberAccount(); } catch (e) {}
+  }
   saveProgress();
   const where = r.cohort ? (' \u00b7 Cohort ' + r.cohort.n) : '';
   say('#7A8B5A', '\u2705 Access granted' + where + '. ' + r.stages.length +
@@ -2542,8 +2543,8 @@ window.addEventListener('offline', () => { document.body.classList.add('offline'
 })();
 </script>
 <!-- ===== /Unified Theme Control ===== -->
-<script defer="" src="erj-passcode.js?v=20261031a"></script>
-<script defer="" src="erj-config.js?v=20261130a"></script>
+<script defer="" src="erj-passcode.js?v=20261130a"></script>
+<script defer="" src="erj-config.js?v=20261130b"></script>
 <script defer="" src="erj-ascend.js?v=20261106a"></script>
 <script>
 /* The claim message lives in ERJ_CONFIG.messages.careerdevIncluded. */

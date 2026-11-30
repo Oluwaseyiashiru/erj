@@ -185,9 +185,9 @@
         opensDisplay:  'Mon 30 Nov',
         closesDisplay: 'Sun 3 Jan 2027 \u00b7 8:00 PM WAT',
         beginsDisplay: 'Mon 4 Jan 2027 \u00b7 8:00 PM WAT',
-        /* No instalment window is open for Cohort 14: the Cohort 13 window
-           closed Sun 22 Nov 2026. Add instalmentWindowCloses (YYYY-MM-DD) only
-           when a new window is announced. */
+        /* Cohort 14 instalment window (early bird): any amount holds a seat
+           until Sat 19 Dec 2026, 11:59 PM WAT. After that, full payment only. */
+        instalmentWindowCloses: '2026-12-19',
         instalmentHref: 'earlybird.html',
         instalmentNote: 'It changes the payment timing, not the price.',
         /* The cohorts after this one, already open for registration (people
