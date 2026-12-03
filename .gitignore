@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Claude Code: personal settings and working files of the installed plugins
+.claude/settings.local.json
+concepts_brief.md
+design_draft.md
+docs/designs/
