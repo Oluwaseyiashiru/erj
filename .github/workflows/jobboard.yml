@@ -59,7 +59,24 @@ jobs:
           JOBBOARD_SUMMARY: ${{ runner.temp }}/jobboard-summary.txt
         run: python3 jobboard.py daily
 
+      # A scheduled blog post goes live at midnight WAT. The sitemap workflow
+      # lists it, but GitHub starts scheduled runs late and sometimes skips
+      # them, and a post missing from the sitemap fails the validator below,
+      # which threw away this run's job updates. List it here first. Only the
+      # sitemap: the blog archive and alert feed stay with the sitemap
+      # workflow, which sends the new-post alerts.
+      - name: Keep the sitemap in step with the blog
+        run: python3 generate-sitemap.py
+
+      # Validation must never decide whether the day's jobs are saved: it
+      # also checks pages this workflow does not touch (the blog, the
+      # sitemap), and a failure there once discarded three days of job
+      # updates. So it reports here, the jobs are committed below, and the
+      # last step turns the run red if validation failed, so it still gets
+      # looked at.
       - name: Validate facts
+        id: validate
+        continue-on-error: true
         run: python3 validate-facts.py
 
       - name: Commit if anything changed
@@ -94,3 +111,9 @@ jobs:
           fi
           sleep 90
           python3 push-alerts.py jobs "$RUNNER_TEMP/jobs-feed-before.json" jobs/data/latest.json
+
+      - name: Report a failed validation
+        if: steps.validate.outcome == 'failure'
+        run: |
+          echo "::error::validate-facts.py failed. The job updates above were saved; fix what the validator reports."
+          exit 1

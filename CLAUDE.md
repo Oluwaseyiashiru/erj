@@ -248,6 +248,40 @@ are a convenience gate, not security.
 - Real access control would require a server; flag it rather than
   pretending to solve it client-side.
 
+## Claude Code tooling
+
+`.claude/settings.json` is committed (and public, like every file here, so it
+holds marketplace names only, never keys). It declares four marketplaces and
+enables four plugins for anyone who trusts the folder; accept the prompt once,
+or run `/plugin`. Update with `claude plugin marketplace update`.
+
+- **Ponytail** (`ponytail@ponytail`): the smallest change that works. It never
+  excuses skipping the validator, cache busting or the business rules above.
+  Its task board stays on the owner's machine (`~/.config/ponytail/`); leave
+  its webhook empty.
+- **Unslop** (`unslop@heydamir`): `/unslop` only when asked. The look is
+  Horizon and the brand tokens above: it may audit and propose, but must not
+  add fonts, colours or CDN dependencies. Playwright for its snapshots and
+  story video runs from a scratch folder, never `npm install` in this repo
+  (no package manager here).
+- **Elephant-Goldfish Model** (`egm@egm`): `/egm:egm-brainstorm`,
+  `/egm:egm-draft`, `/egm:egm-review <file>`, `/egm:egm-drift-report <dir>`,
+  for designs that span several pages (a store regrouping, a new product
+  line), not one-line fixes. `concepts_brief.md` and `design_draft.md` are
+  gitignored, and specs are not saved under `docs/designs/` (it would be
+  published).
+- **Claude Code Setup** (`claude-code-setup@claude-plugins-official`): ask
+  "recommend automations for this project". It is read-only; whatever is
+  chosen goes into `.claude/`.
+- **Agent Reach** is a command-line tool, not a plugin, so it is installed on
+  the owner's machine, not by this repo: `uv tool install
+  https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip`
+  then `agent-reach setup` (never the PyPI package of the same name). Use it
+  to read job pages and login-walled sites (`agent-reach read <url>`). It
+  keeps everything in `~/.agent-reach/`, never in this repo. Logins and keys
+  are the owner's to give; never log in for them or write a key into a file.
+  The job board is still fed only through `jobboard.py`.
+
 ## Repo hygiene
 
 - Don't commit internal notes, patch logs, test reports or old versioned
