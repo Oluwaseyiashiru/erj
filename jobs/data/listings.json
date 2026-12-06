@@ -9875,6 +9875,60 @@
    "family": "Executive & Operations",
    "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
    "direct": true
+  },
+  {
+   "id": "c7798cea8f",
+   "title": "Senior DevOps Engineer, EMEA",
+   "company": "Keeper Security",
+   "region": "Anywhere in the World",
+   "type": "Full-Time",
+   "experience": "5+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "5+ years of experience in DevOps, Platform Engineering, Site Reliability Engineering, Infrastructure Engineering or a related role",
+    "Strong hands-on experience designing and operating cloud infrastructure in AWS",
+    "Strong experience with Terraform or similar infrastructure-as-code technologies",
+    "Experience building and maintaining CI/CD pipelines using GitHub Actions, Jenkins, GitLab CI or similar platforms"
+   ],
+   "apply": "https://weworkremotely.com/remote-jobs/keeper-security-senior-devops-engineer-emea?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "posted": "2026-12-06",
+   "deadline": null,
+   "checked": "2026-12-06",
+   "added": "2026-12-06",
+   "listed": "2026-12-06",
+   "source": "We Work Remotely",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Tech & IT",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria.",
+   "direct": false
+  },
+  {
+   "id": "bd962b4ea4",
+   "title": "Product Designer, Docs & Learning",
+   "company": "Tailscale",
+   "region": "Anywhere in the World",
+   "type": "Full-Time",
+   "experience": "5+ years",
+   "salary": "$146,000",
+   "bullets": [
+    "Front-end literacy (HTML/CSS) to collaborate effectively on implementation",
+    "Experience with static site generators (we use a custom Markdown setup)",
+    "Familiarity with networking or infrastructure concepts (VPNs, DNS, firewalls, routing)",
+    "Experience with AI-assisted design or content tools"
+   ],
+   "apply": "https://weworkremotely.com/remote-jobs/tailscale-product-designer-docs-learning-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
+   "posted": "2026-12-06",
+   "deadline": null,
+   "checked": "2026-12-06",
+   "added": "2026-12-06",
+   "listed": "2026-12-06",
+   "source": "We Work Remotely",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Marketing & Creative",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($146,000).",
+   "direct": false
   }
  ]
 }
