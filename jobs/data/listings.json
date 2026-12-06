@@ -68,7 +68,7 @@
     "Reliable access to a working webcam, microphone, and a stable Internet connection",
     "Experience conducting technical interviews is preferred (e.g., data structures, algorithms)"
    ],
-   "apply": "https://weworkremotely.com/remote-jobs/karat-software-engineer-interviewer",
+   "apply": "https://jobs.lever.co/toptal/14cdeac3-9087-4216-b223-0a7b293a7a22?lever-origin=applied&lever-source%5B%5D=We%20Work%20Remotely",
    "posted": "2026-11-06",
    "deadline": null,
    "checked": "2026-12-06",
@@ -79,7 +79,7 @@
    "ats_id": null,
    "family": "Tech & IT",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. Contract work: a fast way to earn a first remote reference.",
-   "direct": false
+   "direct": true
   },
   {
    "id": "f8c1892b03",
@@ -9928,6 +9928,31 @@
    "ats_id": null,
    "family": "Marketing & Creative",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($146,000).",
+   "direct": false
+  },
+  {
+   "id": "8294f353e1",
+   "title": "Product Manager, Identity",
+   "company": "Tailscale",
+   "region": "Anywhere in the World",
+   "type": "Full-Time",
+   "experience": "4–7 years",
+   "salary": "$177,000",
+   "bullets": [
+    "Authentication",
+    "Authorization: Defining how roles, groups, and attributes translate into granular network access policies"
+   ],
+   "apply": "https://weworkremotely.com/remote-jobs/tailscale-product-manager-identity-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs",
+   "posted": "2026-12-06",
+   "deadline": null,
+   "checked": "2026-12-06",
+   "added": "2026-12-06",
+   "listed": "2026-12-06",
+   "source": "We Work Remotely",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Data & Product",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($177,000).",
    "direct": false
   }
  ]
