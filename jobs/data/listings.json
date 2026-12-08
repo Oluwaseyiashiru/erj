@@ -1192,29 +1192,6 @@
    "direct": true
   },
   {
-   "title": "Grant Writer",
-   "company": "Goodstack",
-   "region": "Global incl. Nigeria (contract)",
-   "type": "Not stated",
-   "experience": "See posting",
-   "salary": "Not listed",
-   "bullets": [
-    "Write grant applications for nonprofits"
-   ],
-   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
-   "apply": "https://jobs.ashbyhq.com/goodstack/138b3045-d991-45bb-8433-1f9727241f0a",
-   "family": "Marketing & Creative",
-   "posted": "2026-11-14",
-   "deadline": null,
-   "checked": "2026-12-08",
-   "listed": "2026-11-14",
-   "source": "Ashby",
-   "origin": "sheet",
-   "id": "2155ecc164",
-   "added": "2026-11-14",
-   "direct": true
-  },
-  {
    "title": "AI Trainers Network - Hausa",
    "company": "Welocalize (Welo Data)",
    "region": "Nigeria / Remote, Worldwide",
@@ -8372,33 +8349,6 @@
    "direct": true
   },
   {
-   "id": "2a0dd351e4",
-   "title": "Quality Assurance Confirming Virtual Assistant",
-   "company": "20four7VA",
-   "region": "Worldwide",
-   "type": "Full-Time",
-   "experience": "Not stated",
-   "salary": "Undisclosed",
-   "bullets": [
-    "Strong attention to detail and commitment to accuracy and precision required",
-    "Excellent written and verbal communication skills required",
-    "Ability to adapt to changing priorities and handle multiple tasks simultaneously required",
-    "Ability to work independently and research answers to questions required"
-   ],
-   "apply": "https://20four7va.breezy.hr/p/2117f1df0ec5-j-cpt-11838-quality-assurance-confirming-virtual-assistant",
-   "posted": "2026-12-03",
-   "deadline": null,
-   "checked": "2026-12-08",
-   "added": "2026-12-04",
-   "listed": "2026-12-04",
-   "source": "Breezy",
-   "origin": "feed",
-   "ats_id": "2117f1df0ec5",
-   "family": "Virtual Assistant & Admin",
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
    "id": "23ec6787c6",
    "title": "Sales Development Representative - Digital Marketing Services",
    "company": "Huzzle",
@@ -9300,29 +9250,6 @@
    "direct": true
   },
   {
-   "title": "Performance Marketing Manager",
-   "company": "Stranger Soccer",
-   "region": "Remote · Nigeria (Workable listing)",
-   "type": "Not stated",
-   "experience": "See posting",
-   "salary": "See posting",
-   "bullets": [
-    "See posting"
-   ],
-   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
-   "apply": "https://jobs.workable.com/view/kJgNeNjpEpLXnHvo7MvM35/remote-performance-marketing-manager-in-nigeria-at-stranger-soccer",
-   "family": "Marketing & Creative",
-   "posted": "2026-12-04",
-   "deadline": null,
-   "checked": "2026-12-08",
-   "listed": "2026-12-07",
-   "source": "Workable",
-   "origin": "sheet",
-   "id": "010ec5364a",
-   "added": "2026-12-07",
-   "direct": true
-  },
-  {
    "title": "Head of Sales HeyBrain - Africa",
    "company": "ChainGPT",
    "region": "Remote · Nigeria (Workable listing)",
@@ -9828,6 +9755,33 @@
    "family": "Tech & IT",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency (£112,970).",
    "direct": false
+  },
+  {
+   "id": "d5b6bec505",
+   "title": "Security Operations Engineer",
+   "company": "Trust Wallet",
+   "region": "Remote - Global",
+   "type": "Full-Time",
+   "experience": "5+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "5+ years in offensive security, penetration testing or red teaming, with hands-on work across mobile, web and cloud",
+    "A track record of finding and exploiting real vulnerabilities, shown through CVEs, bug bounty results",
+    "Deep knowledge of mobile app security on iOS and Android, including reverse engineering, runtime instrumentation (for example Frida)",
+    "Strong skills in testing web apps, APIs and browser extensions, covering the OWASP Top 10 and beyond"
+   ],
+   "apply": "https://jobs.ashbyhq.com/trust-wallet/88fa5fae-9333-49b1-93b5-a18a440bef4d",
+   "posted": "2026-12-08",
+   "deadline": null,
+   "checked": "2026-12-08",
+   "added": "2026-12-08",
+   "listed": "2026-12-08",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "88fa5fae-9333-49b1-93b5-a18a440bef4d",
+   "family": "Executive & Operations",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
+   "direct": true
   }
  ]
 }
