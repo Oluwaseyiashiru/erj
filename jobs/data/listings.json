@@ -14,7 +14,7 @@
     "Online teaching experience preferred, but not necessary",
     "Fluency in English"
    ],
-   "apply": "https://weworkremotely.com/remote-jobs/university-of-the-people-adjunct-instructor-multiple-disciplines",
+   "apply": "https://jobs.lever.co/toptal/14cdeac3-9087-4216-b223-0a7b293a7a22?lever-origin=applied&lever-source%5B%5D=We%20Work%20Remotely",
    "posted": "2026-11-11",
    "deadline": null,
    "checked": "2026-12-11",
@@ -25,7 +25,7 @@
    "ats_id": null,
    "family": "Tutoring & Teaching",
    "why": "Open across Africa, Nigeria included, and pays in foreign currency (USD 250). Contract work: a fast way to earn a first remote reference.",
-   "direct": false
+   "direct": true
   },
   {
    "id": "71e3e9667a",
@@ -68,7 +68,7 @@
     "Advanced English: you discuss business tasks, explain your decisions, raise issues early, and present yourself",
     "You work full-time remotely and deliver without supervision"
    ],
-   "apply": "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer",
+   "apply": "https://jobs.lever.co/toptal/14cdeac3-9087-4216-b223-0a7b293a7a22?lever-origin=applied&lever-source%5B%5D=We%20Work%20Remotely",
    "posted": "2026-11-11",
    "deadline": null,
    "checked": "2026-12-11",
@@ -79,7 +79,7 @@
    "ats_id": null,
    "family": "Tech & IT",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. Contract work: a fast way to earn a first remote reference.",
-   "direct": false
+   "direct": true
   },
   {
    "id": "9310014fc8",
@@ -5942,60 +5942,6 @@
    "direct": true
   },
   {
-   "id": "6bb3380d90",
-   "title": "Lead Generation & Outreach Virtual Assistant",
-   "company": "20four7VA",
-   "region": "Worldwide",
-   "type": "Part-Time",
-   "experience": "Not stated",
-   "salary": "Undisclosed",
-   "bullets": [
-    "Lead generation, outbound outreach, or appointment setting experience required",
-    "Excellent spoken and written English required",
-    "Strong AI tool experience (e.g., ChatGPT, Claude, Gemini) for research and outreach strongly preferred",
-    "Documented lead generation results strongly preferred"
-   ],
-   "apply": "https://20four7va.breezy.hr/p/0536e79405c9-cpt-11865-lead-generation-outreach-virtual-assistant",
-   "posted": "2026-12-01",
-   "deadline": null,
-   "checked": "2026-12-11",
-   "added": "2026-12-01",
-   "listed": "2026-12-01",
-   "source": "Breezy",
-   "origin": "feed",
-   "ats_id": "0536e79405c9",
-   "family": "Virtual Assistant & Admin",
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. Part-time, so it can sit beside a current job.",
-   "direct": true
-  },
-  {
-   "id": "c363ee79e9",
-   "title": "Social Media Specialist",
-   "company": "LauLau Offshore and Nearshore Staffing",
-   "region": "Worldwide",
-   "type": "Part-Time",
-   "experience": "3+ years",
-   "salary": "$7 / hour",
-   "bullets": [
-    "Minimum 3+ years of experience in content creation, podcast production, social media management",
-    "Proven experience in podcast production, including scripting, recording, audio/video editing, and content repurposing",
-    "Strong video editing skills, particularly for short-form social media content (portfolio required)",
-    "Experience developing and executing social media and content marketing strategies"
-   ],
-   "apply": "https://laulau.breezy.hr/p/c26fabb69f14-social-media-specialist",
-   "posted": "2026-12-01",
-   "deadline": null,
-   "checked": "2026-12-11",
-   "added": "2026-12-01",
-   "listed": "2026-12-01",
-   "source": "Breezy",
-   "origin": "feed",
-   "ats_id": "c26fabb69f14",
-   "family": "Marketing & Creative",
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($7 / hour). Part-time, so it can sit beside a current job.",
-   "direct": true
-  },
-  {
    "id": "2c40221756",
    "title": "Team Manager - Microsoft 365",
    "company": "Gigmo Solutions",
@@ -6395,33 +6341,6 @@
    "ats_id": "d0d03493-8266-4cbc-ae78-cef4195e171d",
    "family": "Tech & IT",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
-   "id": "df79bddc79",
-   "title": "Executive Assistant",
-   "company": "LauLau Offshore and Nearshore Staffing",
-   "region": "Worldwide",
-   "type": "Full-Time",
-   "experience": "5+ years",
-   "salary": "$11.50 / hour",
-   "bullets": [
-    "Minimum 5 years of professional experience as an Executive Assistant, Personal Assistant, Administrative Manager",
-    "Minimum 2 years of experience supporting U.S.-based executives, business owners, or professional services firms",
-    "Strong experience managing complex calendars, inboxes, travel, meetings, and competing priorities",
-    "Excellent written and verbal English communication skills"
-   ],
-   "apply": "https://laulau.breezy.hr/p/6bc0f5fa8dc7-executive-assistant",
-   "posted": "2026-12-01",
-   "deadline": null,
-   "checked": "2026-12-11",
-   "added": "2026-12-02",
-   "listed": "2026-12-02",
-   "source": "Breezy",
-   "origin": "feed",
-   "ats_id": "6bc0f5fa8dc7",
-   "family": "Executive & Personal Assistant",
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($11.50 / hour). You apply directly on the employer's own page.",
    "direct": true
   },
   {
@@ -10245,6 +10164,87 @@
    "ats_id": "4762906005",
    "family": "Executive & Operations",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
+   "direct": true
+  },
+  {
+   "id": "c955e503cf",
+   "title": "Senior Software Engineer, Core Service Interfaces",
+   "company": "Okta",
+   "region": "Anywhere in the World",
+   "type": "Full-Time",
+   "experience": "5+ years",
+   "salary": "$140,000",
+   "bullets": [
+    "5+ years of experience in a software engineering role",
+    "Excellent communication skills",
+    "A passion for working on systems that are highly reliable, scalable, and secure",
+    "Interested in designing, analyzing, and troubleshooting large-scale distributed systems"
+   ],
+   "apply": "https://docs.google.com/forms/d/1EfiEYZrIyhA2X4Fijk0R3RKYOzNoS3wtvyM4nhbZnXE/edit",
+   "posted": "2026-12-11",
+   "deadline": null,
+   "checked": "2026-12-11",
+   "added": "2026-12-11",
+   "listed": "2026-12-11",
+   "source": "We Work Remotely",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Tech & IT",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($140,000).",
+   "direct": false
+  },
+  {
+   "id": "6a0ce17cbe",
+   "title": "Partnerships Inbound Specialist",
+   "company": "Jobgether partner",
+   "region": "Nigeria",
+   "type": "Part-Time",
+   "experience": "Not stated",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Inbound Partnerships Management",
+    "AI Triage Oversight",
+    "Ambassador Identification and Onboarding",
+    "Issue Resolution and Escalation"
+   ],
+   "apply": "https://jobs.lever.co/jobgether/c2b00271-b7ad-409d-b3a0-8e94d4a361d3",
+   "posted": "2026-12-11",
+   "deadline": null,
+   "checked": "2026-12-11",
+   "added": "2026-12-11",
+   "listed": "2026-12-11",
+   "source": "Lever",
+   "origin": "feed",
+   "ats_id": "c2b00271-b7ad-409d-b3a0-8e94d4a361d3",
+   "family": "Sales & Accounts",
+   "why": "Open to candidates in Nigeria by name. Part-time, so it can sit beside a current job.",
+   "direct": true
+  },
+  {
+   "id": "1486ae4547",
+   "title": "AI Implementation & Transformation Specialist",
+   "company": "Scale Army",
+   "region": "Egypt / Argentina / Nigeria",
+   "type": "Contract",
+   "experience": "4+ years",
+   "salary": "$1.8K – $2.3K per month",
+   "bullets": [
+    "Ability to work with APIs, webhooks, system integrations, and structured data",
+    "Ability to translate business needs into clear technical requirements and implementation plans",
+    "Strategic mindset combined with a hands-on, execution-oriented approach",
+    "Ability to move from identifying business problems to launching practical solutions"
+   ],
+   "apply": "https://jobs.ashbyhq.com/Scale%20Army%20Careers/640f8021-d913-44c8-a937-e0965c1c2990",
+   "posted": "2026-12-11",
+   "deadline": null,
+   "checked": "2026-12-11",
+   "added": "2026-12-11",
+   "listed": "2026-12-11",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "640f8021-d913-44c8-a937-e0965c1c2990",
+   "family": "Executive & Operations",
+   "why": "Open to candidates in Nigeria by name, and pays in foreign currency ($1.8K – $2.3K per month). Contract work: a fast way to earn a first remote reference.",
    "direct": true
   }
  ]
