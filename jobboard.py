@@ -624,11 +624,21 @@ def not_english(*parts):
     return len(words) >= 30 and sum(w in EN_WORDS for w in words) / len(words) < 0.04
 
 
+PHYSICAL_TITLE = re.compile(
+    r"\bbranch (experience |operations |service )?(manager|officer|supervisor|lead)\b|resident internal control|"
+    r"\bteller\b|\bcashier\b|\b(pos|repair|field) technician\b|\bfield (sales|verification|operations) (officer|lead|agent)\b|"
+    r"\bstate inventory officer\b|\bregional security officer\b", re.I)
+
+
 def office_role(location, title, desc=""):
     """Company boards in Nigeria post office and field roles beside remote ones
     (e.g. "Kano, Nigeria / Headquarters"). A role named to one place, with no
     remote wording in its location, title or description, is an office role."""
     loc = clean(location).lower()
+    # Some boards label every Nigerian role "Remote, Nigeria", even branch and field
+    # jobs that are plainly done in person. The title gives those away.
+    if PHYSICAL_TITLE.search(clean(title)):
+        return True
     if re.search(r"remote|anywhere|worldwide|global|telecommut|online|work from home", loc + " " + clean(title).lower()):
         return False
     if loc.count("/") + loc.count(";") + loc.count(",") > 2 and not re.search(r"headquart|headquat|office", loc):
