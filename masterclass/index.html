@@ -199,6 +199,20 @@
   .lp-ask{margin-top:1.4rem;color:var(--ink-soft);}
   .lp-ask a{color:var(--accent);font-weight:700;text-decoration:none;}
   @media(prefers-reduced-motion:reduce){.lp-bc,.lp-wc,.lp-step{transition:none;transform:none!important;}.lp-face-in{animation:none;}}
+  /* ── Book a 15-minute call + chat now ── */
+  .bk-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.2rem;margin-top:1.6rem;align-items:start;}
+  .bk-cal{border:1px solid var(--card-line);border-radius:24px;background:var(--card);overflow:hidden;}
+  .bk-cal iframe{display:block;width:100%;height:640px;border:0;background:transparent;}
+  .bk-alt{margin:0;padding:.8rem 1.1rem;border-top:1px solid var(--card-line);font-size:.82rem;color:var(--ink-faint);}
+  .bk-alt a,.bk-note a{color:var(--accent);font-weight:700;text-decoration:none;}
+  .bk-now{border:1px solid var(--accent);border-radius:24px;background:var(--card);padding:clamp(1.3rem,3vw,1.8rem);}
+  .bk-now h3{font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--ink);line-height:1.2;margin:.6rem 0 .6rem;}
+  .bk-now p{font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:0 0 1.1rem;}
+  .bk-now .btn-yes{width:100%;justify-content:center;}
+  .bk-note{margin:1rem 0 0!important;font-size:.8rem!important;color:var(--ink-faint)!important;}
+  .bk-how{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:.45rem;font-size:.86rem;color:var(--ink-soft);}
+  .bk-how b{color:var(--ink);}
+  @media(max-width:860px){.bk-grid{grid-template-columns:1fr;}.bk-cal iframe{height:700px;}}
 </style>
 <meta content="en_NG" property="og:locale"/>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/>
@@ -229,6 +243,7 @@
   {label:'How it works',href:'#how'},
   {label:'Who it is for',href:'#who'},
   {label:'Your host',href:'#host'},
+  {label:'Book 15 minutes',href:'#book'},
   {label:'Register',href:'#reserve'},
   {label:'Questions',href:'#questions'}
 ]};</script>
@@ -242,7 +257,7 @@
 <p class="lede">Every Saturday, live on Zoom, <b>we go through it with you, line by line,</b> and show you where you stand for a remote job, and the one thing to fix first. No job advert needed.</p>
 <div class="hero-cta">
 <a class="btn-primary-ui btn-yes" href="#reserve"><span>Save my place</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
-<a class="btn-more btn-secondary-ui" href="#how"><span>How it works</span><span class="arrow-wrap"><span class="arrow is-down">↓</span></span></a>
+<a class="btn-more btn-secondary-ui" href="#book"><span>Can&rsquo;t make Saturday? Book 15 minutes</span><span class="arrow-wrap"><span class="arrow is-down">↓</span></span></a>
 </div>
 </div>
 <figure class="lp-face"><div class="lp-face-in">
@@ -357,6 +372,30 @@
 </div>
 </section>
 
+<!-- BOOK A 15-MINUTE CALL -->
+<section class="section-line wrap" id="book">
+<p class="section-label"><span class="mark"></span> Can&rsquo;t make Saturday?</p>
+<h2>Book 15 minutes with me. <span>Any day but Saturday, at a time that suits you.</span></h2>
+<p class="section-sub lp-sub">Pick any free 15-minute slot, Monday to Friday or Sunday, between 8:00 AM and 5:30 PM WAT. I call you on WhatsApp at that time, so leave the WhatsApp number you use and have your CV open.</p>
+<div class="bk-grid">
+<div class="bk-cal reveal">
+<iframe src="https://cal.com/erj-official-aiccdf/remote-job-launchpad-cv-review?embed=true" title="Book a 15-minute call with Oluwaseyi Ashiru" loading="lazy" allow="clipboard-write"></iframe>
+<p class="bk-alt">Booking box not showing? <a href="https://cal.com/erj-official-aiccdf/remote-job-launchpad-cv-review" rel="noopener" target="_blank">Open the booking page →</a></p>
+</div>
+<aside class="bk-now reveal">
+<span class="lp-bc-tag">Free right now?</span>
+<h3>Chat with me now</h3>
+<p>Skip the booking and message me on WhatsApp. Say you are from the Launchpad page, and send your CV when I reply.</p>
+<ul class="bk-how">
+<li><b>Booked a slot?</b> I call you on WhatsApp at that time.</li>
+<li><b>Free now?</b> Tap below and we can talk straight away.</li>
+</ul>
+<a class="btn-primary-ui btn-yes" href="https://wa.me/2347033134979?text=Hi%2C%20I%27m%20from%20the%20Launchpad%20page.%20Are%20you%20free%20for%20a%20quick%20chat%20about%20my%20CV%3F" rel="noopener" target="_blank"><span>Chat with me now</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
+<p class="bk-note">I reply between 8:00 AM and 5:30 PM WAT.</p>
+</aside>
+</div>
+</section>
+
 <!-- REGISTER -->
 <section class="section-line wrap" id="reserve">
 <div class="cta-panel reveal">
@@ -395,7 +434,7 @@
 <details class="reveal"><summary><span>Do I need a job advert?</span><i aria-hidden="true"></i></summary><p>No. Your CV is enough. If you have a role you would apply for, bring it and we check the fit. If you do not, the job board is where we point you.</p></details>
 <details class="reveal"><summary><span>What does it cost?</span><i aria-hidden="true"></i></summary><p>Nothing. You register on Zoom, and that is all.</p></details>
 <details class="reveal"><summary><span>Will my CV be shown to everyone?</span><i aria-hidden="true"></i></summary><p>Only if you agree on the day. If you would rather it was not on the screen, say so and we go through it with you without showing it.</p></details>
-<details class="reveal"><summary><span>What if I cannot come this Saturday?</span><i aria-hidden="true"></i></summary><p>It runs every Saturday at 4:00 PM WAT. Come the Saturday that works for you.</p></details>
+<details class="reveal"><summary><span>What if I cannot come this Saturday?</span><i aria-hidden="true"></i></summary><p>It runs every Saturday at 4:00 PM WAT, so come the Saturday that works for you. Or <a href="#book">book a 15-minute call</a> on any other day, between 8:00 AM and 5:30 PM WAT.</p></details>
 <details class="reveal"><summary><span>What happens after?</span><i aria-hidden="true"></i></summary><p>Nothing else is required. If one paid ERJ door is the right one for you, we say which, and its limit. If not, we tell you that too. Come back next Saturday with the fix done.</p></details>
 </div>
 <p class="lp-ask">Another question? <a href="https://wa.me/2348032925957" rel="noopener" target="_blank">Ask us on WhatsApp →</a></p>

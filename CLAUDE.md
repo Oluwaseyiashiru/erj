@@ -53,7 +53,9 @@ exempt from price and cohort checks; `blog.html`, `testimonials.html` and
 - **Five-Finger Model**, always five parts in this order: Capacity, Supply,
   Representation, Aim, Conversion. Never list the model without Capacity.
 - **One phone number**: the official line in `canon.lines`. The founder's
-  personal number must never appear in any file.
+  personal number must never appear in any file, with one exception the
+  founder chose: the "Chat with me now" button on `masterclass/index.html`
+  (listed in `FOUNDER_LINE_PAGES` in `validate-facts.py`). Add no other page.
 - Cold traffic goes to `starthere.html` / `diagnose/`, never straight to
   `register.html`.
 - No guaranteed placement, timeline or salary estimates. "Remote" is never

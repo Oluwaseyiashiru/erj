@@ -74,6 +74,12 @@ def is_job_board(path):
 # Any line carrying this marker is exempt from every check.
 ESCAPE = "canon-ok"
 
+# Pages where the founder's own WhatsApp line may appear (the founder's
+# choice, Dec 2026, for the "Chat with me now" button on /masterclass).
+# The number is read from canon.retired, never written here. Every other
+# page still allows only the official line.
+FOUNDER_LINE_PAGES = {"masterclass/index.html"}
+
 NAIRA = "\u20a6"
 RED, GREEN, YELL, DIM, OFF = "\033[31m", "\033[32m", "\033[33m", "\033[2m", "\033[0m"
 
@@ -147,6 +153,11 @@ def main():
     retired = [t for t in canon.get("retired", []) if t.strip()]
     official = canon["lines"]["official"]
     corpus = list(files())
+    founder_lines = {re.sub(r"\D", "", t) for t in retired
+                     if re.fullmatch(r"234\d{10}", re.sub(r"\D", "", t))}
+
+    def founder_term(path, term):
+        return path in FOUNDER_LINE_PAGES and re.sub(r"\D", "", term) in founder_lines
 
     # ── 1. retired terms ────────────────────────────────────────────────
     for path, raw in corpus:
@@ -154,6 +165,8 @@ def main():
             continue
         body = strip_comments(raw)
         for term in retired:
+            if founder_term(path, term):
+                continue
             for line in body.splitlines():
                 if term.lower() in line.lower() and ESCAPE not in line:
                     (warn if is_archive(path) or is_job_board(path) else fail)(
@@ -165,7 +178,7 @@ def main():
         if path == DEFINITION:
             continue
         for found in set(re.findall(r"\b234\d{10}\b", raw)):
-            if found != official:
+            if found != official and not (path in FOUNDER_LINE_PAGES and found in founder_lines):
                 fail("phone", path, "%s is not the official line (%s)" % (found, official))
 
     # ── 3. no money figure outside canon ────────────────────────────────
