@@ -7870,29 +7870,6 @@
    "direct": true
   },
   {
-   "title": "Head of Payments & Digital Financial Services",
-   "company": "Genesis Analytics",
-   "region": "Remote · Nigeria (Workable listing)",
-   "type": "Not stated",
-   "experience": "See posting",
-   "salary": "See posting",
-   "bullets": [
-    "See posting"
-   ],
-   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
-   "apply": "https://jobs.workable.com/view/qY6hg56zZzbsV9g6G3aZKa/remote-head-of-payments-%26-digital-financial-services-in-nigeria-at-genesis-analytics",
-   "family": "Finance & Accounting",
-   "posted": "2026-11-24",
-   "deadline": null,
-   "checked": "2026-12-13",
-   "listed": "2026-12-07",
-   "source": "Workable",
-   "origin": "sheet",
-   "id": "6d3c068cde",
-   "added": "2026-12-07",
-   "direct": true
-  },
-  {
    "id": "a96a0d4c99",
    "title": "Product Manager, Workload Connectivity",
    "company": "Tailscale",
@@ -9759,6 +9736,33 @@
    "ats_id": null,
    "family": "Data & Product",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($227,000).",
+   "direct": false
+  },
+  {
+   "id": "70c6ec8703",
+   "title": "Senior Compensation Analyst",
+   "company": "Tailscale",
+   "region": "Anywhere in the World",
+   "type": "Full-Time",
+   "experience": "6+ years",
+   "salary": "$190,280",
+   "bullets": [
+    "Hands-on market benchmarking (Radford, Pave, Levels.fyi, or comparable), with judgment on when data fits the role",
+    "Experience running merit, promotion, and adjustment cycles end to end, including manager guidance and calibration",
+    "Offer and merit/promotion budget modeling; strong Excel/Sheets cost models that hold up under Finance scrutiny",
+    "Ability to turn data into recommendations for Finance and People leadership, with clear writing managers and employees trust"
+   ],
+   "apply": "https://weworkremotely.com/remote-jobs/tailscale-senior-compensation-analyst-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "posted": "2026-12-13",
+   "deadline": null,
+   "checked": "2026-12-13",
+   "added": "2026-12-13",
+   "listed": "2026-12-13",
+   "source": "We Work Remotely",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Data & Product",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($190,280).",
    "direct": false
   }
  ]
