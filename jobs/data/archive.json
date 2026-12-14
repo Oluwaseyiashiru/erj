@@ -28603,6 +28603,35 @@
    "direct": true,
    "closed": "2026-12-14",
    "closed_reason": "older than the board's age limit"
+  },
+  {
+   "id": "d5b6bec505",
+   "title": "Security Operations Engineer",
+   "company": "Trust Wallet",
+   "region": "Remote - Global",
+   "type": "Full-Time",
+   "experience": "5+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "5+ years in offensive security, penetration testing or red teaming, with hands-on work across mobile, web and cloud",
+    "A track record of finding and exploiting real vulnerabilities, shown through CVEs, bug bounty results",
+    "Deep knowledge of mobile app security on iOS and Android, including reverse engineering, runtime instrumentation (for example Frida)",
+    "Strong skills in testing web apps, APIs and browser extensions, covering the OWASP Top 10 and beyond"
+   ],
+   "apply": "https://jobs.ashbyhq.com/trust-wallet/88fa5fae-9333-49b1-93b5-a18a440bef4d",
+   "posted": "2026-12-08",
+   "deadline": null,
+   "checked": "2026-12-14",
+   "added": "2026-12-08",
+   "listed": "2026-12-08",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "88fa5fae-9333-49b1-93b5-a18a440bef4d",
+   "family": "Executive & Operations",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
+   "direct": true,
+   "closed": "2026-12-14",
+   "closed_reason": "employer page closed"
   }
  ]
 }
