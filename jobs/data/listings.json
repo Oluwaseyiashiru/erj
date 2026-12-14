@@ -7490,33 +7490,6 @@
    "direct": false
   },
   {
-   "id": "d7874e4731",
-   "title": "Senior Director, Total Rewards",
-   "company": "Jobgether partner",
-   "region": "Nigeria",
-   "type": "Full-Time",
-   "experience": "8–10 years",
-   "salary": "$7,000",
-   "bullets": [
-    "Lead operational excellence and continuous improvement initiatives, simplifying, standardizing",
-    "Manage regulatory monitoring, audits, reporting, documentation, risk assessments",
-    "Lead vendor strategy and operational relationships, overseeing performance reviews, service-level agreements, contractual obligations",
-    "Establish and maintain operational documentation, including standard operating procedures, playbooks, workflow diagrams"
-   ],
-   "apply": "https://jobs.lever.co/jobgether/8736809d-0022-490e-8d3a-4a830bc4bb0a",
-   "posted": "2026-12-07",
-   "deadline": null,
-   "checked": "2026-12-14",
-   "added": "2026-12-07",
-   "listed": "2026-12-07",
-   "source": "Lever",
-   "origin": "feed",
-   "ats_id": "8736809d-0022-490e-8d3a-4a830bc4bb0a",
-   "family": "Executive & Operations",
-   "why": "Open to candidates in Nigeria by name, and pays in foreign currency ($7,000). You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
    "id": "08029ce25d",
    "title": "Acquisition & Executive Operations Assistant Virtual Assistant",
    "company": "20four7VA",
@@ -9888,7 +9861,7 @@
    "family": "Customer Service & Success",
    "posted": null,
    "deadline": null,
-   "checked": null,
+   "checked": "2026-12-14",
    "listed": "2026-12-14",
    "source": "JazzHR",
    "origin": "sheet",
@@ -9911,7 +9884,7 @@
    "family": "Customer Service & Success",
    "posted": null,
    "deadline": null,
-   "checked": null,
+   "checked": "2026-12-14",
    "listed": "2026-12-14",
    "source": "JazzHR",
    "origin": "sheet",
@@ -9957,7 +9930,7 @@
    "family": "Executive & Operations",
    "posted": "2026-12-14",
    "deadline": null,
-   "checked": null,
+   "checked": "2026-12-14",
    "listed": "2026-12-14",
    "source": "Workable",
    "origin": "sheet",
@@ -10194,6 +10167,33 @@
    "id": "e2a8bb42d9",
    "added": "2026-12-14",
    "direct": false
+  },
+  {
+   "id": "b011318fe0",
+   "title": "Wholesale Account Manager and Customer Support Virtual Assistant",
+   "company": "20four7VA",
+   "region": "Worldwide",
+   "type": "Part-Time",
+   "experience": "Not stated",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Strong customer service and account management experience required",
+    "Excellent written and spoken English required",
+    "Experience managing a shared inbox and prioritizing inquiries required",
+    "Wholesale, B2B, or retail account management experience strongly preferred"
+   ],
+   "apply": "https://20four7va.breezy.hr/p/5ee891786beb-cpt-11903-wholesale-account-manager-and-customer-support-virtual-assistant",
+   "posted": "2026-12-14",
+   "deadline": null,
+   "checked": "2026-12-14",
+   "added": "2026-12-14",
+   "listed": "2026-12-14",
+   "source": "Breezy",
+   "origin": "feed",
+   "ats_id": "5ee891786beb",
+   "family": "Virtual Assistant & Admin",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. Part-time, so it can sit beside a current job.",
+   "direct": true
   }
  ]
 }
