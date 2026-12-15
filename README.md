@@ -61,6 +61,15 @@ The homepage remains the institutional ERJ ecosystem and leads with the main pro
 - **Cohort 14 begins:** Monday, 4 January 2027 · 8:00 PM WAT
 - **Foundation Training fee:** ₦250,000
 
+### Next: Cohort 15 (in `cohort.upcoming`)
+
+- **Early bird (instalment window) closes:** Sunday, 24 January 2027 · any amount holds a seat until then; full payment after
+- **Enrolment closes:** Sunday, 31 January 2027 · 8:00 PM WAT
+- **Cohort 15 begins:** Monday, 1 February 2027 · 8:00 PM WAT
+- **Fee:** ₦250,000 (unchanged)
+
+The blog carries 30 posts scheduled 25 December 2026 to 23 January 2027 that point to Cohort 14 until it closes, then to Cohort 15 and its early bird.
+
 The countdowns on the home page, the store and the Foundation Training page count down to 3 January 2027. When Cohort 14 closes, promote the next cohort in canon (`cohort.number`, or `cohort.upcoming` while it is still ahead) and update the pages that name it.
 
 New participant logins are labelled with the cohort still enrolling (`nextCohort()` in `erj-passcode.js`, which reads each cohort's `closes`). Existing participants keep the cohort they registered under.

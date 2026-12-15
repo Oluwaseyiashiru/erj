@@ -193,7 +193,16 @@
         /* The cohorts after this one, already open for registration (people
            may register forward). Pages may name them; validate-facts.py accepts
            their numbers alongside the current one. Remove a cohort once it is current. */
-        upcoming: []
+        upcoming: [
+          { number: 15,
+            /* Early bird (instalment window): any amount holds a seat until
+               Sun 24 Jan 2027; after that, full payment only. Same fee. */
+            instalmentWindowCloses: '2027-01-24',
+            closes:  '2027-01-31T20:00:00+01:00',
+            begins:  '2027-02-01T20:00:00+01:00',
+            closesDisplay: 'Sun 31 Jan 2027 \u00b7 8:00 PM WAT',
+            beginsDisplay: 'Mon 1 Feb 2027 \u00b7 8:00 PM WAT' }
+        ]
       },
 
       /* The store, cheapest first. `part` is the Five-Finger part the
