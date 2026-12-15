@@ -71,7 +71,11 @@
     { n: 12, starts: '2026-11-02', ends: '2026-11-29', closes: '2026-10-31T07:00:00+01:00', year: 2026, hm: 'CH', confirmed: true  },
     { n: 13, starts: '2026-11-30', ends: '2026-12-27', closes: '2026-11-29T20:00:00+01:00', year: 2026, hm: 'KI', confirmed: false },
     /* Cohort 14 begins Mon 4 Jan 2027 (enrolment closes Sun 3 Jan). */
-    { n: 14, starts: '2027-01-04', ends: '2027-01-31', closes: '2027-01-03T20:00:00+01:00', year: 2027, hm: 'TE', confirmed: false }
+    { n: 14, starts: '2027-01-04', ends: '2027-01-31', closes: '2027-01-03T20:00:00+01:00', year: 2027, hm: 'TE', confirmed: false },
+    /* Cohort 15 begins Mon 1 Feb 2027 (enrolment closes Sun 31 Jan). 1 Feb 2027
+       falls in Shevat (Shevat 5787 runs from about 9 Jan to 7 Feb 2027). New logins
+       stay labelled Cohort 14 until its registration closes on 3 Jan. */
+    { n: 15, starts: '2027-02-01', ends: '2027-02-28', closes: '2027-01-31T20:00:00+01:00', year: 2027, hm: 'SH', confirmed: false }
   ];
 
   /* Every cohort begins at 20:00 WAT on its start date — never at midnight.

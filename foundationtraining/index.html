@@ -1448,6 +1448,7 @@ html[data-theme="day"] .wc-tk{color:#AD350A;}
 <div class="iv-side">
 <div class="iv-co" data-ends="2027-01-03T20:00:00+01:00"><span class="fx-now-live"><i aria-hidden="true"></i>Registering now</span><b>Cohort 14 · begins Mon 4 Jan 2027</b><span>Registration closes Sun 3 Jan, 8:00 PM WAT</span></div>
 <span class="fx-inst iv-inst" data-until="2026-12-19T23:59:59+01:00">Instalments open until <strong>Sat 19 Dec</strong>. Start with any amount. <a href="../earlybird.html">How it works →</a></span>
+<span class="fx-inst iv-inst" data-from="2026-12-20T00:00:00+01:00" data-until="2027-01-24T23:59:59+01:00">Cohort 15 instalments open until <strong>Sun 24 Jan</strong>. Start with any amount. <a href="../earlybird.html">How it works →</a></span>
 <a class="btn-block btn-primary-ui btn-yes fx-pulse iv-claim" href="https://paystack.shop/pay/rjmtstages1-4" rel="noopener" target="_blank"><span>Claim the offer · ₦250,000</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
 <a class="btn-block btn-more btn-secondary-ui fx-seat" href="https://wa.me/2348032925957" rel="noopener" target="_blank"><span>Hold a seat first</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
 <p class="fx-pay">Secured by Paystack. After payment, send your receipt on WhatsApp and your LMS login arrives within 24 hours.</p>
@@ -1596,6 +1597,7 @@ html[data-theme="day"] .wc-tk{color:#AD350A;}
 
   /* dates that have passed come off the page */
   [].forEach.call(d.querySelectorAll('[data-until]'),function(el){ if(now()>new Date(el.getAttribute('data-until'))) el.classList.add('is-past'); });
+  [].forEach.call(d.querySelectorAll('[data-from]'),function(el){ if(now()<new Date(el.getAttribute('data-from'))) el.classList.add('is-past'); });
   [].forEach.call(d.querySelectorAll('.fx-date[data-ends]'),function(el){ if(now()>new Date(el.getAttribute('data-ends'))) el.classList.add('is-past'); });
 
   /* the registering cohort: the first whose registration is still open.
