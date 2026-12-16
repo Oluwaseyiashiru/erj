@@ -1,32 +1,6 @@
 {
  "listings": [
   {
-   "id": "1c93b8b1d1",
-   "title": "Content Manager",
-   "company": "SKELAR",
-   "region": "Global, Remote",
-   "type": "Full-Time",
-   "experience": "Not stated",
-   "salary": "Undisclosed",
-   "bullets": [
-    "Have worked at a product company",
-    "Have created different types of content from scratch: videos, tests, quizzes, practices",
-    "Have experience in the wellness industry"
-   ],
-   "apply": "https://jobs.ashbyhq.com/SKELAR/336af994-74f9-482c-8ac3-2deb22084113",
-   "posted": "2026-11-16",
-   "deadline": null,
-   "checked": "2026-12-16",
-   "added": "2026-11-16",
-   "listed": "2026-11-16",
-   "source": "Ashby",
-   "origin": "feed",
-   "ats_id": "336af994-74f9-482c-8ac3-2deb22084113",
-   "family": "Marketing & Creative",
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
    "id": "a8294dfe24",
    "title": "Social Media Manager for X",
    "company": "CoinStats",
@@ -9941,29 +9915,6 @@
    "direct": true
   },
   {
-   "title": "Product Manager",
-   "company": "Chapters",
-   "region": "Remote · Worldwide",
-   "type": "Not stated",
-   "experience": "See posting",
-   "salary": "See posting",
-   "bullets": [
-    "See posting"
-   ],
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
-   "apply": "https://jobs.ashbyhq.com/Chapters/72a19c1f-7e2d-4d08-9777-e89dc7be5d13",
-   "family": "Data & Product",
-   "posted": "2026-11-18",
-   "deadline": null,
-   "checked": "2026-12-16",
-   "listed": "2026-12-16",
-   "source": "Remotiko → employer",
-   "origin": "sheet",
-   "id": "ace2f86df6",
-   "added": "2026-12-16",
-   "direct": true
-  },
-  {
    "title": "Account Executive",
    "company": "rwazi",
    "region": "Remote · Global (Remote)",
@@ -10052,29 +10003,6 @@
    "source": "Remotiko → employer",
    "origin": "sheet",
    "id": "617515f606",
-   "added": "2026-12-16",
-   "direct": true
-  },
-  {
-   "title": "Content Manager",
-   "company": "Chapters",
-   "region": "Remote · Worldwide",
-   "type": "Not stated",
-   "experience": "See posting",
-   "salary": "See posting",
-   "bullets": [
-    "See posting"
-   ],
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
-   "apply": "https://jobs.ashbyhq.com/Chapters/1746b644-f5bf-49ec-a4da-0c3ffb4c1ace",
-   "family": "Marketing & Creative",
-   "posted": "2026-11-18",
-   "deadline": null,
-   "checked": "2026-12-16",
-   "listed": "2026-12-16",
-   "source": "Remotiko → employer",
-   "origin": "sheet",
-   "id": "864b9c1a06",
    "added": "2026-12-16",
    "direct": true
   },
@@ -10240,29 +10168,6 @@
    "direct": true
   },
   {
-   "title": "Business Associate",
-   "company": "Chapters",
-   "region": "Remote · Worldwide",
-   "type": "Not stated",
-   "experience": "See posting",
-   "salary": "See posting",
-   "bullets": [
-    "See posting"
-   ],
-   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
-   "apply": "https://jobs.ashbyhq.com/Chapters/14b73b55-0590-4c3b-ab58-c4cbc0c017ab",
-   "family": "Executive & Operations",
-   "posted": "2026-11-18",
-   "deadline": null,
-   "checked": "2026-12-16",
-   "listed": "2026-12-16",
-   "source": "Remotiko → employer",
-   "origin": "sheet",
-   "id": "6b96954dea",
-   "added": "2026-12-16",
-   "direct": true
-  },
-  {
    "id": "b5af104bb3",
    "title": "Senior Data Engineer",
    "company": "Trust Wallet",
@@ -10287,6 +10192,114 @@
    "ats_id": "aec7dcb2-241d-4e76-a876-a45db14a1851",
    "family": "Data & Product",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
+   "direct": true
+  },
+  {
+   "id": "b66d0035e2",
+   "title": "Social Content Producer (Manager)",
+   "company": "GiveDirectly",
+   "region": "Remote / Global",
+   "type": "Not stated",
+   "experience": "3–5 years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Social content experience: 3–5+ years in content creation optimized for social media",
+    "Photography and image editing",
+    "Graphic design and animation",
+    "Video production and editing"
+   ],
+   "apply": "https://job-boards.greenhouse.io/givedirectly/jobs/4764689005",
+   "posted": "2026-12-16",
+   "deadline": null,
+   "checked": "2026-12-16",
+   "added": "2026-12-16",
+   "listed": "2026-12-16",
+   "source": "Greenhouse",
+   "origin": "feed",
+   "ats_id": "4764689005",
+   "family": "Marketing & Creative",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
+   "direct": true
+  },
+  {
+   "id": "25aef47e44",
+   "title": "Technical Program Manager, Emergency Cash",
+   "company": "GiveDirectly",
+   "region": "Remote / Global",
+   "type": "Not stated",
+   "experience": "5+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Working proficiency with a programming or statistical language (e.g",
+    "Experience owning technical decisions when no playbook exists: evaluating novel technologies, system designs and risks",
+    "High attention to detail and strong instincts for analysis and for validating data and code creatively and rigorously",
+    "Structured approach to problem-solving and a drive to uncover and fix root causes rather than surface-level issues"
+   ],
+   "apply": "https://job-boards.greenhouse.io/givedirectly/jobs/4765036005",
+   "posted": "2026-12-16",
+   "deadline": null,
+   "checked": "2026-12-16",
+   "added": "2026-12-16",
+   "listed": "2026-12-16",
+   "source": "Greenhouse",
+   "origin": "feed",
+   "ats_id": "4765036005",
+   "family": "Executive & Operations",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. You apply directly on the employer's own page.",
+   "direct": true
+  },
+  {
+   "id": "f250b6ef00",
+   "title": "Lead Security Engineer",
+   "company": "M-KOPA",
+   "region": "Nairobi / Cape Town / Lagos / Kampala / Accra / Johannesburg",
+   "type": "Full-Time",
+   "experience": "8+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "8+ years in security or platform engineering, with at least 2 of those leading engineers",
+    "Deep Azure: subscriptions and management groups, networking, Key Vault, AKS, Azure SQL and storage, Azure Policy and Defender for Cloud",
+    "Detection engineering in Sentinel or a similar SIEM",
+    "Entra ID: Conditional Access, Privileged Identity Management and workload identities"
+   ],
+   "apply": "https://jobs.ashbyhq.com/M-KOPA/b363ffb3-3635-461c-9bb0-e7ab663d15e2",
+   "posted": "2026-12-16",
+   "deadline": null,
+   "checked": "2026-12-16",
+   "added": "2026-12-16",
+   "listed": "2026-12-16",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "b363ffb3-3635-461c-9bb0-e7ab663d15e2",
+   "family": "Tech & IT",
+   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
+   "direct": true
+  },
+  {
+   "id": "f67e1dab86",
+   "title": "Product Security Lead",
+   "company": "M-KOPA",
+   "region": "Nairobi / Cape Town / Lagos / Kampala / Accra / Johannesburg",
+   "type": "Full-Time",
+   "experience": "8+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Secure every model in the fleet: secure boot, verified boot, anti-rollback, the lock agent, over-the-air updates and code signing",
+    "Run our response when vendors disclose flaws: work out which affect our phones, decide what matters most, get fixes built by our ODMs",
+    "Work directly with chip makers, ODMs and device-locking vendors on fixes, disclosure and security requirements for new devices",
+    "Run independent testing of every new device before it reaches volume, with external red teams, and act on what they find"
+   ],
+   "apply": "https://jobs.ashbyhq.com/M-KOPA/83708c97-d511-4174-9960-e679a527df71",
+   "posted": "2026-12-16",
+   "deadline": null,
+   "checked": "2026-12-16",
+   "added": "2026-12-16",
+   "listed": "2026-12-16",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "83708c97-d511-4174-9960-e679a527df71",
+   "family": "Tech & IT",
+   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
    "direct": true
   }
  ]
