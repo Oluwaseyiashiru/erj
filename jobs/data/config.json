@@ -153,7 +153,10 @@
   "laulau": "LauLau",
   "yellow-labs-software-inc": "Yellow Labs",
   "startupblink": "StartupBlink",
-  "census": "CENSUS"
+  "census": "CENSUS",
+  "sandtechholdingslimited": "Sand Technologies",
+  "superside": "Superside",
+  "rwazi": "Rwazi"
  },
  "feeds": {
   "enabled": true,
@@ -169,10 +172,8 @@
    "techstars57",
    "primexbt",
    "alxafrica",
-   "automatticcareers",
    "moniepoint",
    "remotasks",
-   "xai",
    "utilityprofit",
    "gitlab",
    "wikimedia",
@@ -187,9 +188,9 @@
    "cloudflare",
    "datadog",
    "mozilla",
-   "growetalents",
    "5ca",
-   "nysonian"
+   "nysonian",
+   "sandtechholdingslimited"
   ],
   "lever": [
    "raya",
@@ -203,10 +204,10 @@
    "epoch-ai",
    "toptal",
    "outreach",
-   "kraken",
    "metabase",
    "soum",
-   "caliza-financial-technologies"
+   "caliza-financial-technologies",
+   "superside"
   ],
   "ashby": [
    "Scale Army Careers",
@@ -246,7 +247,9 @@
    "linear",
    "raycast",
    "clipboard",
-   "goodstack"
+   "goodstack",
+   "rwazi",
+   "Chapters"
   ],
   "breezy": [
    "20four7va",
