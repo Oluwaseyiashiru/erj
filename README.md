@@ -103,10 +103,10 @@ Any page still advertising an open instalment window after that date is stale an
 | Stage 3 — Async Communication Mastery | ₦70,000 | Capacity |
 | Stage 4 — Start Your Remote Career | ₦100,000 | Representation and Aim |
 | Stage 2 — The Digital Toolkit | ₦130,000 | Capacity |
-| Remote Job Foundation Training (Cohort 14) | ₦250,000 (from ₦370,000) | Capacity, Supply, Representation, Aim |
+| Remote Job Foundation Training (Cohort 14) | ₦250,000 | Capacity, Supply, Representation, Aim |
 | The Inner Circle — 12 months 1:1, Foundation alumni only | ₦250,000 a year | Conversion |
 | Done-For-You Placement Engine — Stage 5 | ₦300,000 | Supply, Representation, Aim |
-| Get Your Dream Job Offer — Stages 1–5 | ₦500,000 (from ₦740,000) | The full route |
+| Get Your Dream Job Offer — Stages 1–5 | ₦500,000 | The full route |
 
 Struck-through figures are genuine separate-purchase totals, not invented anchors. They may only be shown where the higher figure is what the same contents actually cost bought individually.
 
