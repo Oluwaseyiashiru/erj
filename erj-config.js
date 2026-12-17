@@ -250,13 +250,13 @@
           href:'register.html#stage4', pay:'https://paystack.shop/pay/stage4only' },
         { id:'stage2',     name:'Stage 2 \u2014 The Digital Toolkit',       naira:130000, unit:'one-time', part:'capacity',
           href:'register.html#stage2', pay:'https://paystack.shop/pay/stage2ai' },
-        { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, wasNaira:370000, unit:'one-time', part:'capacity',
+        { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, unit:'one-time', part:'capacity',
           href:'foundationtraining/', pay:'https://paystack.shop/pay/rjmtstages1-4', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
           href:'innercircle/', pay:'https://paystack.shop/pay/erj-inner-circle' },
         { id:'placement',  name:'Done-For-You Placement Engine',       naira:300000, unit:'one-time', part:'aim',
           href:'jobapplication/', pay:'https://paystack.shop/pay/gtdj-stage5' },
-        { id:'dreamjob',   name:'Get Your Dream Job Offer',            naira:500000, wasNaira:740000, unit:'one-time', part:'conversion',
+        { id:'dreamjob',   name:'Get Your Dream Job Offer',            naira:500000, unit:'one-time', part:'conversion',
           href:'jobapplication/', pay:'https://paystack.shop/pay/gydjo-stages1-5', badge:'Best value' }
       ],
 
