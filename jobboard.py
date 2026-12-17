@@ -149,6 +149,30 @@ TEMPLATE = (
 )
 
 
+# Option E of the share test (Roast Room, 17 Dec 2026): the ERJ job page moves to
+# line two with a reason to click, the company link stays. The share button puts
+# the tagged job-page link where %URL% stands and alternates E with TEMPLATE by day.
+TEMPLATE_E = (
+    "👨🏽‍💻 *{title}* at {company}\n"
+    "👉🏽 Free CV check for this role + similar jobs: %URL%\n\n"
+    "🌍 Remote Region: {region}\n"
+    "🇳🇬 Nigeria Eligible: YES\n"
+    "⏰ Job Type: {jtype}\n"
+    "💼 Experience: {experience}\n"
+    "💰 Salary: {salary}\n\n"
+    "📌 WHAT THEY'RE LOOKING FOR\n"
+    "{bullets}\n\n"
+    "*WHY IT MADE THE BOARD*\n"
+    "{why}\n\n"
+    "🔗 APPLY ON THE COMPANY'S SITE:\n"
+    "{apply}\n\n"
+    "🔔 More remote jobs like this every day: follow Everything Remote Job on WhatsApp\n"
+    "{channel}\n\n"
+    "Everything Remote Job · Work Beyond Borders."
+)
+CHANNEL_URL = "https://whatsapp.com/channel/0029Vaym4DE3mFY2wCrC713S"
+
+
 # ─────────────────────────────────────────────────────────────── utilities
 
 def today():
@@ -529,6 +553,14 @@ def copy_text(j, cfg):
         experience=j["experience"], salary=j["salary"],
         bullets="\n".join("◽ " + b for b in j["bullets"]),
         why=j["why"], apply=j["apply"], launchpad=LAUNCHPAD_URL)
+
+
+def copy_text_e(j):
+    return TEMPLATE_E.format(
+        title=j["title"], company=j["company"], region=j["region"], jtype=j["type"],
+        experience=j["experience"], salary=j["salary"],
+        bullets="\n".join("◽ " + b for b in j["bullets"]),
+        why=j["why"], apply=j["apply"], channel=CHANNEL_URL)
 
 
 def classify(title):
@@ -1667,7 +1699,7 @@ SHARE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
               '<circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>')
 
 
-def card(j, cfg):
+def card(j, cfg, page=False):
     pd_ = dt.date.fromisoformat(j["posted"]) if j.get("posted") else None
     ld = dt.date.fromisoformat(board_date(j))
     when = ("Posted " if pd_ else "Listed ") + f"{ld.day} {ld.strftime('%b')}"
@@ -1681,6 +1713,13 @@ def card(j, cfg):
     src = e(j.get("source") or "")
     chk = dt.date.fromisoformat(j["checked"]) if j.get("checked") else None
     chk_txt = f" · Link checked {chk.day} {chk.strftime('%b')}" if chk else ""
+    if page:
+        # the job page: the free CV check sits beside Apply, never in front of it; no
+        # "checked" date, so a live page is rewritten only when the role itself changes
+        extra, chk_txt = JP_ASK, ""
+    else:
+        extra = (f'<button class="jb-share" type="button" data-share="{j["id"]}" aria-haspopup="dialog" hidden>{SHARE_ICON}<span>Share job</span></button>\n'
+                 '<a class="jb-ask" href="../masterclass/">Unsure you qualify? Join the free Launchpad</a>')
     return f'''<article class="jb-card" id="job-{j["id"]}" data-id="{j["id"]}" data-family="{e(j["family"])}" data-date="{ld.isoformat()}" data-added="{j["added"]}" data-q="{e((j["title"] + " " + j["company"] + " " + j["family"] + " " + " ".join(j["bullets"])).lower())}">
 <header class="jb-head"><span class="jb-fam"><i aria-hidden="true">{FAMILY_ICON.get(j["family"], "💼")}</i>{e(j["family"])}</span><span class="jb-when"><time datetime="{ld.isoformat()}">{when}</time>{dl}</span></header>
 <h3 class="jb-title"><span class="jb-e" aria-hidden="true">👨🏽‍💻</span>{e(j["title"])}</h3>
@@ -1697,8 +1736,7 @@ def card(j, cfg):
 <div class="jb-why"><b>Why it made the board</b><p>{e(j["why"])}</p></div>
 <div class="jb-actions">
 <a class="jb-apply" href="{e(href)}" target="_blank" rel="noopener nofollow"><span>Apply here</span><span class="jb-arrow" aria-hidden="true">→</span></a>
-<button class="jb-share" type="button" data-share="{j["id"]}" aria-haspopup="dialog" hidden>{SHARE_ICON}<span>Share job</span></button>
-<a class="jb-ask" href="../masterclass/">Unsure you qualify? Join the free Launchpad</a>
+{extra}
 </div>
 <p class="jb-src">Source: {src}{chk_txt}</p>
 </article>'''
@@ -1818,7 +1856,7 @@ def render(cfg):
     key = lambda j: (j.get("added", ""), board_date(j))
     live.sort(key=key, reverse=True)
     cards = "\n".join(card(j, cfg) for j in live)
-    payload = {j["id"]: {"t": copy_text(j, cfg), "title": j["title"], "company": j["company"]} for j in live}
+    payload = {j["id"]: {"t": copy_text(j, cfg), "e": copy_text_e(j), "title": j["title"], "company": j["company"]} for j in live}
     fams = [f for f in FAMILIES if any(j["family"] == f for j in live)]
     counts = {f: sum(1 for j in live if j["family"] == f) for f in fams}
     empty = '<p class="jb-empty">No live roles right now. New ones are added twice a day.</p>' if not live else ""
@@ -1876,6 +1914,193 @@ def write_alert_feed(live):
         json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
 
 
+# ─────────────────────────────────────────────────────────── job pages
+# One page per role at /jobs/<id>/, so a shared link previews that role (its own
+# title in WhatsApp) and never dies: when the role comes down, the same URL says
+# it has closed and lists similar live roles. The chrome (head, menu, footer,
+# scripts) is lifted from jobs/index.html on every build, so a version bump there
+# reaches every job page. The card styles go to jobs/job.css, one cached file.
+SITE = "https://everythingremotejob.com"
+JP_ASK = ('<a class="jb-ask jp-cv" href="../../cvscan/?utm_source=job_page&amp;utm_medium=referral&amp;utm_campaign=job_share">'
+          'Free CV check: is your CV ready for this role?</a>')
+JP_CSS = """
+.jp-hero{padding:clamp(1.4rem,4vw,2.6rem) 0 .4rem;}
+.jp-back a{color:var(--ink-soft,inherit);font-weight:600;text-decoration:none;}
+.jp-back a:hover{color:var(--accent,#FF5722);}
+.jp-main{max-width:760px;margin:0 auto;}
+.jp-main .jb-card{opacity:1;transform:none;}
+.jp-closed{border:1px solid var(--accent,#FF5722);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0 1.4rem;}
+.jp-closed b{display:block;font-family:var(--font-display,'Space Grotesk'),system-ui,sans-serif;font-size:1.3rem;margin-bottom:.3rem;}
+.jp-was{opacity:.75;font-size:.92rem;margin:.2rem 0 0;}
+.jp-sim{display:grid;gap:.6rem;margin:0 0 1rem;padding:0;list-style:none;}
+.jp-sim a{display:block;padding:.9rem 1rem;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:14px;text-decoration:none;color:inherit;}
+.jp-sim a:hover{border-color:var(--accent,#FF5722);}
+.jp-sim b{display:block;}
+.jp-sim span{font-size:.85rem;opacity:.72;}
+.jp-more{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 2.4rem;}
+"""
+JP_SCRIPT = r"""<script>
+/* Apply clicks are counted with the job id and the share arm (utm_content A or E)
+   the visitor came in on. A closed page fills "similar roles" from the live list. */
+(function(){
+  var v='direct';try{v=new URLSearchParams(location.search).get('utm_content')||'direct';}catch(e){}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.jb-apply');if(!a)return;
+    var c=a.closest('[data-id]');if(window.erjTrack)erjTrack('JobApplyClick',{content_name:'Job apply: '+(c?c.getAttribute('data-id'):''),content_ids:[c?c.getAttribute('data-id'):''],method:v,link_url:a.href});});
+  var box=document.getElementById('jpSim');if(!box||!window.fetch)return;
+  fetch('../data/live.json').then(function(r){return r.json();}).then(function(all){
+    var fam=box.getAttribute('data-family'),same=all.filter(function(j){return j.f===fam;}),rest=all.filter(function(j){return j.f!==fam;});
+    var pick=same.concat(rest).slice(0,4);if(!pick.length)return;
+    box.innerHTML=pick.map(function(j){var d=document.createElement('div');d.textContent=j.t;var t=d.innerHTML;d.textContent=j.c+' · '+j.r;
+      return '<li><a href="../'+j.id+'/"><b>'+t+'</b><span>'+d.innerHTML+'</span></a></li>';}).join('');box.hidden=false;
+  }).catch(function(){});
+})();
+</script>"""
+
+
+def _chrome():
+    """Head, menu, footer and closing scripts taken from the board page."""
+    board = open(PAGE, encoding="utf-8").read()
+    head = board[board.index("<head>") + 6:board.index("</head>")]
+    css = re.search(r'<style id="erjJobBoard">(.*?)</style>', head, re.S).group(1) + JP_CSS
+    # the card styles keep their place in the cascade (after product.css) as a link
+    head = re.sub(r'<style id="erjJobBoard">.*?</style>', "%JOBCSS%", head, flags=re.S)
+    for drop in (r'<style id="erjButtons">.*?</style>',
+                 r'<script type="application/ld\+json">.*?</script>', r'<noscript><style>.*?</style></noscript>\s*',
+                 r'<title>.*?</title>\s*', r'<meta (?:name|property)="(?:description|og:[a-z:]+|twitter:[a-z:]+|robots)" content="[^"]*">\s*',
+                 r'<meta content="[^"]*" (?:property|name)="(?:og|twitter):[a-z:]+"/>\s*', r'<link rel="canonical"[^>]*>\s*'):
+        head = re.sub(drop, "", head, flags=re.S)
+    foot = board[board.index('<footer class="foot'):]
+    foot = foot[:foot.index("</a>", foot.index('class="wa-float"')) + 4]
+    tail = "\n".join(re.findall(r'<script[^>]*src="\.\./erj-(?:theme|nav|config|alive|future)\.js[^"]*"[^>]*></script>', board)
+                     + re.findall(r'<script>if\("serviceWorker".*?</script>', board)
+                     + re.findall(r'<script>document\.addEventListener\("DOMContentLoaded",function\(\)\{var C=window\.ERJ_CONFIG.*?</script>', board))
+    gtm = re.search(r"<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(noscript\) -->", board, re.S).group(0)
+    up = lambda h: re.sub(r'((?:href|src)=")\.\./', r"\g<1>../../", h)
+    return up(head), css, up(foot), up(tail), gtm
+
+
+def job_page(j, live, chrome, css_v):
+    head, _, foot, tail, gtm = chrome
+    jid, title, company = j["id"], j["title"], j["company"]
+    url = f"{SITE}/jobs/{jid}/"
+    if live:
+        h_title = f"{title} at {company}: remote job open to Nigeria | ERJ"
+        og_title = f"{title} at {company}"
+        desc = f"{j['type']} · {j['region']} · Salary: {j['salary']}. Open to applicants in Nigeria. Free CV check before you apply."
+        robots = "index,follow,max-image-preview:large"
+    else:
+        h_title = f"Closed: {title} at {company} | ERJ"
+        og_title = f"Closed: {title} at {company}"
+        desc = "This role has closed. See similar remote roles that are open to applicants in Nigeria, checked twice a day."
+        robots = "noindex,follow"
+    meta = (f"<title>{e(h_title)}</title>\n"
+            f'<meta name="description" content="{e(desc)}">\n<meta name="robots" content="{robots}">\n'
+            f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:title" content="{e(og_title)}">\n<meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:image" content="{SITE}/preview-jobs.jpg">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="Everything Remote Job — Remote Job Board">\n'
+            '<meta property="og:site_name" content="Everything Remote Job">\n<meta property="og:locale" content="en_NG">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:title" content="{e(og_title)}">\n<meta name="twitter:description" content="{e(desc)}">\n'
+            f'<meta name="twitter:image" content="{SITE}/preview-jobs.jpg">\n')
+    # charset stays the first thing in <head>; the preview tags follow it
+    head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + meta, 1)
+    head = head.replace("%JOBCSS%", f'<link rel="stylesheet" href="../job.css?v={css_v}">')
+    fam = j.get("family") or ""
+    if live:
+        body = card(j, None, page=True).replace('<h3 class="jb-title">', '<h1 class="jb-title">', 1).replace("</h3>", "</h1>", 1)
+    else:
+        closed = j.get("closed")
+        when = ""
+        if closed:
+            d = dt.date.fromisoformat(closed)
+            when = f" It came down on {d.day} {d.strftime('%b %Y')}."
+        body = (f'<div class="jp-closed" role="status"><b>This role has closed.</b>'
+                f'<span>{e(title)} at {e(company)} is no longer taking applications.{when} Here are similar roles that are still open.</span></div>\n'
+                f'<ul class="jp-sim" id="jpSim" data-family="{e(fam)}" hidden></ul>\n'
+                f'<p class="jp-was">The role was: {e(title)} · {e(company)} · {e(j["region"])}</p>')
+    field = urllib.parse.quote(fam)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>{head}</head>
+<body>
+{gtm}
+<a class="skip-link" href="#job">Skip to the job</a>
+<div id="erjNavMount"></div>
+<script>window.ERJ_NAV={{active:'jobboard',base:'../../'}};</script>
+<main>
+<section class="jp-hero"><div class="wrap jp-main"><p class="jp-back"><a href="../">&larr; All remote jobs open to Nigeria</a></p></div></section>
+<section id="job"><div class="wrap jp-main">
+{body}
+<div class="jp-more">
+<a class="jb-pill" href="../?field={field}#board">More {e(fam) or "remote"} roles open to Nigeria &rarr;</a>
+<a class="jb-pill" href="{CHANNEL_URL}" target="_blank" rel="noopener">Follow the WhatsApp channel &rarr;</a>
+</div>
+<p class="jb-safe"><span aria-hidden="true">🛡️</span><span><b>Stay safe:</b> always read the role on the employer&#8217;s own page before applying. No genuine employer asks you to pay to apply, buy equipment or pay for training.</span></p>
+</div></section>
+</main>
+{foot}
+{tail}
+{JP_SCRIPT}
+</body>
+</html>
+"""
+
+
+def write_job_pages(live):
+    """Write jobs/<id>/index.html for every live and archived role (a file is
+    rewritten only when its text changes), jobs/job.css, and jobs/data/live.json
+    for the closed pages' similar roles. Returns the number of files written."""
+    chrome = _chrome()
+    css = chrome[1]
+    css_v = hashlib.sha1(css.encode()).hexdigest()[:8]
+    wrote = 0
+
+    def put(path, text):
+        nonlocal wrote
+        try:
+            if open(path, encoding="utf-8").read() == text:
+                return
+        except FileNotFoundError:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        wrote += 1
+
+    put(os.path.join(JOBS, "job.css"), css.strip() + "\n")
+    live_ids = {j["id"] for j in live}
+    for j in load(F_ARCHIVE, {"listings": []})["listings"]:
+        if j["id"] not in live_ids and re.fullmatch(r"[0-9a-f]{10}", j["id"]):
+            put(os.path.join(JOBS, j["id"], "index.html"), job_page(j, False, chrome, css_v))
+    for j in live:
+        put(os.path.join(JOBS, j["id"], "index.html"), job_page(j, True, chrome, css_v))
+    rows = [{"id": j["id"], "t": j["title"], "c": j["company"], "r": j["region"], "f": j["family"]}
+            for j in sorted(live, key=lambda j: j.get("added", ""), reverse=True)]
+    put(os.path.join(DATA, "live.json"), json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+    return wrote
+
+
+def sync_job_sitemap(live):
+    """Live job pages are listed in the sitemap; closed ones (noindex) are not."""
+    p = os.path.join(ROOT, "sitemap.xml")
+    try:
+        s = open(p, encoding="utf-8").read()
+    except FileNotFoundError:
+        return
+    pat = re.compile(r"[ \t]*<url><loc>" + re.escape(SITE) + r"/jobs/([0-9a-f]{10})/</loc>.*?</url>\n?")
+    have = {m.group(1) for m in pat.finditer(s)}
+    want = {j["id"]: j for j in live}
+    out = pat.sub(lambda m: m.group(0) if m.group(1) in want else "", s)
+    add = "".join(f'  <url><loc>{SITE}/jobs/{i}/</loc><lastmod>{want[i].get("added") or today().isoformat()}</lastmod>'
+                  f"<changefreq>weekly</changefreq><priority>0.5</priority></url>\n"
+                  for i in sorted(want) if i not in have)
+    out = out.replace("</urlset>", add + "</urlset>")
+    if out != s:
+        open(p, "w", encoding="utf-8").write(out)
+
+
 def cmd_build(cfg, check=False):
     page, out, n = render(cfg)
     if check:
@@ -1891,7 +2116,9 @@ def cmd_build(cfg, check=False):
     live_now = [j for j in load(F_LIVE, {"listings": []})["listings"] if expiry(j, cfg) >= t0]
     update_teasers(live_now)
     write_alert_feed(live_now)
-    print(f"build: {n} live listings rendered")
+    pages = write_job_pages(live_now)
+    sync_job_sitemap(live_now)
+    print(f"build: {n} live listings rendered, {pages} job page file(s) written")
 
 
 # ──────────────────────────────────────────────────────────────── main

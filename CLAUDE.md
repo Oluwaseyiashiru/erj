@@ -218,6 +218,14 @@ precached; keep it free of shared scripts so it renders with no network.
   `<!--JOBS:START-->` and `<!--JOBS:END-->` is rewritten by `jobboard.py`
   from `jobs/data/listings.json`. Edit the page chrome freely; edit listings
   through the data, the inbox or `jobboard.py remove`, never by hand.
+  The same build writes one page per role at `jobs/<id>/` (live, or "this role
+  has closed" plus similar roles once it is archived), `jobs/job.css` (the
+  board's card styles) and `jobs/data/live.json`, and keeps live job pages in
+  `sitemap.xml`. Job pages take their head, menu and footer from
+  `jobs/index.html`, so never edit them by hand: change the board or
+  `job_page()`. Shared links point to the job page with UTM tags; the share
+  button alternates Option A (`TEMPLATE`) and E (`TEMPLATE_E`) by Lagos day
+  from `E_FROM` in the board script.
 - The early bird (`earlybird.html`) always moves straight on to the next
   cohort the moment the current cohort's instalment window closes. The page
   carries the next cohort's version in `<template id="ebNext">` and its
