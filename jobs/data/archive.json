@@ -30365,6 +30365,64 @@
    "direct": true,
    "closed": "2026-12-17",
    "closed_reason": "employer page closed"
+  },
+  {
+   "id": "69dd561b78",
+   "title": "Senior QA Engineer",
+   "company": "Trust Wallet",
+   "region": "Remote - Global",
+   "type": "Contract",
+   "experience": "3+ years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "3+ years in QA automation / SDET roles with end-to-end framework ownership",
+    "Strong hands-on experience with TypeScript — this is our primary language",
+    "Experience with mobile automation (iOS and Android) — framework specifics are less important than depth of understanding",
+    "Proven ability to build and maintain CI/CD pipelines in GitHub Actions "
+   ],
+   "apply": "https://jobs.ashbyhq.com/trust-wallet/7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
+   "posted": "2026-11-17",
+   "deadline": null,
+   "checked": "2026-12-18",
+   "added": "2026-11-17",
+   "listed": "2026-11-17",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
+   "family": "Tech & IT",
+   "why": "Open worldwide with no country exclusion, so you can apply from Nigeria. Contract work: a fast way to earn a first remote reference.",
+   "direct": true,
+   "closed": "2026-12-18",
+   "closed_reason": "older than the board's age limit"
+  },
+  {
+   "id": "1ba5316764",
+   "title": "Analog IC Design Lead - Benchmark Engineering & Team Leadership",
+   "company": "Gramian Consulting Group",
+   "region": "Remote — Nigeria",
+   "type": "Contract",
+   "experience": "Not stated",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Demonstrated experience in transistor-level analog IC design , including device operating regions, output resistance (ro), intrinsic gain",
+    "Strong understanding of analog circuit architectures, including:",
+    "Current mirrors and cascodes",
+    "Differential pairs"
+   ],
+   "apply": "https://apply.workable.com/j/FD71058777",
+   "posted": "2026-11-17",
+   "deadline": null,
+   "checked": "2026-12-18",
+   "added": "2026-11-18",
+   "listed": "2026-11-18",
+   "source": "Workable",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Marketing & Creative",
+   "why": "Open to candidates in Nigeria by name. Contract work: a fast way to earn a first remote reference.",
+   "direct": true,
+   "closed": "2026-12-18",
+   "closed_reason": "older than the board's age limit"
   }
  ]
 }
