@@ -78,7 +78,7 @@ New participant logins are labelled with the cohort still enrolling (`nextCohort
 
 `earlybird.html` carries the instalment route for Foundation Training. It **changes the payment timing, not the price** — the fee remains ₦250,000 either way.
 
-The Cohort 14 instalment window runs from 30 November to Saturday 19 December 2026, 11:59 PM WAT (`instalmentWindowCloses` in canon). After that, full payment applies until enrolment closes on 3 January 2027.
+The Cohort 14 instalment window runs from 30 November to Saturday 19 December 2026, 11:59 PM WAT (`instalmentWindowCloses` in canon). Any amount paid by then holds a seat, and the balance can be paid in instalments until the cohort begins (Monday 4 January 2027, 8:00 PM WAT). After the window, new seats are full payment only until enrolment closes on 3 January 2027.
 
 Any page still advertising an open instalment window after that date is stale and must be corrected.
 
