@@ -233,6 +233,9 @@ precached; keep it free of shared scripts so it renders with no network.
   for that cohort and the next one is prepared the same way. The Foundation
   page's instalment line (`data-from` / `data-until`) and the store's transfer
   note follow the same order.
+  Any amount paid by the window's last day holds a seat; the balance and any
+  refund request are due by the enrolment gate, the Sunday (8:00 PM WAT) before
+  the Monday class, for every cohort. Keep the page copy to a few short lines.
 - The Launchpad (`masterclass/index.html`, the URL is kept) runs every Saturday
   at 4:00 PM WAT. Its countdown computes the next Saturday in the browser, so
   no date is edited by hand; the Zoom registration link must be for a
