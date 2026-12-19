@@ -1003,6 +1003,29 @@ html[data-theme="night"] .iv-plus em{color:#3ddc97;}
 .iv-inst{font-size:.82rem;color:var(--ink-soft);line-height:1.5;}
 .iv-inst a{color:var(--accent);}
 .iv-side .fx-pay{margin:0;font-size:.74rem;line-height:1.5;color:var(--ink-faint);text-align:center;}
+/* Cost of staying stuck vs the full programme */
+.iv-vs-h{margin:0 0 .45rem;font:800 clamp(1.5rem,3.2vw,2.1rem)/1.1 var(--font-display);letter-spacing:-.03em;color:var(--ink);}
+.iv-vs-h span{color:var(--accent);}
+.iv-vs-lede{margin:0 0 1.3rem;max-width:60ch;color:var(--ink-soft);line-height:1.55;}
+.iv-vs{display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,1.1fr);gap:clamp(.7rem,2vw,1.2rem);align-items:stretch;}
+.iv-stuck,.iv-full{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1rem,2.6vw,1.4rem);border-radius:22px;}
+.iv-stuck{background:rgba(214,64,64,.06);border:1px dashed rgba(214,64,64,.35);}
+.iv-full{position:relative;background:rgba(255,87,34,.07);border:1.5px solid rgba(255,87,34,.55);box-shadow:0 18px 40px -28px rgba(255,87,34,.9);}
+.iv-vs-tag,.iv-vs-badge{align-self:flex-start;font:800 .64rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;}
+.iv-vs-tag{color:#C24141;}
+html[data-theme="night"] .iv-vs-tag{color:#FF8A80;}
+.iv-vs-badge{padding:.42rem .8rem;border-radius:999px;color:#fff;background:linear-gradient(135deg,#FF5722,#C9410C);}
+.iv-vs-big{font:800 clamp(1.6rem,4.2vw,2.2rem)/1.05 var(--font-display);letter-spacing:-.03em;color:var(--ink-soft);}
+.iv-vs-cap{font-size:.86rem;line-height:1.45;color:var(--ink-faint);}
+.iv-vs-x{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.5rem;}
+.iv-vs-x li{position:relative;padding-left:1.9rem;color:var(--ink-soft);line-height:1.45;}
+.iv-vs-x li::before{content:"✕";position:absolute;left:0;top:.05rem;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#C24141;background:rgba(214,64,64,.14);}
+html[data-theme="night"] .iv-vs-x li::before{color:#FF8A80;}
+.iv-vs-or{align-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:800 .78rem/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);background:var(--card);border:1px solid var(--line);}
+.iv-full .iv-now{margin:.2rem 0 .4rem;}
+.iv-side-wide{margin-top:clamp(1.1rem,3vw,1.6rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem clamp(1rem,3vw,1.8rem);align-items:start;}
+.iv-side-info,.iv-side-act{display:flex;flex-direction:column;gap:.7rem;}
+@media(max-width:760px){.iv-vs{grid-template-columns:1fr;}.iv-vs-or{justify-self:center;margin:-.2rem 0;}.iv-side-wide{grid-template-columns:1fr;}}
 .iv-fine{margin:1rem 0 0;font-size:.82rem;line-height:1.6;color:var(--ink-faint);max-width:80ch;}
 @media(prefers-reduced-motion:no-preference){.iv-offer::before{animation:nwSpin 6s linear infinite;}}
 @media(max-width:1000px){.iv-packs{grid-template-columns:1fr 1fr;}}
@@ -1430,11 +1453,24 @@ html[data-theme="day"] .wc-tk{color:#AD350A;}
 <h2>Invest in <span>yourself.</span></h2>
 <details class="ft-all fa-sm ft-dd of-dd" id="offer"><summary class="fa-btn"><span class="fa-n" aria-hidden="true"><b>1–4</b><small>stages</small></span><span class="fa-t"><b class="of-k">Our offer · best value</b><small>The full programme, Stages 1–4 · ₦250,000</small></span><span class="fa-go" aria-hidden="true">↓</span></summary>
 <article class="iv-offer">
-<div class="iv-offer-grid">
-<div class="iv-main">
-<h3>The full programme, <span>Stages 1–4.</span></h3>
-<div class="iv-now"><small>The price</small><b>₦250,000</b><em>All four stages, taught live</em></div>
-<p class="iv-plus-k">Only with the full programme</p>
+<h3 class="iv-vs-h">The full programme, <span>Stages 1–4.</span></h3>
+<p class="iv-vs-lede">Stop guessing. Put the price next to what staying stuck is already costing you.</p>
+<div class="iv-vs">
+<div class="iv-stuck">
+<span class="iv-vs-tag">The cost of staying stuck</span>
+<b class="iv-vs-big">Month after month</b>
+<span class="iv-vs-cap">without a remote paycheck, and no fixed end date</span>
+<ul class="iv-vs-x">
+<li>Applications sent, and no replies</li>
+<li>A CV pieced together from free templates</li>
+<li>Guessing what global recruiters want to see</li>
+<li>Time and confidence spent, with nothing to show for it</li>
+</ul>
+</div>
+<span class="iv-vs-or" aria-hidden="true">vs</span>
+<div class="iv-full">
+<span class="iv-vs-badge">The full programme</span>
+<div class="iv-now"><small>One price, Stages 1–4</small><b>₦250,000</b><em>All four stages, taught live</em></div>
 <ul class="iv-plus">
 <li>Live classes at the hour you choose, for twenty days</li>
 <li>Your work marked by a person, every stage</li>
@@ -1444,10 +1480,14 @@ html[data-theme="day"] .wc-tk{color:#AD350A;}
 <li>LMS portal access and priority support</li>
 </ul>
 </div>
-<div class="iv-side">
+</div>
+<div class="iv-side iv-side-wide">
+<div class="iv-side-info">
 <div class="iv-co" data-ends="2027-01-03T20:00:00+01:00"><span class="fx-now-live"><i aria-hidden="true"></i>Registering now</span><b>Cohort 14 · begins Mon 4 Jan 2027</b><span>Registration closes Sun 3 Jan, 8:00 PM WAT</span></div>
 <span class="fx-inst iv-inst" data-until="2026-12-19T23:59:59+01:00">Start with any amount by <strong>Sat 19 Dec</strong>, then pay the rest by <strong>Sun 3 Jan</strong>. <a href="../earlybird.html">How it works →</a></span>
 <span class="fx-inst iv-inst" data-from="2026-12-20T00:00:00+01:00" data-until="2027-01-24T23:59:59+01:00">Cohort 15: start with any amount by <strong>Sun 24 Jan</strong>, then pay the rest by <strong>Sun 31 Jan</strong>. <a href="../earlybird.html">How it works →</a></span>
+</div>
+<div class="iv-side-act">
 <a class="btn-block btn-primary-ui btn-yes fx-pulse iv-claim" href="https://paystack.shop/pay/rjmtstages1-4" rel="noopener" target="_blank"><span>Claim the offer · ₦250,000</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
 <a class="btn-block btn-more btn-secondary-ui fx-seat" href="https://wa.me/2348032925957" rel="noopener" target="_blank"><span>Hold a seat first</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
 <p class="fx-pay">Secured by Paystack. After payment, send your receipt on WhatsApp and your LMS login arrives within 24 hours.</p>
