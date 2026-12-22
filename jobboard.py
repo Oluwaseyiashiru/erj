@@ -1198,6 +1198,7 @@ MICRO1_LIMIT = re.compile(
     r"located in the (United States|US|USA|UK|United Kingdom|Canada)\b|"
     r"\b(US|United States|UK|Canadian)\s+(residents?|citizens?)\b", re.I)
 _M1_TEXT = {}
+_M1_ERR = []
 
 
 def micro1_page_text(url):
@@ -1222,8 +1223,12 @@ def micro1_page_text(url):
                     headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=90) as r:
                     txt = ((json.loads(r.read().decode("utf-8", "replace")).get("data") or {}).get("markdown")) or ""
-            except Exception:
+            except Exception as e:  # shown in the run log; never contains the key
+                body = e.read(200).decode("utf-8", "replace") if isinstance(e, urllib.error.HTTPError) else ""
+                _M1_ERR.append(f"{type(e).__name__}: {e} {body}".strip()[:240])
                 txt = ""
+        else:
+            _M1_ERR.append("no FIRECRAWL_API_KEY in this run, and micro1 refused the direct read")
     txt = html.unescape(txt.replace("\\u0026", "&"))
     _M1_TEXT[url] = txt
     return txt
@@ -1928,6 +1933,8 @@ def cmd_micro1_recheck(cfg, log, cap=80):
     save(F_LIVE, live)
     save(F_ARCHIVE, archive)
     log["closed"] += [f"{j['title']} ({j['closed_reason']})" for j in gone]
+    if _M1_ERR:
+        print(f"micro1-recheck: {len(_M1_ERR)} page(s) unreadable; first reason: {_M1_ERR[0]}")
     print(f"micro1-recheck: read {len([j for j in todo if j.get('m1_ok') or j in gone])} of {len(todo)}, took down {len(gone)}")
 
 
