@@ -1037,11 +1037,6 @@ function cohortLabelFor(session, rec){
 </div>
 <div class="sidebar-section">
 <div class="sidebar-label">Resources</div>
-<a class="sidebar-item" href="#" onclick="showView('jobs');return false" style="color:var(--teal,#E8470F)">
-<span class="sidebar-icon">🌍</span>
-<span class="sidebar-text">Done-For-You Application</span>
-<span style="font-size:.52rem;font-weight:700;letter-spacing:.8px;background:rgba(20,184,166,.15);color:var(--teal,#E8470F);border-radius:100px;padding:1px 6px;margin-left:auto;flex-shrink:0">NEW</span>
-</a>
 <a class="sidebar-item" href="https://wa.me/2348032925957" target="_blank" rel="noopener">
 <span class="sidebar-icon">💬</span>
 <span class="sidebar-text">WhatsApp Support</span>
@@ -1069,7 +1064,6 @@ function cohortLabelFor(session, rec){
 <div class="wb-content">
 <div class="wb-greeting" id="welcomeGreeting">Good morning! 👋</div>
 <div class="wb-sub">Continue your remote job mastery journey. You're making great progress!</div>
-<a class="wb-chip" href="#" onclick="showView('jobs');return false">🧭 Need us to run the applications? See Done-For-You Application →</a>
 <div class="wb-stats">
 <div class="wb-stat">
 <div class="wb-num" id="wbLessons">0</div>
@@ -1120,7 +1114,6 @@ function cohortLabelFor(session, rec){
 <div id="codeMsg" style="font-size:.78rem;margin-bottom:.5rem;display:none"></div>
 <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.5rem">
 <a class="pb-action" href="https://wa.me/2348032925957" target="_blank" rel="noopener">💬 Get My Access Code</a>
-<a class="pb-action" href="#" onclick="showView('jobs');return false" style="background:rgba(255,87,34,.10);color:var(--accent);border-color:rgba(255,87,34,.3)">🧭 Done-For-You Application</a>
 </div>
 </div>
 </div>
@@ -1225,7 +1218,7 @@ function cohortLabelFor(session, rec){
 <div class="section-title">🧭 Done-For-You Remote Job Application</div>
 <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:clamp(1.3rem,4vw,2rem);max-width:760px;box-shadow:var(--sh)">
 <div style="font-family:var(--font-d);font-size:1.45rem;font-weight:800;color:var(--text);line-height:1.18;margin-bottom:.65rem">You choose the field. ERJ handles the search and applications.</div>
-<p style="font-size:.9rem;color:var(--muted);line-height:1.75;margin:0 0 1.2rem">New places are paused right now. If yours is running, it continues as agreed: ERJ sources verified roles, tailors the application to the opportunity and submits on your behalf.</p>
+<p style="font-size:.9rem;color:var(--muted);line-height:1.75;margin:0 0 1.2rem">If your application service is running, it continues as agreed: ERJ sources verified roles, tailors the application to the opportunity and submits on your behalf.</p>
 <div style="display:flex;gap:.65rem;flex-wrap:wrap">
 <a class="btn-outline" href="https://wa.me/2348032925957?text=DFY%20APPLICATION" rel="noopener" style="text-decoration:none;text-align:center" target="_blank">Ask about DFY on WhatsApp →</a>
 </div>
@@ -1326,7 +1319,6 @@ function openAccountPanel() {
       ${row('Cohort', cohortLabelFor(session, rec))}
       ${row('Enrolled', enrolled)}
       ${row('Stages complete', done + ' / 5')}
-      ${row('Done-For-You Application', 'Available separately')}
     </div>
     <p style="font-size:.76rem;color:var(--muted);line-height:1.65;margin:.9rem 0 1rem">
       Your account and progress are stored in this browser and keyed to your email/cohort.

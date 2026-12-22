@@ -264,7 +264,7 @@
         },
         callback: function () {
           cart = []; save(); render();
-          window.location.href = 'register.html#sec-paystack';
+          window.location.hash = 'sec-paystack';
         },
         onClose: function () { }
       }).openIframe();

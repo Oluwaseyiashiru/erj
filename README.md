@@ -86,17 +86,19 @@ Any page still advertising an open instalment window after that date is stale an
 
 ## The store — two doors on sale (22 December 2026 to 22 March 2027)
 
-Only **Remote Job Foundation Training** (₦250,000) and **CV Fix** (₦30,000) are on sale (`canon.onSale`). Every other product below is paused: its price stays in canon, its page says "Not on sale right now", and nothing on the site sells it. People who already bought one keep what they paid for. To bring everything back, revert the commit that added this section; to bring back one page, delete its `PAUSED` block and restore its store card.
+Only **Remote Job Foundation Training** (₦250,000) and **CV Fix** (₦30,000) are on sale (`canon.onSale`). Every other product below is off the public site: no menu, card, blog post or footer names it. Nothing was redesigned or deleted. Each product page is unchanged at its own address, and the original shop is at `register-full.html`; send those links by hand when a product suits someone. They carry `noindex`, are not in `sitemap.xml`, and anyone holding a link can still open and buy.
+
+The whole site as it stood is on the branch `original-site-2026-12-22`. To bring a product back: put its card in `register.html`, its line in `erj-nav.js` and its id in `canon.onSale`, switch its page back to `index,follow` and add it to `sitemap.xml`. Nine blog posts written about these products are unlisted the same way; their entries are in that branch's `blog.html`.
 
 - **CV Fix credit:** the full ₦30,000 comes off Foundation Training when the buyer joins within 7 days. At most 10 CV Fixes a month.
 - **Proof line:** the site states how many people were trained (462+). It states no placed count unless a list of names backs it.
 
 ## The full catalogue — sixteen doors
 
-This is the catalogue as it stood before the pause.
+This is the full catalogue, shown at `register-full.html`.
 
 
-`register.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Career Development — Self-Study), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, the Placement Engine and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
+`register-full.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Career Development — Self-Study), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, the Placement Engine and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
 
 | Door | Price | Part addressed |
 |------|-------|----------------|

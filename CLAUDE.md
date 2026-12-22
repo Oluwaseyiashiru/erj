@@ -211,10 +211,13 @@ precached; keep it free of shared scripts so it renders with no network.
   thumbsup, typing, headset, desk). A new photo gets a new name; delete the
   file it replaces so no residue ships.
 - On sale until 22 March 2027: only the ids in `canon.onSale` (Foundation Training and
-  CV Fix). Do not link to, price or recommend a paused product on a public page.
-  Paused pages carry a `PAUSED` block at the top of `<main>`. State the trained figure,
+  CV Fix). Do not name, link to, price or recommend any other product on a public page,
+  and never add a "not on sale" notice. Their pages and the original shop
+  (`register-full.html`) stay unchanged, unlinked, `noindex` and out of
+  `sitemap.xml`, for links sent by hand. The site before this change is the
+  branch `original-site-2026-12-22`. State the trained figure,
   never a placed count.
-- The store (`register.html`) is grouped DIY / DWY / DFY. A new product
+- The full store (`register-full.html`) is grouped DIY / DWY / DFY. A new product
   goes into the right group, and each card's `h3` is the product name.
 - WhatsApp prefill text lives in `ERJ_CONFIG.messages`; don't inline new
   copies in pages.

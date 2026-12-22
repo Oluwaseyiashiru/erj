@@ -57,7 +57,7 @@
       blogReact: 'Hello ERJ \u2014 I just read "{title}" on the blog.\n\nMy reaction: {reaction}\n\n{url}',
       blogComment: 'BLOG COMMENT\n\nPost: {title}\n{url}\n\nMy comment: {comment}\n\nName (optional):',
       capacity: 'Hello ERJ \u2014 I would like one of the placement engagements. Are there still places open this month?',
-      /* Mentorine Year Partner (register.html#careerdev): a question before buying. Payment is on Mentorine's Paystack page. */
+      /* Mentorine Year Partner (register-full.html#careerdev): a question before buying. Payment is on Mentorine's Paystack page. */
       careerdev: 'Hello ERJ \u2014 I am looking at the Mentorine Year Partner (every course at The Mentorine School for a year) and I have a question first:\n\n',
       /* Foundation participants claiming the included access (dashboard.html). No payment is asked for. */
       /* Affiliate ambassador enquiries (home, testimonials, jobs pages): data-wa-msg="ambassador". */
@@ -205,12 +205,12 @@
       /* The store, cheapest first. `part` is the Five-Finger part the
          door addresses. `wasNaira` may only be set where that figure
          is a genuine separate-purchase total. */
-      /* On sale now. Every other product below is paused: it keeps its price
-         and link here, but no page may sell it. CV Fix is capped at 10 a month. */
+      /* Shown on the site. Every other product below keeps its price, link and
+         page, but no public page may name or link to it. CV Fix is capped at 10 a month. */
       onSale: ['foundation', 'cvfix'],
       products: [
         { id:'book',       name:'Google Search: Best Kept Open Secret', naira:5000,   unit:'one-time', part:'supply',
-          href:'register.html#book', pay:'https://paystack.com/buy/google-search-best-kept-open-secret', badge:'Start here' },
+          href:'register-full.html#book', pay:'https://paystack.com/buy/google-search-best-kept-open-secret', badge:'Start here' },
         { id:'cvpass',     name:'The CV Engine',                       naira:5000,   unit:'monthly',  part:'representation',
           href:'cvbuilder.html', pay:'https://paystack.shop/pay/84mjv4w4x7' },
         { id:'cvfix',      name:'CV Fix \u2014 one CV, one field',         naira:30000,  unit:'one-time', part:'representation',
@@ -236,20 +236,20 @@
            Mentorine confirms the payment with Paystack and emails the access
            code itself. Every course, 365 days. */
         { id:'careerdev',  name:'Mentorine Year Partner',  naira:15000,  unit:'one-time', part:'capacity',
-          href:'register.html#careerdev', pay:'https://paystack.shop/pay/TMS-Quarterly', badge:'New',
+          href:'register-full.html#careerdev', pay:'https://paystack.shop/pay/TMS-Quarterly', badge:'New',
           partner:'mentorine', accessDays:365,
           /* The stated value of the Foundation bonus: a 3-month Mentorine
              partnership, which Mentorine sells for ₦5,000. Never a
              strike-through on ERJ's own price. */
           valueNaira:5000 },
         { id:'stage1',     name:'Stage 1 \u2014 Remote Mindset Blueprint',  naira:70000,  unit:'one-time', part:'capacity',
-          href:'register.html#stage1', pay:'https://paystack.shop/pay/Stage1' },
+          href:'register-full.html#stage1', pay:'https://paystack.shop/pay/Stage1' },
         { id:'stage3',     name:'Stage 3 \u2014 Async Communication Mastery',naira:70000, unit:'one-time', part:'capacity',
-          href:'register.html#stage3', pay:'https://paystack.shop/pay/stage3alony' },
+          href:'register-full.html#stage3', pay:'https://paystack.shop/pay/stage3alony' },
         { id:'stage4',     name:'Stage 4 \u2014 Start Your Remote Career',  naira:100000, unit:'one-time', part:'representation',
-          href:'register.html#stage4', pay:'https://paystack.shop/pay/stage4only' },
+          href:'register-full.html#stage4', pay:'https://paystack.shop/pay/stage4only' },
         { id:'stage2',     name:'Stage 2 \u2014 The Digital Toolkit',       naira:130000, unit:'one-time', part:'capacity',
-          href:'register.html#stage2', pay:'https://paystack.shop/pay/stage2ai' },
+          href:'register-full.html#stage2', pay:'https://paystack.shop/pay/stage2ai' },
         { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, unit:'one-time', part:'capacity',
           href:'foundationtraining/', pay:'https://paystack.shop/pay/rjmtstages1-4', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
