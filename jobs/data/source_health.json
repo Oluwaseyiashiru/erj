@@ -16,7 +16,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:alpaca": {
-  "read": 75,
+  "read": 76,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -48,7 +48,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:okx": {
-  "read": 416,
+  "read": 419,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -80,7 +80,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:moniepoint": {
-  "read": 59,
+  "read": 58,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:elastic": {
-  "read": 328,
+  "read": 318,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -144,7 +144,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:turing": {
-  "read": 29,
+  "read": 30,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -176,7 +176,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:grafanalabs": {
-  "read": 104,
+  "read": 103,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:cloudflare": {
-  "read": 556,
+  "read": 558,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:datadog": {
-  "read": 396,
+  "read": 393,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -300,7 +300,7 @@
   "last_day": "2026-12-22"
  },
  "lever:jobgether": {
-  "read": 3407,
+  "read": 3775,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -308,7 +308,7 @@
   "last_day": "2026-12-22"
  },
  "lever:rws": {
-  "read": 134,
+  "read": 132,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -395,7 +395,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:M-KOPA": {
-  "read": 49,
+  "read": 51,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -419,7 +419,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:the-global-talent-co": {
-  "read": 23,
+  "read": 22,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -475,7 +475,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:Clera": {
-  "read": 307,
+  "read": 291,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -491,7 +491,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:centreforeffectivealtruism": {
-  "read": 5,
+  "read": 6,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -531,7 +531,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:lilt-production": {
-  "read": 446,
+  "read": 445,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -640,7 +640,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:langchain": {
-  "read": 99,
+  "read": 100,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -679,7 +679,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:goodstack": {
-  "read": 8,
+  "read": 10,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -702,7 +702,7 @@
   "last_day": "2026-12-22"
  },
  "breezy:20four7va": {
-  "read": 104,
+  "read": 103,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -741,7 +741,7 @@
   "last_day": "2026-12-22"
  },
  "breezy:veta-virtual-inc": {
-  "read": 20,
+  "read": 19,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -820,7 +820,7 @@
   "last_day": "2026-12-22"
  },
  "workable:huzzle": {
-  "read": 2255,
+  "read": 2268,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -836,7 +836,7 @@
   "last_day": "2026-12-22"
  },
  "workable:gramian": {
-  "read": 113,
+  "read": 104,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -985,7 +985,7 @@
   "last_day": "2026-12-22"
  },
  "workable:intellecthq": {
-  "read": 399,
+  "read": 398,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -1060,8 +1060,8 @@
   "last_day": "2026-12-22"
  },
  "micro1": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 403: Forbidden",
+  "read": 384,
+  "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
   "last_day": "2026-12-22",
