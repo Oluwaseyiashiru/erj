@@ -7015,33 +7015,6 @@
    "direct": true
   },
   {
-   "id": "14d94191d6",
-   "title": "Software Engineer, Full-stack (React / TypeScript + Java)",
-   "company": "Jobgether partner",
-   "region": "Nigeria",
-   "type": "Contract",
-   "experience": "3+ years",
-   "salary": "€55,000",
-   "bullets": [
-    "Develop and deliver features within React micro-frontends, managing the process from design handover through implementation and production",
-    "Extend Java and Spring backend endpoints when required to support frontend features and product functionality",
-    "Collaborate with designers and product managers to build effective, user-friendly client-facing workflows",
-    "Work with enterprise clients and the Enterprise Delivery squad to ensure consistency, quality, and alignment across product experiences"
-   ],
-   "apply": "https://jobs.lever.co/jobgether/981f7b34-d1ce-46bf-a7fe-ef388076b517",
-   "posted": "2026-12-15",
-   "deadline": null,
-   "checked": "2026-12-22",
-   "added": "2026-12-15",
-   "listed": "2026-12-15",
-   "source": "Lever",
-   "origin": "feed",
-   "ats_id": "981f7b34-d1ce-46bf-a7fe-ef388076b517",
-   "family": "Tech & IT",
-   "why": "Open to candidates in Nigeria by name, and pays in foreign currency (€55,000). Contract work: a fast way to earn a first remote reference.",
-   "direct": true
-  },
-  {
    "id": "5c0cecd12a",
    "title": "Customer Onboarding Specialist",
    "company": "Scale Army",
@@ -12760,6 +12733,34 @@
    "ats_id": "c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14",
    "family": "Tutoring & Teaching",
    "why": "micro1 lists this as fully remote and its posting names no country limit; confirm on the role page before you apply, and pays in foreign currency ($80 – $130 / hour). Contract work: a fast way to earn a first remote reference. US candidates are preferred.",
+   "direct": false,
+   "m1_ok": "2026-12-22"
+  },
+  {
+   "id": "aab2bebf58",
+   "title": "Psychiatrist",
+   "company": "micro1",
+   "region": "Remote — worldwide (micro1 global expert network)",
+   "type": "Contract",
+   "experience": "Not stated",
+   "salary": "$120 – $140 / hour",
+   "bullets": [
+    "clinical assessment",
+    "psychiatric diagnosis",
+    "evidence-based treatment planning",
+    "written and verbal communication"
+   ],
+   "apply": "https://jobs.micro1.ai/post/ba5bbe54-fe56-43e7-adc6-915f2886c887?referralCode=d3605f74-92f0-4f1c-b8e2-4ab757bffc26&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2026-11-23",
+   "deadline": null,
+   "checked": "2026-12-22",
+   "added": "2026-12-22",
+   "listed": "2026-12-22",
+   "source": "micro1 (ERJ referral)",
+   "origin": "feed",
+   "ats_id": "ba5bbe54-fe56-43e7-adc6-915f2886c887",
+   "family": "Executive & Operations",
+   "why": "micro1 lists this as fully remote and its posting names no country limit; confirm on the role page before you apply, and pays in foreign currency ($120 – $140 / hour). Contract work: a fast way to earn a first remote reference.",
    "direct": false,
    "m1_ok": "2026-12-22"
   }
