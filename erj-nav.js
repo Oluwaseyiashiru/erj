@@ -3,7 +3,7 @@
    ERJ UNIFIED NAVIGATION
 
    SEVEN top-level items, everywhere:
-     Home ▾ · Remote Jobs · How We Help ▾ (free and paid, by DIY / DWY / DFY) ·
+     Home ▾ · How We Help ▾ (free and paid, by DIY / DWY / DFY) ·
      Success Stories · Shop · Blog
    Every dropdown shows the same list on every page; the current
    page is marked inside it. A page's own sections live in its
@@ -33,15 +33,8 @@
                 { label: 'Which Is True for You?', href: 'index.html#start' },
                 { label: 'Proof It Works', href: 'index.html#tobi' },
                 { label: 'The Five Parts', href: 'index.html#pledge' },
-                { label: 'Live Remote Jobs', href: 'index.html#jobs-live' },
                 { label: 'Join Cohort 14', href: 'index.html#enrol' }
             ]
-        },
-        {
-            /* The job board is a door of its own, not only an item under Free:
-               supply is the second of the five parts and the first thing many
-               visitors come for. The green dot says it is live. */
-            key: 'jobs', label: 'Remote Jobs', href: 'jobs/', keys: ['jobboard'], live: true
         },
         {
             /* One door for every way we help, free and paid, grouped by how the
@@ -56,7 +49,7 @@
                 { label: 'Foundation Training', href: 'foundationtraining/', keys: ['mastery'] },
                 { label: 'Enrol Someone Else', href: 'gift/', keys: ['gift'] },
                 { heading: 'Done for you', sub: 'We do it for you' },
-                { label: 'Remote Job Board', href: 'jobs/', keys: [], free: true },
+                { label: 'Remote Job Board', href: 'jobs/', keys: ['jobboard'], free: true },
                 { label: 'CV Fix', href: 'register.html#cvfix', keys: [] },
                 { all: true, label: 'Not sure? Your starting line', href: 'starthere.html' }
             ]

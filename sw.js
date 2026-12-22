@@ -2,7 +2,7 @@
    EVERYTHING REMOTE JOB — SERVICE WORKER
    Cache-first for app shell, network-first for fonts
 ═══════════════════════════════════════════════════════ */
-const CACHE = 'erj-site-20261222b';
+const CACHE = 'erj-site-20261222c';
 const OFFLINE = '/offline.html';
 
 /* SHELL is what a first-time visitor pays for before anything renders. It had
@@ -27,7 +27,7 @@ const SHELL = [
   '/fonts/inter-300.woff2',
   '/fonts/inter-400.woff2',
   '/fonts/inter-500.woff2',
-  '/erj-nav.js?v=20261222a',
+  '/erj-nav.js?v=20261222b',
   '/erj-track.js?v=20261104b',
   '/erj-theme.js?v=20260911a',
   '/erj-config.js?v=20261222a',

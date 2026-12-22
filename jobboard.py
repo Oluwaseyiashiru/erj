@@ -1197,6 +1197,7 @@ MICRO1_LIMIT = re.compile(
     r"\bRemote\s*[-–—(]\s*\(?(USA?|United States)\b|\b(USA?|United States|UK|Canada)\s+only\b|"
     r"located in the (United States|US|USA|UK|United Kingdom|Canada)\b|"
     r"\b(US|United States|UK|Canadian)\s+(residents?|citizens?)\b", re.I)
+MICRO1_PREFERS = re.compile(r"\bUSA? (candidates?|applicants?) preferred\b", re.I)  # a preference, not a limit
 _M1_TEXT = {}
 _M1_ERR = []
 
@@ -1245,7 +1246,7 @@ def micro1_page_text(url):
 def micro1_limited(url):
     """Why this role is closed to Nigeria, from its own text, or '' when it names no limit
     (or could not be read: such roles are re-read on a later run, see cmd_micro1_recheck)."""
-    m = MICRO1_LIMIT.search(micro1_page_text(url))
+    m = MICRO1_LIMIT.search(MICRO1_PREFERS.sub("", micro1_page_text(url)))
     return f"micro1 role limited to {m.group(0).strip()}" if m else ""
 
 
@@ -1936,6 +1937,8 @@ def cmd_micro1_recheck(cfg, log, cap=60):
         else:
             j["m1_ok"] = today().isoformat()
             j["why"] = why_line(j)
+            if MICRO1_PREFERS.search(micro1_page_text(j["apply"])):
+                j["why"] += " US candidates are preferred."
     live["listings"] = [j for j in live["listings"] if j not in gone]
     archive["listings"] += gone
     save(F_LIVE, live)
