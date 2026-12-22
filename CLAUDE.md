@@ -251,9 +251,9 @@ precached; keep it free of shared scripts so it renders with no network.
   page's instalment line (`data-from` / `data-until`) and the store's transfer
   note follow the same order.
   From Cohort 15 on, ₦100,000 paid by the window's last day holds a seat
-  (before 3 January 2027, any amount); the balance and any
-  refund request are due by the enrolment gate, the Sunday (8:00 PM WAT) before
-  the Monday class, for every cohort. Keep the page copy to a few short lines.
+  (before 3 January 2027, any amount); the balance is due by the enrolment gate, the Sunday
+  (8:00 PM WAT) before the Monday class, for every cohort. Refunds are after
+  Stage 1, before Stage 2 begins: what was paid, minus ₦70,000 for Stage 1. Keep the page copy to a few short lines.
 - The Launchpad (`masterclass/index.html`, the URL is kept) runs every Saturday
   at 4:00 PM WAT. Its countdown computes the next Saturday in the browser, so
   no date is edited by hand; the Zoom registration link must be for a
