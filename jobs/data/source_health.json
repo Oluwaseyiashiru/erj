@@ -176,7 +176,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:grafanalabs": {
-  "read": 103,
+  "read": 102,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -1060,7 +1060,7 @@
   "last_day": "2026-12-22"
  },
  "micro1": {
-  "read": 386,
+  "read": 387,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
