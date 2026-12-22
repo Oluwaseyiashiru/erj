@@ -61,6 +61,7 @@ PAGE = os.path.join(JOBS, "index.html")
 F_CONFIG = os.path.join(DATA, "config.json")
 F_LIVE = os.path.join(DATA, "listings.json")
 F_ARCHIVE = os.path.join(DATA, "archive.json")
+F_HEALTH = os.path.join(os.path.dirname(F_ARCHIVE), "source_health.json")
 
 WAT = dt.timezone(dt.timedelta(hours=1))
 UA = "Mozilla/5.0 (compatible; ERJ-JobBoard/1.0; +https://everythingremotejob.com/jobs/)"
@@ -1000,6 +1001,30 @@ BROWSER_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.3
               "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 
 
+def firecrawl_get_json(url):
+    """For sources that refuse GitHub's servers (micro1 answers 403): read the same public URL
+    through Firecrawl. Only used when the FIRECRAWL_API_KEY Actions secret exists and the direct
+    request was refused. Returns parsed JSON, or None when no key is set."""
+    key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
+    if not key:
+        return None
+    last = None
+    for ver in ("v2", "v1"):
+        try:
+            req = urllib.request.Request(
+                f"https://api.firecrawl.dev/{ver}/scrape",
+                data=json.dumps({"url": url, "formats": ["markdown"], "maxAge": 0}).encode(),
+                headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                d = json.loads(r.read().decode("utf-8", "replace"))
+            md = ((d.get("data") or {}).get("markdown")) or ""
+            m = re.search(r"```json\s*(.*?)\s*```", md, re.S)
+            return json.loads(m.group(1) if m else md)
+        except Exception as e:
+            last = e
+    raise last
+
+
 def get_json(url, timeout=30, tries=3):
     """GET JSON, retrying twice: one slow or refused answer should not empty a source for the day."""
     headers = {"User-Agent": BROWSER_UA, "Accept": "application/json, text/plain, */*"}
@@ -1015,13 +1040,29 @@ def get_json(url, timeout=30, tries=3):
             last = e
             if e.code in (400, 401, 404, 410):
                 break
+            if e.code in (403, 429) and os.environ.get("FIRECRAWL_API_KEY"):
+                break  # this host refuses GitHub's servers: go straight to the Firecrawl route
         except Exception as e:  # timeouts, resets
             last = e
         __import__("time").sleep(4 * (n + 1))
+    if os.environ.get("FIRECRAWL_API_KEY") and not (isinstance(last, urllib.error.HTTPError) and last.code in (400, 401, 404, 410)):
+        try:
+            got = firecrawl_get_json(url)
+            if got is not None:
+                return got
+        except Exception:
+            pass
     raise last
 
 
-AGGREGATORS = {"Remotive", "Jobicy", "We Work Remotely"}
+def post_json(url, body, timeout=30):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
+        "User-Agent": BROWSER_UA, "Accept": "application/json", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+AGGREGATORS = {"Remotive", "Jobicy", "We Work Remotely", "Remotiko"}
 
 
 def feed_wwr(cfg):
@@ -1191,73 +1232,228 @@ def feed_workable(slug):
         }
 
 
+def _get_page(u, n=800_000):
+    req = urllib.request.Request(u, headers={"User-Agent": BROWSER_UA})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return r.read(n).decode("utf-8", "replace")
+
+
+CLOSED_PAGE = re.compile(
+    r"no longer accepting applications|applications? (are |is )?(now |currently )?closed|"
+    r"position (has been|is) (filled|closed)|this (job|role|position) (is|has been) (closed|filled)", re.I)
+
+
+def _page_postings(u, page, root):
+    """One job page -> listings. Reads the schema.org JobPosting the page carries; pages without
+    one (a hand-built careers site) are read from the visible title and the chips under it
+    ('Virtual Nation · Nigeria · Remote · Full-time'). A page with no posting date is dated the
+    day it is first seen, so it is judged by the same freshness and expiry rules as the rest."""
+    from urllib.parse import urlparse
+    if CLOSED_PAGE.search(page):
+        return
+    found = False
+    for block in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page):
+        try:
+            data = json.loads(block.strip())
+        except Exception:
+            continue
+        items = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        for x in items:
+            if not isinstance(x, dict) or x.get("@type") != "JobPosting":
+                continue
+            found = True
+            vt = parse_date(x.get("validThrough"))
+            if vt and vt < today():
+                continue
+            req_locs = x.get("applicantLocationRequirements") or []
+            req_locs = req_locs if isinstance(req_locs, list) else [req_locs]
+            names = [clean(l.get("name") if isinstance(l, dict) else l) for l in req_locs]
+            remote = str(x.get("jobLocationType", "")).upper() == "TELECOMMUTE"
+            where = " / ".join(n for n in names if n)
+            if not where and not remote:  # an on-site posting names its place under jobLocation
+                jl = x.get("jobLocation")
+                for l in (jl if isinstance(jl, list) else [jl] if jl else []):
+                    ac = ((l or {}).get("address") or {}).get("addressCountry") if isinstance(l, dict) else ""
+                    ac = ac.get("name") if isinstance(ac, dict) else ac
+                    where = " / ".join(v for v in (where, clean(ac)) if v)
+            org = x.get("hiringOrganization") or {}
+            yield {
+                "title": x.get("title"), "company": (org.get("name") if isinstance(org, dict) else org) or urlparse(root).netloc,
+                "location": ("Remote — " if remote else "") + (where or ("Worldwide" if remote and not names else "")),
+                "desc": x.get("description") or "", "type": job_type(str(x.get("employmentType") or "")),
+                "posted": parse_date(x.get("datePosted")) or today(), "deadline": vt,
+                "apply": u, "source": "Company site", "remote": remote,
+            }
+    if found:
+        return
+    m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", page)
+    if not m:
+        return
+    title = clean(html_text(m.group(1)))
+    tail = re.sub(r"(?is)<svg.*?</svg>", "", page[m.end(): m.end() + 6000])
+    chips = [clean(c) for c in re.findall(r"<span[^>]*>\s*([^<]{2,40}?)\s*</span>", tail)][:5]
+    blob = " ".join(chips)
+    remote = bool(re.search(r"\bremote\b", blob, re.I))
+    where = ", ".join(c for c in chips if re.search(r"nigeria|africa|worldwide|global|anywhere|international", c, re.I))
+    if not title or not (remote or where):
+        return
+    body = re.sub(r"(?is)<(script|style|svg)[^>]*>.*?</\1>", " ", page[m.end():])
+    yield {
+        "title": title, "company": chips[0] if chips else urlparse(root).netloc,
+        "location": ("Remote — " if remote else "") + where, "desc": body,
+        "type": job_type(blob), "posted": today(), "apply": u, "source": "Company site", "remote": remote,
+    }
+
+
 def feed_sitepages(base):
     """Company careers pages on their own website (no ATS). Job pages are found
-    through the site's sitemap (or links on the careers page) and read from the
-    schema.org JobPosting each page carries. Closed pages are skipped."""
+    through the site's sitemap (or the links on the careers page) and read by _page_postings."""
     from urllib.parse import urljoin, urlparse
     base = base if base.startswith("http") else "https://" + base
     root = "{0.scheme}://{0.netloc}".format(urlparse(base))
     path = urlparse(base).path.rstrip("/") or "/careers"
-    def get(u, n=800_000):
-        req = urllib.request.Request(u, headers={"User-Agent": BROWSER_UA})
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return r.read(n).decode("utf-8", "replace")
     urls = []
+    try:  # a careers page that says applications are closed publishes nothing until it reopens
+        if CLOSED_PAGE.search(_get_page(base)):
+            return
+    except Exception:
+        pass
     for sm in (root + "/sitemap.xml", root + "/sitemap_index.xml"):
         try:
-            xml = get(sm)
+            xml = _get_page(sm)
         except Exception:
             continue
         locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
         for sub in [l for l in locs if l.endswith(".xml")][:5]:
             try:
-                locs += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get(sub))
+                locs += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", _get_page(sub))
             except Exception:
                 pass
         urls += [l for l in locs if urlparse(l).path.rstrip("/").startswith(path + "/")]
         if urls:
             break
     if not urls:
-        page = get(base)
+        page = _get_page(base)
         urls = [urljoin(base, h) for h in re.findall(r'href="([^"#?]+)"', page)
                 if urlparse(urljoin(base, h)).path.rstrip("/").startswith(path + "/")]
     seen = set()
-    for u in urls[:40]:
+    for u in urls[:60]:
         if u in seen:
             continue
         seen.add(u)
         try:
-            page = get(u)
+            page = _get_page(u)
         except Exception:
             continue
-        if re.search(r"no longer accepting applications|position (has been|is) (filled|closed)|this (job|role) is closed", page, re.I):
+        yield from _page_postings(u, page, root)
+
+
+def feed_jazzhr(slug):
+    """JazzHR boards (name.applytojob.com): the board lists every role; each role page carries its own JobPosting."""
+    base = f"https://{slug}.applytojob.com"
+    page = _get_page(base + "/apply")
+    seen = set()
+    for h in re.findall(r'href="(https://[a-z0-9\-]+\.applytojob\.com/apply/[A-Za-z0-9]+/[^"#?]+|/apply/[A-Za-z0-9]+/[^"#?]+)"', page):
+        u = h if h.startswith("http") else base + h
+        if u in seen:
             continue
-        for block in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page):
-            try:
-                data = json.loads(block.strip())
-            except Exception:
-                continue
-            items = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
-            for x in items:
-                if not isinstance(x, dict) or x.get("@type") != "JobPosting":
+        seen.add(u)
+        if len(seen) > 80:
+            break
+        try:
+            yield from _page_postings(u, _get_page(u), base)
+        except Exception:
+            continue
+
+
+def feed_bamboohr(slug):
+    """BambooHR careers pages (name.bamboohr.com/careers): a public JSON list, one detail call per role."""
+    base = f"https://{slug}.bamboohr.com/careers"
+    for r in (get_json(base + "/list").get("result") or []):
+        try:
+            d = ((get_json(f"{base}/{r['id']}/detail").get("result") or {}).get("jobOpening")) or {}
+        except Exception:
+            continue
+        if d.get("jobOpeningStatus") not in (None, "Open"):
+            continue
+        loc = d.get("location") or {}
+        where = ", ".join(v for v in (clean(loc.get("city")), clean(loc.get("state")), clean(loc.get("addressCountry"))) if v)
+        remote = str(d.get("locationType") or r.get("locationType")) == "1" or str(r.get("isRemote")).lower() == "true"
+        yield {
+            "title": clean(d.get("jobOpeningName") or r.get("jobOpeningName")), "company": slug,
+            "location": ("Remote — " + where if remote and where else "Remote" if remote else where), "desc": d.get("description") or "",
+            "type": job_type(d.get("employmentStatusLabel")), "posted": parse_date(d.get("datePosted")),
+            "apply": d.get("jobOpeningShareUrl") or f"{base}/{r['id']}", "source": "BambooHR",
+            "ats_id": str(r.get("id")), "remote": remote,
+        }
+
+
+def feed_workday(spec):
+    """Workday career sites ("host/site", e.g. rockymountain.wd1.myworkdayjobs.com/rmi) through the
+    public search the page itself uses. Two searches (Nigeria, Africa); each role's own page gives the
+    posting date, location and remote type."""
+    host, _, site = spec.partition("/")
+    tenant = host.split(".")[0]
+    api = f"https://{host}/wday/cxs/{tenant}/{site}"
+    seen = set()
+    for q in ("Nigeria", "Africa"):
+        for offset in (0, 20, 40):
+            rows = (post_json(api + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": q}).get("jobPostings")) or []
+            for r in rows:
+                path = r.get("externalPath")
+                if not path or path in seen:
                     continue
-                vt = parse_date(x.get("validThrough"))
-                if vt and vt < today():
+                seen.add(path)
+                try:
+                    info = (get_json(api + path).get("jobPostingInfo")) or {}
+                except Exception:
                     continue
-                req_locs = x.get("applicantLocationRequirements") or []
-                req_locs = req_locs if isinstance(req_locs, list) else [req_locs]
-                names = [clean(l.get("name") if isinstance(l, dict) else l) for l in req_locs]
-                remote = str(x.get("jobLocationType", "")).upper() == "TELECOMMUTE"
-                where = " / ".join(n for n in names if n)
-                org = x.get("hiringOrganization") or {}
+                locs = [clean(info.get("location"))] + [clean(l) for l in (info.get("additionalLocations") or [])]
+                remote = "remote" in (clean(info.get("remoteType")) + " " + clean(r.get("locationsText"))).lower()
                 yield {
-                    "title": x.get("title"), "company": (org.get("name") if isinstance(org, dict) else org) or urlparse(root).netloc,
-                    "location": ("Remote — " if remote else "") + (where or ("Worldwide" if remote and not names else "")),
-                    "desc": x.get("description") or "", "type": job_type(str(x.get("employmentType") or "")),
-                    "posted": parse_date(x.get("datePosted")), "deadline": vt,
-                    "apply": u, "source": "Company site", "remote": remote,
+                    "title": clean(info.get("title") or r.get("title")), "company": host.split(".")[0],
+                    "location": (("Remote — " if remote else "") + " / ".join(l for l in locs if l)).strip(" —") or ("Remote" if remote else ""),
+                    "desc": info.get("jobDescription") or "", "type": job_type(info.get("timeType")),
+                    "posted": parse_date(info.get("startDate")), "apply": info.get("externalUrl") or f"https://{host}/{site}{path}",
+                    "source": "Workday", "ats_id": clean(info.get("jobReqId")), "remote": remote,
                 }
+            if len(rows) < 20:
+                break
+
+
+def feed_remotiko():
+    """Remotiko (WordPress job board): each listing carries the employer's own apply link and a
+    location line. It is an aggregator, so the strict aggregator rule decides what is eligible."""
+    import html as _html
+    for page in (1, 2, 3):
+        try:
+            rows = get_json("https://remotiko.com/wp-json/wp/v2/job-listings?per_page=100&page=%d"
+                            "&_fields=id,date,link,title,content,meta" % page)
+        except urllib.error.HTTPError as e:
+            if e.code == 400:  # past the last page
+                break
+            raise
+        if not rows:
+            break
+        for x in rows:
+            m = x.get("meta") or {}
+            if str(m.get("_filled") or "0") not in ("0", ""):
+                continue
+            apply = clean(m.get("_application"))
+            if not apply.startswith("http"):
+                continue
+            remote = str(m.get("_remote_position") or "") in ("1", "true")
+            loc = clean(m.get("_job_location"))
+            yield {
+                "title": clean(_html.unescape(((x.get("title") or {}).get("rendered")) or "")),
+                "company": clean(m.get("_company_name")),
+                "location": ("Remote — " + loc if remote and loc else loc or ("Remote" if remote else "")),
+                "desc": ((x.get("content") or {}).get("rendered")) or "",
+                "posted": parse_date(x.get("date")), "apply": apply, "source": "Remotiko",
+                "ats_id": str(x.get("id")), "remote": remote,
+            }
+        if len(rows) < 100:
+            break
 
 
 def iter_feeds(cfg, log):
@@ -1281,6 +1477,14 @@ def iter_feeds(cfg, log):
         plan.append((f"breezy:{b}", lambda n=b: feed_breezy(n)))
     for b in f.get("workable", []):
         plan.append((f"workable:{b}", lambda n=b: feed_workable(n)))
+    for b in f.get("bamboohr", []):
+        plan.append((f"bamboohr:{b}", lambda n=b: feed_bamboohr(n)))
+    for b in f.get("jazzhr", []):
+        plan.append((f"jazzhr:{b}", lambda n=b: feed_jazzhr(n)))
+    for b in f.get("workday", []):
+        plan.append((f"workday:{b}", lambda n=b: feed_workday(n)))
+    if f.get("remotiko"):
+        plan.append(("Remotiko", lambda: feed_remotiko()))
     for b in f.get("sitepages", []):
         plan.append((f"site:{b}", lambda n=b: feed_sitepages(n)))
     if (f.get("micro1") or {}).get("fetch") and f["micro1"].get("referral_code"):
@@ -1293,10 +1497,24 @@ def iter_feeds(cfg, log):
         except Exception as e:  # one dead feed never stops the run
             return name, [], f"{type(e).__name__}: {e}"[:200]
 
+    health = load(F_HEALTH, {})
+    stamp = today().isoformat()
     with ThreadPoolExecutor(max_workers=6) as ex:
         for name, items, err in ex.map(run, plan):
             log["feeds"][name] = err or f"{len(items)} listings read"
             jobs.extend(items)
+            h = health.get(name) or {}
+            h.update({"read": len(items), "error": err, "checked": stamp})
+            if err or not items:
+                h["quiet_days"] = (h.get("quiet_days") or 0) + (0 if h.get("last_day") == stamp else 1)
+            else:
+                h["quiet_days"] = 0
+                h["last_ok"] = stamp
+            h["last_day"] = stamp
+            health[name] = h
+    for name in [n for n in health if n not in {p[0] for p in plan}]:
+        del health[name]  # a source taken out of config.json leaves the report
+    save(F_HEALTH, health)
     return jobs
 
 

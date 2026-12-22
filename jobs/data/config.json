@@ -156,7 +156,13 @@
   "census": "CENSUS",
   "sandtechholdingslimited": "Sand Technologies",
   "superside": "Superside",
-  "rwazi": "Rwazi"
+  "rwazi": "Rwazi",
+  "educate": "Educate!",
+  "amini": "Amini",
+  "umbrellabpo": "Umbrella BPO",
+  "rockymountain": "RMI",
+  "openhillglobal.com": "OpenHill Global",
+  "10alytics.io": "10Alytics"
  },
  "feeds": {
   "enabled": true,
@@ -190,7 +196,11 @@
    "mozilla",
    "5ca",
    "nysonian",
-   "sandtechholdingslimited"
+   "sandtechholdingslimited",
+   "automatticcareers",
+   "xai",
+   "growetalents",
+   "educate"
   ],
   "lever": [
    "raya",
@@ -207,7 +217,8 @@
    "metabase",
    "soum",
    "caliza-financial-technologies",
-   "superside"
+   "superside",
+   "kraken"
   ],
   "ashby": [
    "Scale Army Careers",
@@ -296,8 +307,8 @@
   ],
   "micro1": {
    "referral_code": "d3605f74-92f0-4f1c-b8e2-4ab757bffc26",
-   "note": "micro1 roles now come in through the ERJ search sheets (micro1 Referral tab), which keep the referral code on every link. Set fetch to true to have the Action try micro1's API directly (it refuses GitHub's servers with 403).",
-   "fetch": false
+   "note": "micro1 roles come in through the daily run. micro1 refuses GitHub's servers (403), so the run reads the same public list through Firecrawl when the FIRECRAWL_API_KEY Actions secret is set; without it this source reads nothing.",
+   "fetch": true
   },
   "mercor": {
    "referral_link": "https://t.mercor.com/DIMIE",
@@ -307,8 +318,20 @@
   },
   "sitepages": [
    "https://www.vtnation.com/careers/",
-   "https://www.kashiahq.com/careers/"
-  ]
+   "https://www.kashiahq.com/careers/",
+   "https://openhillglobal.com/careers",
+   "https://10alytics.io/careers"
+  ],
+  "bamboohr": [
+   "amini"
+  ],
+  "jazzhr": [
+   "umbrellabpo"
+  ],
+  "workday": [
+   "rockymountain.wd1.myworkdayjobs.com/rmi"
+  ],
+  "remotiko": true
  },
  "company_daily_caps": {},
  "company_max_age_days": {

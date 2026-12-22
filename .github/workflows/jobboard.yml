@@ -9,8 +9,11 @@ name: Job board
 #      jobs/data/config.json (no daily cap: every eligible role goes up)
 #   3. re-opens every live apply link and takes down closed roles
 #   4. removes expired roles and rebuilds jobs/index.html
-# No Firecrawl here: every source is a free public API. The run report
-# (what was added, closed, turned away and why) is in the Actions log.
+# Every source is a free public API or a company page. Two hosts refuse
+# GitHub's servers (micro1's list is one): for them the run reads the same
+# public page through Firecrawl, but only when the FIRECRAWL_API_KEY Actions
+# secret exists. The run report (what was added, closed, turned away and why)
+# is in the Actions log; jobs/data/source_health.json shows which sources read nothing.
 
 on:
   schedule:
@@ -57,6 +60,7 @@ jobs:
       - name: Update the board
         env:
           JOBBOARD_SUMMARY: ${{ runner.temp }}/jobboard-summary.txt
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: python3 jobboard.py daily
 
       # A scheduled blog post goes live at midnight WAT. The sitemap workflow
