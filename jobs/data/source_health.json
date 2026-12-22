@@ -120,7 +120,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:elastic": {
-  "read": 318,
+  "read": 317,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:cloudflare": {
-  "read": 558,
+  "read": 559,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -200,7 +200,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:mozilla": {
-  "read": 156,
+  "read": 146,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -260,7 +260,7 @@
   "last_day": "2026-12-22"
  },
  "lever:raya": {
-  "read": 8,
+  "read": 6,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -284,7 +284,7 @@
   "last_day": "2026-12-22"
  },
  "lever:getwingapp": {
-  "read": 430,
+  "read": 432,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -387,7 +387,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:Scale Army Careers": {
-  "read": 76,
+  "read": 75,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -475,7 +475,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:Clera": {
-  "read": 291,
+  "read": 307,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -499,7 +499,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:supabase": {
-  "read": 83,
+  "read": 84,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -1060,7 +1060,7 @@
   "last_day": "2026-12-22"
  },
  "micro1": {
-  "read": 384,
+  "read": 386,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
