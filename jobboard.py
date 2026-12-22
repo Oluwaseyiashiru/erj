@@ -18,6 +18,7 @@ Commands (run from the repo root):
   python3 jobboard.py build              # expire old rows and re-render jobs/index.html
   python3 jobboard.py build --check      # CI: fail if jobs/index.html is out of date
   python3 jobboard.py remove ID|URL      # take one listing down by hand
+  python3 jobboard.py micro1-recheck     # read live micro1 roles' own pages; drop US/Canada-only ones
   python3 jobboard.py micro1-import P1.json [P2.json ...]
                                          # add today's micro1 roles from saved pages of
                                          # micro1's referral job list (used by the scheduled
@@ -484,7 +485,10 @@ def why_line(j):
     """'WHY IT MADE THE BOARD' — written from the listing's own facts, never invented."""
     region = j["region"].lower()
     parts = []
-    if "nigeria" in region or "lagos" in region or "abuja" in region:
+    if (j.get("company") or "").lower() == "micro1":
+        # micro1 pages carry one stock list of countries; only the role text can limit a country
+        parts.append("micro1 lists this as fully remote and its posting names no country limit; confirm on the role page before you apply")
+    elif "nigeria" in region or "lagos" in region or "abuja" in region:
         parts.append("Open to candidates in Nigeria by name")
     elif "africa" in region:
         parts.append("Open across Africa, Nigeria included")
@@ -1188,6 +1192,50 @@ LICENSED = re.compile(r"\b(attorney|litigator|bar[- ]admitted|licensed|board[- ]
                       r"(british|american|australian|canadian|irish|scottish) english)\b", re.I)
 
 
+MICRO1_LIMIT = re.compile(
+    r"\bUS[- ]only\b|\b(USA?|U\.S\.|United States)\s*(&amp;|&|and)\s*Canada\b|\bUSA?\s*[-–—]\s*Remote\b|"
+    r"\bRemote\s*[-–—(]\s*\(?(USA?|United States)\b|\b(USA?|United States|UK|Canada)\s+only\b|"
+    r"located in the (United States|US|USA|UK|United Kingdom|Canada)\b|"
+    r"\b(US|United States|UK|Canadian)\s+(residents?|citizens?)\b", re.I)
+_M1_TEXT = {}
+
+
+def micro1_page_text(url):
+    """The role's own text from its micro1 page (its JSON-LD carries the full description).
+    micro1 answers 403 to GitHub's servers, so fall back to Firecrawl when the key exists.
+    Returns '' when neither route could read it."""
+    url = re.sub(r"\?.*", "", url or "")
+    if url in _M1_TEXT:
+        return _M1_TEXT[url]
+    txt = ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            txt = r.read(900_000).decode("utf-8", "replace")
+    except Exception:
+        key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
+        if key:
+            try:
+                req = urllib.request.Request(
+                    "https://api.firecrawl.dev/v2/scrape",
+                    data=json.dumps({"url": url, "formats": ["markdown"], "maxAge": 0}).encode(),
+                    headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    txt = ((json.loads(r.read().decode("utf-8", "replace")).get("data") or {}).get("markdown")) or ""
+            except Exception:
+                txt = ""
+    txt = html.unescape(txt.replace("\\u0026", "&"))
+    _M1_TEXT[url] = txt
+    return txt
+
+
+def micro1_limited(url):
+    """Why this role is closed to Nigeria, from its own text, or '' when it names no limit
+    (or could not be read: such roles are re-read on a later run, see cmd_micro1_recheck)."""
+    m = MICRO1_LIMIT.search(micro1_page_text(url))
+    return f"micro1 role limited to {m.group(0).strip()}" if m else ""
+
+
 def feed_micro1(code):
     """micro1 jobs straight from the public list behind ERJ's referral page. Every apply
     link carries the referral code, so applications are credited to ERJ automatically."""
@@ -1576,6 +1624,8 @@ def cmd_fetch(cfg, log):
                 ok, why = False, "needs another language"
             elif LICENSED.search(title):
                 ok, why = False, "needs a licence or clearance from another country"
+            elif micro1_limited(apply):
+                ok, why = False, "micro1 role limited to one or two countries"
         if ok and x.get("source") == "Workable" and not x.get("remote"):
             ok, why = False, "Workable role is not remote"
         if ok and not_english(title, x.get("desc"), " ".join(x.get("skills") or [])):
@@ -1853,6 +1903,32 @@ def region_names_nigeria_or_africa(j):
     and must pass the country rule. Silence ('Remote') never qualifies, whatever the source."""
     r = j.get("region") or ""
     return bool(OPEN_WORDS.search(r)) and region_open_to_nigeria(r)
+
+
+def cmd_micro1_recheck(cfg, log, cap=80):
+    """Read each live micro1 role's own page once (cap per run, so a Firecrawl run stays small).
+    A role whose text limits it to the US, Canada or similar is taken down; a clean read is
+    stamped m1_ok and gets the honest 'why' line. Unreadable pages are tried again next run."""
+    live = load(F_LIVE, {"listings": []})
+    archive = load(F_ARCHIVE, {"listings": []})
+    todo = [j for j in live["listings"] if (j.get("company") or "").lower() == "micro1" and not j.get("m1_ok")][:cap]
+    gone = []
+    for j in todo:
+        if not micro1_page_text(j["apply"]):
+            continue
+        if micro1_limited(j["apply"]):
+            j["closed"] = today().isoformat()
+            j["closed_reason"] = micro1_limited(j["apply"])
+            gone.append(j)
+        else:
+            j["m1_ok"] = today().isoformat()
+            j["why"] = why_line(j)
+    live["listings"] = [j for j in live["listings"] if j not in gone]
+    archive["listings"] += gone
+    save(F_LIVE, live)
+    save(F_ARCHIVE, archive)
+    log["closed"] += [f"{j['title']} ({j['closed_reason']})" for j in gone]
+    print(f"micro1-recheck: read {len([j for j in todo if j.get('m1_ok') or j in gone])} of {len(todo)}, took down {len(gone)}")
 
 
 def cmd_expire(cfg, log):
@@ -2388,10 +2464,13 @@ def main(argv):
             cmd_fetch(cfg, log)
         cmd_direct(cfg, log)
         cmd_check(cfg, log)
+        cmd_micro1_recheck(cfg, log)
         cmd_expire(cfg, log)
         cmd_build(cfg)
         print_log(log)
         write_summary(log)
+    elif cmd == "micro1-recheck":
+        cmd_micro1_recheck(cfg, log); cmd_build(cfg); print_log(log)
     elif cmd == "import":
         if len(argv) < 3:
             sys.exit("usage: jobboard.py import FILE.xlsx [--all]")
