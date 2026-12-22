@@ -268,7 +268,7 @@
   "last_day": "2026-12-22"
  },
  "lever:weloglobal": {
-  "read": 451,
+  "read": 450,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -300,7 +300,7 @@
   "last_day": "2026-12-22"
  },
  "lever:jobgether": {
-  "read": 3076,
+  "read": 3083,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -851,7 +851,7 @@
   "last_day": "2026-12-22"
  },
  "workable:chemin": {
-  "read": 53,
+  "read": 52,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -1016,11 +1016,12 @@
   "last_day": "2026-12-22"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "read": 3,
+  "error": null,
   "checked": "2026-12-22",
-  "quiet_days": 1,
-  "last_day": "2026-12-22"
+  "quiet_days": 0,
+  "last_day": "2026-12-22",
+  "last_ok": "2026-12-22"
  },
  "Remotiko": {
   "read": 300,
@@ -1059,10 +1060,11 @@
   "last_day": "2026-12-22"
  },
  "micro1": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 403: Forbidden",
+  "read": 382,
+  "error": null,
   "checked": "2026-12-22",
-  "quiet_days": 1,
-  "last_day": "2026-12-22"
+  "quiet_days": 0,
+  "last_day": "2026-12-22",
+  "last_ok": "2026-12-22"
  }
 }
