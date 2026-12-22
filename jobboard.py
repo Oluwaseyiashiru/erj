@@ -1217,12 +1217,20 @@ def micro1_page_text(url):
         key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
         if key:
             try:
-                req = urllib.request.Request(
-                    "https://api.firecrawl.dev/v2/scrape",
-                    data=json.dumps({"url": url, "formats": ["markdown"], "maxAge": 0}).encode(),
-                    headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=90) as r:
-                    txt = ((json.loads(r.read().decode("utf-8", "replace")).get("data") or {}).get("markdown")) or ""
+                for attempt in (1, 2):
+                    # Firecrawl's plan allows about 10 requests a minute: pace them, retry a 429 once
+                    __import__("time").sleep(6.5 if attempt == 1 else 40)
+                    try:
+                        req = urllib.request.Request(
+                            "https://api.firecrawl.dev/v2/scrape",
+                            data=json.dumps({"url": url, "formats": ["markdown"], "maxAge": 0}).encode(),
+                            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+                        with urllib.request.urlopen(req, timeout=90) as r:
+                            txt = ((json.loads(r.read().decode("utf-8", "replace")).get("data") or {}).get("markdown")) or ""
+                        break
+                    except urllib.error.HTTPError as e:
+                        if e.code != 429 or attempt == 2:
+                            raise
             except Exception as e:  # shown in the run log; never contains the key
                 body = e.read(200).decode("utf-8", "replace") if isinstance(e, urllib.error.HTTPError) else ""
                 _M1_ERR.append(f"{type(e).__name__}: {e} {body}".strip()[:240])
@@ -1910,7 +1918,7 @@ def region_names_nigeria_or_africa(j):
     return bool(OPEN_WORDS.search(r)) and region_open_to_nigeria(r)
 
 
-def cmd_micro1_recheck(cfg, log, cap=80):
+def cmd_micro1_recheck(cfg, log, cap=60):
     """Read each live micro1 role's own page once (cap per run, so a Firecrawl run stays small).
     A role whose text limits it to the US, Canada or similar is taken down; a clean read is
     stamped m1_ok and gets the honest 'why' line. Unreadable pages are tried again next run."""
