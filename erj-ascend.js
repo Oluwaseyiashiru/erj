@@ -75,7 +75,8 @@
     var beyond = core && has(6);          // Stage 6+ means they are already in the Circle
 
     if (beyond) return LADDER.ambassador;
-    if (core) return LADDER.inner;        // every Foundation graduate: the Inner Circle
+    // paused with every product outside canon.onSale; return LADDER.inner to bring it back
+    if (core) return null;
     return null;                          // still working through 1–4: sell nothing
   }
 

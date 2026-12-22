@@ -36,7 +36,7 @@
       lead: 'A cohort has a date. Your job hunt doesn\u2019t.',
       body: 'These doors open the day you walk through them \u2014 no gate, no waiting list.',
       doors: [
-        { label: 'The Job Hunter \u2014 roles scored, applications prepared, from \u20a650,000', href: 'jobhunter/' },
+        { label: 'CV Fix \u2014 your CV rebuilt for one field, \u20a630,000', href: 'register.html#cvfix' },
         { label: 'The free stack \u2014 CV scan, blog, job board, Saturday Launchpad', href: 'free.html' }
       ]
     },
@@ -79,21 +79,19 @@
        for a question, built from messages.scanHelp. Prices must match canon. */
     scanHelp: {
       tiers: [
-        { min: 8, head: 'Let us carry some of the work.',
-          lead: 'Your CV is ready. Choose how you want us to help you get it in front of the right roles.',
+        { min: 8, head: 'Your CV is ready. Now the rest of you.',
+          lead: 'A strong CV gets you read. The portfolio, profile and interview answer get you picked.',
           options: [
-            { label: 'The Job Hunter', price: '\u20a650,000', cta: 'Get The Job Hunter', href: 'jobhunter/',
-              what: 'We find and score remote roles open to Nigeria against your CV and prepare your applications. You press Submit.' },
-            { label: 'Stage 4: Start Your Remote Career', price: '\u20a6100,000', cta: 'Start Stage 4', href: 'register.html#stage4',
-              what: 'A portfolio worth opening, plus video interview and STAR answer coaching, so the rest of your application is as strong as your CV.' }
+            { label: 'Foundation Training', price: '\u20a6250,000', cta: 'Join Foundation Training', href: 'foundationtraining/',
+              what: 'Twenty live days where you build your CV, profile and portfolio, with your work marked by a person.' }
           ] },
         { min: 5, head: 'Let us help you represent yourself better.',
           lead: 'Choose the route that suits you.',
           options: [
             { label: 'CV Fix', price: '\u20a630,000', cta: 'Get my CV fixed', href: 'register.html#cvfix',
               what: 'We rewrite your CV for the remote roles you are aiming at.' },
-            { label: 'The Self-Learn Pack', price: '\u20a635,000', cta: 'Get the Self-Learn Pack', href: 'selflearn/',
-              what: 'Fix it yourself, step by step, with the full rubric and the rebuild loop behind this scan.' }
+            { label: 'Foundation Training', price: '\u20a6250,000', cta: 'Join Foundation Training', href: 'foundationtraining/',
+              what: 'Twenty live days where you build your CV, profile and portfolio, with your work marked by a person.' }
           ] },
         { min: 3, head: 'Rebuild it with us.',
           lead: 'Choose the route that suits you.',
@@ -104,10 +102,10 @@
               what: 'Twenty live days where you build your CV, profile and portfolio, with your work marked by a person.' }
           ] },
         { min: 0, head: 'Do not guess where to start.',
-          lead: 'Start from the ground up with a structured career track at The Mentorine School.',
+          lead: 'Find the first thing to fix before you pay for anything.',
           options: [
-            { label: 'Mentorine Year Partner', price: '\u20a615,000', cta: 'Start my career track', href: 'register.html#careerdev',
-              what: 'Every course at The Mentorine School for a year: roadmaps, courses and practical exercises, at your own pace.' }
+            { label: 'The free diagnosis', price: 'Free', cta: 'Find what is holding me back', href: 'diagnose/',
+              what: 'Five questions, about ninety seconds, and one action you can take tonight.' }
           ] }
       ]
     },
@@ -156,7 +154,6 @@
 
       figures: {
         trained: '462+',
-        placed: '370+',
         cohortsCompleted: 12
       },
 
@@ -208,6 +205,9 @@
       /* The store, cheapest first. `part` is the Five-Finger part the
          door addresses. `wasNaira` may only be set where that figure
          is a genuine separate-purchase total. */
+      /* On sale now. Every other product below is paused: it keeps its price
+         and link here, but no page may sell it. CV Fix is capped at 10 a month. */
+      onSale: ['foundation', 'cvfix'],
       products: [
         { id:'book',       name:'Google Search: Best Kept Open Secret', naira:5000,   unit:'one-time', part:'supply',
           href:'register.html#book', pay:'https://paystack.com/buy/google-search-best-kept-open-secret', badge:'Start here' },
@@ -288,7 +288,10 @@
       credits: [
         { id:'selflearn-to-foundation', from:'selflearn', to:'foundation',
           naira:35000, days:90, word:'credit',
-          line:'The full \u20a635,000 comes off Foundation Training if you upgrade within 90 days.' }
+          line:'The full \u20a635,000 comes off Foundation Training if you upgrade within 90 days.' },
+        { id:'cvfix-to-foundation', from:'cvfix', to:'foundation',
+          naira:30000, days:7, word:'credit',
+          line:'The full \u20a630,000 comes off Foundation Training if you join within 7 days.' }
       ],
 
       /* Every term that must never appear anywhere in this repository

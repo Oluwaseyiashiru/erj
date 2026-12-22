@@ -83,17 +83,6 @@
           "sizes": "192x192"
         }
       ]
-    },
-    {
-      "name": "Inner Circle",
-      "short_name": "Inner Circle",
-      "url": "/innercircle/",
-      "icons": [
-        {
-          "src": "icon192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ],
   "prefer_related_applications": false

@@ -210,6 +210,10 @@ precached; keep it free of shared scripts so it renders with no network.
 - Photos of the founder are `photo-seyi-<pose>.webp` (suit, welcome, invite,
   thumbsup, typing, headset, desk). A new photo gets a new name; delete the
   file it replaces so no residue ships.
+- On sale until 22 March 2027: only the ids in `canon.onSale` (Foundation Training and
+  CV Fix). Do not link to, price or recommend a paused product on a public page.
+  Paused pages carry a `PAUSED` block at the top of `<main>`. State the trained figure,
+  never a placed count.
 - The store (`register.html`) is grouped DIY / DWY / DFY. A new product
   goes into the right group, and each card's `h3` is the product name.
 - WhatsApp prefill text lives in `ERJ_CONFIG.messages`; don't inline new
@@ -243,7 +247,8 @@ precached; keep it free of shared scripts so it renders with no network.
   for that cohort and the next one is prepared the same way. The Foundation
   page's instalment line (`data-from` / `data-until`) and the store's transfer
   note follow the same order.
-  Any amount paid by the window's last day holds a seat; the balance and any
+  From Cohort 15 on, ₦100,000 paid by the window's last day holds a seat
+  (before 3 January 2027, any amount); the balance and any
   refund request are due by the enrolment gate, the Sunday (8:00 PM WAT) before
   the Monday class, for every cohort. Keep the page copy to a few short lines.
 - The Launchpad (`masterclass/index.html`, the URL is kept) runs every Saturday

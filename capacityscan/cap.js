@@ -372,10 +372,8 @@
         what: 'We rewrite your CV for the remote roles you are aiming at.' };
       if (r.total >= 8) {
         options = [scan,
-          { label: 'The Job Hunter', price: '\u20a650,000', cta: 'Get The Job Hunter', href: '../jobhunter/',
-            what: 'We find and score remote roles open to Nigeria against your CV and prepare your applications. You press Submit.' },
-          { label: 'Stage 4: Start Your Remote Career', price: '\u20a6100,000', cta: 'Start Stage 4', href: '../register.html#stage4',
-            what: 'A portfolio worth opening, plus video interview and STAR answer coaching.' }];
+          { label: 'Foundation Training', price: '\u20a6250,000', cta: 'Join Foundation Training', href: '../foundationtraining/',
+            what: 'Twenty live days where you build your CV, profile and portfolio, with your work marked by a person.' }];
       } else {
         options = [scan, fix,
           { label: 'Foundation Training', price: '\u20a6250,000', cta: 'Join Foundation Training', href: '../foundationtraining/',
@@ -383,12 +381,10 @@
       }
     } else {
       wrap.appendChild(el('h3', 'csc-head', 'Build the skill first.'));
-      wrap.appendChild(el('p', 'csc-next-lead', 'A better CV will not fix this. Choose how you want to build it.'));
-      var t = CD_TRACK.hasOwnProperty(r.fam.id) ? CD_TRACK[r.fam.id] : '';
+      wrap.appendChild(el('p', 'csc-next-lead', 'A better CV will not fix this, and neither will anything we sell today. Build the skill, then come back.'));
       options = [
-        { label: 'Mentorine Year Partner', price: '\u20a615,000', cta: 'Start my career track',
-          href: '../register.html' + (t ? '?track=' + encodeURIComponent(t) : '') + '#careerdev',
-          what: 'Every course at The Mentorine School for a year' + (t ? ', including ' + t : '') + ': roadmaps, courses and practical exercises, at your own pace.' }
+        { label: 'Remote Job Board', price: 'Free', cta: 'See what roles ask for', href: '../jobs/',
+          what: 'Open a few live roles in your field and list the skills they repeat. That list is what to learn first.' }
       ];
     }
     var cards = el('div', 'csc-nx');

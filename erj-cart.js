@@ -229,7 +229,8 @@
     var key = cfg.paystackPublicKey;
     var note = key
       ? 'One payment, all items, secured by Paystack.'
-      : (one ? 'Takes you straight to the secure Paystack page for this item.'
+      : (one && /wa\.me/.test(cart[0].link) ? 'Opens WhatsApp. Send your CV and we confirm how to pay.'
+         : one ? 'Takes you straight to the secure Paystack page for this item.'
              : 'One secure Paystack payment for all ' + cart.length +
                ' items. Send us the receipt and access follows the same day.');
 

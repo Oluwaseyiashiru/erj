@@ -99,8 +99,8 @@
                 href: '../jobs/', label: 'Open the free job board'
             },
             paid: {
-                text: 'If sourcing, tailoring and submitting applications is the part you cannot keep up with, ERJ can run that work for you. The Done-For-You Application Service finds verified roles, tailors the application to the opportunity and submits on your behalf.',
-                href: '../jobapplication/', label: 'See Done-For-You Application'
+                text: 'Foundation Training teaches you to find roles open to Nigeria, and to run a weekly search you can keep up around a job.',
+                href: '../foundationtraining/', label: 'See Foundation Training'
             },
             tonight: [
                 'Check the age of the last five listings you applied to. Anything over two weeks old was probably decided already.',
@@ -133,8 +133,8 @@
                 href: '../blog.html', label: 'Read the targeting guides'
             },
             paid: {
-                text: 'Foundation Training installs a weekly targeting and application system. Or have the aiming carried entirely: the placement engine sources roles, tailors with you, and applies alongside you until an offer lands.',
-                href: '../jobapplication/', label: 'See the placement engine'
+                text: 'Foundation Training installs a weekly targeting and application system. You run it yourself, with your work marked by a person.',
+                href: '../foundationtraining/', label: 'See Foundation Training'
             },
             tonight: [
                 'Try ten aimed applications this week instead of forty hopeful ones. Each one checked, each one tailored.',
@@ -150,8 +150,8 @@
                 href: '../blog.html', label: 'Read the interview guides'
             },
             paid: {
-                text: 'Interview rehearsal and salary negotiation sit inside Foundation Training, and go furthest in the Inner Circle, the year-long one-to-one residency for Foundation graduates \u2014 where we prepare with you in real time. One improved answer to the money question often outweighs the entire fee.',
-                href: '../innercircle/', label: 'See the Inner Circle'
+                text: 'Interview rehearsal and salary negotiation sit inside Foundation Training: you record your answer, a person marks it, and you prepare for the money question before anyone asks it.',
+                href: '../foundationtraining/', label: 'See Foundation Training'
             },
             tonight: [
                 'Send the follow-up you did not send. Restate their problem, name what you would do about it in month one, thank them without grovelling.',

@@ -214,7 +214,7 @@
     var next = r.score >= 8
       ? 'Your CV is not the likely reason for silence. Look at the other four parts: run the free Capacity audit and the free five-question diagnosis at ' + SITE + '/diagnose/'
       : r.score >= 5
-        ? 'Fix the points marked above, then scan again. If you want it done for you, see CV Fix at ' + SITE + '/register.html, or the Self-Learn Pack to do it yourself.'
+        ? 'Fix the points marked above, then scan again. If you want it done for you, see CV Fix at ' + SITE + '/register.html.'
         : r.score >= 3
           ? 'The CV needs rebuilding, and so does how you present your skills. See CV Fix or Foundation Training at ' + SITE + '/register.html'
           : 'Start with the skill and the document together. See Career Development at The Mentorine School, through ' + SITE + '/register.html';

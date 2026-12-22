@@ -63,7 +63,7 @@ The homepage remains the institutional ERJ ecosystem and leads with the main pro
 
 ### Next: Cohort 15 (in `cohort.upcoming`)
 
-- **Early bird (instalment window) closes:** Sunday, 24 January 2027 · any amount holds a seat until then; full payment after
+- **Early bird (instalment window) closes:** Sunday, 24 January 2027 · ₦100,000 holds a seat until then (any amount until Saturday 2 January); full payment after
 - **Enrolment closes:** Sunday, 31 January 2027 · 8:00 PM WAT
 - **Cohort 15 begins:** Monday, 1 February 2027 · 8:00 PM WAT
 - **Fee:** ₦250,000 (unchanged)
@@ -84,7 +84,17 @@ Any page still advertising an open instalment window after that date is stale an
 
 > **Note for future cohorts:** the ₦50,000 reservation mechanic used by the previous cohort has been retired. ₦50,000 on the current store is the price of two unrelated products, The Job Hunter's One Hunt and Career Development — Self-Study. Do not reintroduce reservation copy at that figure.
 
-## The store — sixteen doors
+## The store — two doors on sale (22 December 2026 to 22 March 2027)
+
+Only **Remote Job Foundation Training** (₦250,000) and **CV Fix** (₦30,000) are on sale (`canon.onSale`). Every other product below is paused: its price stays in canon, its page says "Not on sale right now", and nothing on the site sells it. People who already bought one keep what they paid for. To bring everything back, revert the commit that added this section; to bring back one page, delete its `PAUSED` block and restore its store card.
+
+- **CV Fix credit:** the full ₦30,000 comes off Foundation Training when the buyer joins within 7 days. At most 10 CV Fixes a month.
+- **Proof line:** the site states how many people were trained (462+). It states no placed count unless a list of names backs it.
+
+## The full catalogue — sixteen doors
+
+This is the catalogue as it stood before the pause.
+
 
 `register.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Career Development — Self-Study), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, the Placement Engine and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
 
@@ -170,7 +180,7 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 
 - `/` — main website
 - `/starthere.html` — first-contact routing gateway, the default cold-traffic destination
-- `/register.html` — the store: sixteen doors, basket, enrolment
+- `/register.html` — the store: Foundation Training and CV Fix, basket, enrolment
 - `/free.html` — the free layer in one place
 - `/diagnose/` — the five-part Job Search Diagnostic and branded PDF result
 - `/capacityscan/` — the Capacity Audit: fourteen role families, ten questions, scored out of ten, runs entirely in the browser. **The gate for the other four fingers.**
