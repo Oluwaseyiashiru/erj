@@ -48,7 +48,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:okx": {
-  "read": 419,
+  "read": 416,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:gitlab": {
-  "read": 230,
+  "read": 231,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:elastic": {
-  "read": 329,
+  "read": 328,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:cloudflare": {
-  "read": 558,
+  "read": 556,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:datadog": {
-  "read": 395,
+  "read": 396,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -223,7 +223,7 @@
   "last_day": "2026-12-22"
  },
  "greenhouse:sandtechholdingslimited": {
-  "read": 34,
+  "read": 33,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -268,7 +268,7 @@
   "last_day": "2026-12-22"
  },
  "lever:weloglobal": {
-  "read": 450,
+  "read": 432,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -300,7 +300,7 @@
   "last_day": "2026-12-22"
  },
  "lever:jobgether": {
-  "read": 3083,
+  "read": 3407,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -356,7 +356,7 @@
   "last_day": "2026-12-22"
  },
  "lever:soum": {
-  "read": 15,
+  "read": 14,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -395,7 +395,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:M-KOPA": {
-  "read": 50,
+  "read": 49,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -419,7 +419,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:the-global-talent-co": {
-  "read": 27,
+  "read": 23,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -435,7 +435,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:kraken.com": {
-  "read": 44,
+  "read": 43,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -475,7 +475,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:Clera": {
-  "read": 308,
+  "read": 307,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -499,7 +499,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:supabase": {
-  "read": 84,
+  "read": 83,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -531,7 +531,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:lilt-production": {
-  "read": 450,
+  "read": 446,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -585,7 +585,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:todoist-inc": {
-  "read": 1,
+  "read": 0,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -610,13 +610,13 @@
  },
  "ashby:deel": {
   "read": 0,
-  "error": null,
+  "error": "HTTPError: HTTP Error 404: Not Found",
   "checked": "2026-12-22",
   "quiet_days": 1,
   "last_day": "2026-12-22"
  },
  "ashby:n8n": {
-  "read": 76,
+  "read": 75,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -640,7 +640,7 @@
   "last_day": "2026-12-22"
  },
  "ashby:langchain": {
-  "read": 100,
+  "read": 99,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -820,7 +820,7 @@
   "last_day": "2026-12-22"
  },
  "workable:huzzle": {
-  "read": 2225,
+  "read": 2255,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -851,7 +851,7 @@
   "last_day": "2026-12-22"
  },
  "workable:chemin": {
-  "read": 52,
+  "read": 55,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -962,7 +962,7 @@
   "last_day": "2026-12-22"
  },
  "workable:pearltalent": {
-  "read": 299,
+  "read": 287,
   "error": null,
   "checked": "2026-12-22",
   "quiet_days": 0,
@@ -1016,8 +1016,8 @@
   "last_day": "2026-12-22"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 3,
-  "error": null,
+  "read": 0,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests",
   "checked": "2026-12-22",
   "quiet_days": 0,
   "last_day": "2026-12-22",
@@ -1060,8 +1060,8 @@
   "last_day": "2026-12-22"
  },
  "micro1": {
-  "read": 382,
-  "error": null,
+  "read": 0,
+  "error": "HTTPError: HTTP Error 403: Forbidden",
   "checked": "2026-12-22",
   "quiet_days": 0,
   "last_day": "2026-12-22",

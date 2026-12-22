@@ -8408,7 +8408,7 @@
    "family": "Executive & Operations",
    "posted": "2026-12-15",
    "deadline": null,
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "listed": "2026-12-17",
    "source": "Workday (via Remotiko)",
    "origin": "sheet",
@@ -13541,6 +13541,60 @@
    "family": "Executive & Operations",
    "why": "Open worldwide with no country exclusion, so you can apply from Nigeria, and pays in foreign currency ($80 – $90 / hour). Contract work: a fast way to earn a first remote reference.",
    "direct": false
+  },
+  {
+   "id": "2675bf609b",
+   "title": "Finance Intern",
+   "company": "Moniepoint",
+   "region": "Remote, Nigeria / Moniepoint Headquaters",
+   "type": "Internship",
+   "experience": "Not stated",
+   "salary": "Undisclosed",
+   "bullets": [
+    "Technical Skills",
+    "Analytical Mindset",
+    "Communication: Ability to distill complex numerical data into clear, clear, visual summaries or reports",
+    "Autonomy: Strong time-management skills and the ability to execute tasks independently in a remote environment"
+   ],
+   "apply": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/4943403101",
+   "posted": "2026-12-22",
+   "deadline": null,
+   "checked": "2026-12-22",
+   "added": "2026-12-22",
+   "listed": "2026-12-22",
+   "source": "Greenhouse",
+   "origin": "feed",
+   "ats_id": "4943403101",
+   "family": "Volunteer & Internship",
+   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
+   "direct": true
+  },
+  {
+   "id": "34ac41ee0e",
+   "title": "Principal, Talent & Performance Management",
+   "company": "Moniepoint",
+   "region": "Remote, Nigeria / Moniepoint Headquaters",
+   "type": "Not stated",
+   "experience": "5–7 years",
+   "salary": "Undisclosed",
+   "bullets": [
+    "5 to 7 years of hands-on experience in Talent Management, Performance Management, People Operations, or Organisational Development",
+    "Experience building competency frameworks, job rubrics, or evaluation models end to end",
+    "Experience supporting talent reviews, performance calibration sessions, or succession planning",
+    "Strong analytical skills, including modelling rating distributions, spotting evaluator patterns, and turning bench data into clear summaries"
+   ],
+   "apply": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5085879101",
+   "posted": "2026-12-22",
+   "deadline": null,
+   "checked": "2026-12-22",
+   "added": "2026-12-22",
+   "listed": "2026-12-22",
+   "source": "Greenhouse",
+   "origin": "feed",
+   "ats_id": "5085879101",
+   "family": "Executive & Operations",
+   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
+   "direct": true
   }
  ]
 }
