@@ -48,7 +48,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:okx": {
-  "read": 421,
+  "read": 422,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -80,7 +80,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:moniepoint": {
-  "read": 55,
+  "read": 54,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:gitlab": {
-  "read": 233,
+  "read": 232,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:elastic": {
-  "read": 318,
+  "read": 319,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:cloudflare": {
-  "read": 547,
+  "read": 546,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:datadog": {
-  "read": 387,
+  "read": 384,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -223,7 +223,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:sandtechholdingslimited": {
-  "read": 33,
+  "read": 32,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -300,7 +300,7 @@
   "last_day": "2026-12-23"
  },
  "lever:jobgether": {
-  "read": 3475,
+  "read": 3619,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -475,7 +475,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:Clera": {
-  "read": 309,
+  "read": 310,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -499,7 +499,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:supabase": {
-  "read": 80,
+  "read": 78,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -679,7 +679,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:goodstack": {
-  "read": 4,
+  "read": 5,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -820,7 +820,7 @@
   "last_day": "2026-12-23"
  },
  "workable:huzzle": {
-  "read": 2245,
+  "read": 2244,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -954,7 +954,7 @@
   "last_day": "2026-12-23"
  },
  "workable:hire-overseas": {
-  "read": 521,
+  "read": 527,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -962,7 +962,7 @@
   "last_day": "2026-12-23"
  },
  "workable:pearltalent": {
-  "read": 281,
+  "read": 242,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
