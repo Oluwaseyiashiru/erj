@@ -239,7 +239,8 @@ channel post format with a **Copy post** button. It runs itself:
   2. No other country limit in the title, location or requirements (foreign
      licence, security clearance and veteran status included).
   3. English only, plus Yoruba, Igbo, Hausa and Pidgin.
-  4. Posted within 7 days when it goes up. No company has an exception.
+  4. Posted within 7 days when it goes up, by the employer's own date. No company has an
+     exception, and a role with no posting date does not go up (send it in a sheet with its date).
   5. It stays only while it is open, and 30 days at most.
   6. The apply link opens that exact job.
   7. What cannot be confirmed is not shown. A page that could not be read waits

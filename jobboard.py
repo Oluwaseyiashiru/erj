@@ -1124,7 +1124,7 @@ def feed_greenhouse(slug, eu=False):
         yield {
             "title": x.get("title"), "company": x.get("company_name") or slug,
             "location": ((x.get("location") or {}).get("name") or "") + (" / " + offices if offices else ""),
-            "desc": x.get("content"), "posted": parse_date(x.get("first_published") or x.get("updated_at")),
+            "desc": x.get("content"), "posted": parse_date(x.get("first_published")),
             "deadline": parse_date(x.get("application_deadline")),
             "apply": x.get("absolute_url"), "source": "Greenhouse", "ats_id": str(x.get("id")),
         }
@@ -1254,8 +1254,8 @@ CLOSED_PAGE = re.compile(
 def _page_postings(u, page, root):
     """One job page -> listings. Reads the schema.org JobPosting the page carries; pages without
     one (a hand-built careers site) are read from the visible title and the chips under it
-    ('Virtual Nation · Nigeria · Remote · Full-time'). A page with no posting date is dated the
-    day it is first seen, so it is judged by the same freshness and expiry rules as the rest."""
+    ('Virtual Nation · Nigeria · Remote · Full-time'). A page with no posting date
+    gives none, and the role is not published: its age cannot be confirmed."""
     from urllib.parse import urlparse
     if CLOSED_PAGE.search(page):
         return
@@ -1289,7 +1289,7 @@ def _page_postings(u, page, root):
                 "title": x.get("title"), "company": (org.get("name") if isinstance(org, dict) else org) or urlparse(root).netloc,
                 "location": ("Remote — " if remote else "") + (where or ("Worldwide" if remote and not names else "")),
                 "desc": x.get("description") or "", "type": job_type(str(x.get("employmentType") or "")),
-                "posted": parse_date(x.get("datePosted")) or today(), "deadline": vt,
+                "posted": parse_date(x.get("datePosted")), "deadline": vt,
                 "apply": u, "source": "Company site", "remote": remote,
             }
     if found:
@@ -1309,7 +1309,7 @@ def _page_postings(u, page, root):
     yield {
         "title": title, "company": chips[0] if chips else urlparse(root).netloc,
         "location": ("Remote — " if remote else "") + where, "desc": body,
-        "type": job_type(blob), "posted": today(), "apply": u, "source": "Company site", "remote": remote,
+        "type": job_type(blob), "posted": None, "apply": u, "source": "Company site", "remote": remote,
     }
 
 
@@ -2081,6 +2081,8 @@ def confirm_role(j, cfg):
     posted, added = j.get("posted"), dt.date.fromisoformat(j["added"])
     if not posted:
         return False, "no posting date"
+    if dt.date.fromisoformat(posted) > added + dt.timedelta(days=1):
+        return False, "posting date is in the future"
     if (added - dt.date.fromisoformat(posted)).days > cfg["feed_max_age_days"]:
         return False, f"posted more than {cfg['feed_max_age_days']} days before it reached us"
     why = rules_on_title(j["title"])
@@ -2111,14 +2113,14 @@ def cmd_confirm(cfg, log):
     live = load(F_LIVE, {"listings": []})
     archive = load(F_ARCHIVE, {"listings": []})
     t0 = today()
+    for j in live.get("pending", []):
+        j["added"] = t0.isoformat()  # it goes up today, so its age is counted to today
     todo = [j for j in live["listings"] if not j.get("confirmed")] + live.get("pending", [])
     keep, pending, n = [j for j in live["listings"] if j.get("confirmed")], [], {True: 0, False: 0, None: 0}
     with ThreadPoolExecutor(max_workers=6) as ex:  # direct reads together; Firecrawl reads stay one at a time
         list(ex.map(lambda j: read_page(j["apply"], scrape=False) if j["apply"].startswith("http") else None, todo))
     for j in todo:
         ok, why = confirm_role(j, cfg)
-        if ok is None and (t0 - dt.date.fromisoformat(j["added"])).days > cfg["feed_max_age_days"]:
-            ok, why = False, "could not be confirmed"
         n[ok] += 1
         if ok:
             j["confirmed"], j["checked"] = t0.isoformat(), t0.isoformat()
@@ -2172,6 +2174,10 @@ def selftest():
     assert says("Engineer", "Salary N1,000,000 - N1,200,000\nThis is a remote position.", "Acme")
     assert not says("Analyst", "Location: Remote (Middle East & Africa)\nRemote Global - Middle East and North Africa", "Acme")
     assert not says("Bilingual Virtual Assistant", "Worldwide", "Acme")
+    age = lambda days: confirm_role({"title": "X", "company": "Acme", "apply": "x", "added": today().isoformat(),
+                                     "posted": days is not None and (today() - dt.timedelta(days=days)).isoformat()}, {"feed_max_age_days": 7})[1]
+    assert "7 days" in age(8) and "7 days" not in age(7) and age(None) == "no posting date" and "future" in age(-3)
+    assert expiry({"posted": "2026-12-01", "added": "2026-12-05"}, {"max_age_days": 30}) == dt.date(2026, 12, 31)
     assert not names_job("Engineering Manager", {"title": "Toptal - Enterprise Sales Development Representative", "text": "Canada"})
     assert went_home("https://a.co/remote-jobs/x-1", "https://a.co/") and not went_home("https://a.co/x", "https://a.co/x/")
     print("selftest: all rules hold")
