@@ -1889,7 +1889,7 @@ LIMIT = re.compile(
     r"\b(experts?|candidates?|applicants?|professionals?|participants?|contributors?|nurses?|you)\b[^.\n]{0,40}"
     r"\b(based|located|resid\w+|living|live) in (the )?" + _COUNTRY + r"\b|"
     r"\b(eligib\w+|authori[sz]\w+) to work in (the )?" + _COUNTRY + r"\b|\bwork (is )?done in the us\b|"
-    r"\bacross select countries\b|\b(role|position|job)\b[^.\n]{0,40}\bbased in (the )?" + _COUNTRY + r"\b|"
+    r"\bacross select countries\b|\bmiddle east (and|&) north africa\b|\b(role|position|job)\b[^.\n]{0,40}\bbased in (the )?" + _COUNTRY + r"\b|"
     r"\b(licen[sc]ed|admitted|barred|bar admission)\b[^.\n]{0,60}\b(us|united states|canada|uk|any state)\b|"
     r"\bus[- ](licen[sc]\w+|board|military|veterans?|army|navy|based experience)\b|\bmilitary veterans?\b|"
     r"\bamerican board of\b|\b(ts/sci|security clearance|active clearance|secret clearance)\b")
@@ -1908,7 +1908,7 @@ NEEDS_LANGUAGE = re.compile(
 
 
 OPENS_WIDER = re.compile(r"\b(nigerians?|nigeria|africans?|africa|worldwide|anywhere in the world)\b")
-NAIRA_PAY = re.compile(r"\b(salary|pay|compensation)\b\W{0,6}(ngn|n)\s?\d{2,3},\d{3}\b")
+NAIRA_PAY = re.compile(r"\b(salary|pay|compensation)\b\W{0,6}(ngn|n)\s?\d[\d,]{5,}\b")
 
 
 def limits(low):
@@ -1916,14 +1916,15 @@ def limits(low):
     for m in [*LIMIT.finditer(low), *NEGATIVE.finditer(low)]:
         a = max(low.rfind("\n", 0, m.start()), low.rfind(". ", 0, m.start())) + 1
         b = min(x for x in (low.find("\n", m.end()), low.find(". ", m.end()), len(low)) if x >= 0)
-        said = low[a:b].replace("south africa", "")
+        said = re.sub(r"\b(south|north) africa\b", "", low[a:b])
         if re.search(r"(exclud|except|not )[^.]{0,80}nigeria", said) or not OPENS_WIDER.search(said) \
                 and not re.search(r"\bif\b", low[max(0, m.start() - 25):m.end()]):
             return clean(m.group(0))[:80]
     return ""
 
 
-HYBRID = re.compile(r"\bthis is an? \W*hybrid\b|\b(location|workplace) ?type\W+hybrid\b|\bhybrid working:|\bfull-time, hybrid\b")
+HYBRID = re.compile(r"\bthis is an? \W*hybrid\b|\b(location|workplace) ?type\W+hybrid\b|\bhybrid working:|\bfull-time, hybrid\b|"
+                    r"(?m:^\W*[a-z ,]{3,40} - hybrid\W*$)")
 
 
 def world_place(place):
@@ -2167,6 +2168,9 @@ def selftest():
     assert says("Sales Head", "**Remote**NigeriaBusiness DevelopmentFull-time", "Acme")
     assert says("IT Support", "Salary N400,000 - N600,000\nThis is a remote position.", "Acme")
     assert HYBRID.search(fold("This is a **hybrid role**, working from our office in Lagos")) and not HYBRID.search("hybrid or fully remote work")
+    assert HYBRID.search(fold("Junior Account Lead\n\nLondon - Hybrid\n\nAbout us"))
+    assert says("Engineer", "Salary N1,000,000 - N1,200,000\nThis is a remote position.", "Acme")
+    assert not says("Analyst", "Location: Remote (Middle East & Africa)\nRemote Global - Middle East and North Africa", "Acme")
     assert not says("Bilingual Virtual Assistant", "Worldwide", "Acme")
     assert not names_job("Engineering Manager", {"title": "Toptal - Enterprise Sales Development Representative", "text": "Canada"})
     assert went_home("https://a.co/remote-jobs/x-1", "https://a.co/") and not went_home("https://a.co/x", "https://a.co/x/")
