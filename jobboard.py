@@ -1923,6 +1923,9 @@ def limits(low):
     return ""
 
 
+HYBRID = re.compile(r"\bthis is an? \W*hybrid\b|\b(location|workplace) ?type\W+hybrid\b|\bhybrid working:|\bfull-time, hybrid\b")
+
+
 def world_place(place):
     """A location that names Nigeria, Africa or the world, South Africa not counted."""
     return bool(OPEN_PLACE.search(fold(place).replace("south africa", "")))
@@ -2096,7 +2099,7 @@ def confirm_role(j, cfg):
         return False, "apply link does not open this job"
     if CLOSED_TEXT.search(page["text"]):
         return False, "employer page closed"
-    if office_role(j["region"], j["title"], page["text"]):
+    if office_role(j["region"], j["title"], page["text"]) or HYBRID.search(fold(page["text"])):
         return False, "office role in one place, not remote"
     return rules_on_page(j, page)
 
@@ -2163,6 +2166,7 @@ def selftest():
     assert says("Planner", "Remote, Global\nVoluntary Self-Identification\na veteran of the U.S. military", "Acme")
     assert says("Sales Head", "**Remote**NigeriaBusiness DevelopmentFull-time", "Acme")
     assert says("IT Support", "Salary N400,000 - N600,000\nThis is a remote position.", "Acme")
+    assert HYBRID.search(fold("This is a **hybrid role**, working from our office in Lagos")) and not HYBRID.search("hybrid or fully remote work")
     assert not says("Bilingual Virtual Assistant", "Worldwide", "Acme")
     assert not names_job("Engineering Manager", {"title": "Toptal - Enterprise Sales Development Representative", "text": "Canada"})
     assert went_home("https://a.co/remote-jobs/x-1", "https://a.co/") and not went_home("https://a.co/x", "https://a.co/x/")
