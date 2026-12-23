@@ -679,8 +679,6 @@ def office_role(location, title, desc=""):
         return True
     if re.search(r"remote|anywhere|worldwide|global|telecommut|online|work from home", loc + " " + clean(title).lower()):
         return False
-    if loc.count("/") + loc.count(";") + loc.count(",") > 2 and not re.search(r"headquart|headquat|office", loc):
-        return False  # a list of several countries is a remote hiring area
     if re.search(r"hybrid|on-?site|in-office|headquart|headquat|\boffice\b", loc):
         return True
     return not re.search(r"\bremote\b|work from home|work from anywhere|telecommut|distributed team", html_text(desc or "")[:20000], re.I)
@@ -1152,11 +1150,12 @@ def feed_ashby(slug):
         if x.get("isListed") is False:
             continue
         locs = [x.get("location") or ""] + [s.get("location", "") for s in (x.get("secondaryLocations") or []) if isinstance(s, dict)]
+        label = {"Remote": "Remote — ", "Hybrid": "Hybrid — ", "OnSite": "On-site — "}.get(x.get("workplaceType"), "")  # the employer's own setting
         comp = (x.get("compensation") or {}).get("scrapeableCompensationSalarySummary") or \
                (x.get("compensation") or {}).get("compensationTierSummary") or ""
         yield {
             "title": x.get("title"), "company": slug,
-            "location": " / ".join(l for l in locs if l), "desc": x.get("descriptionHtml"),
+            "location": label + " / ".join(l for l in locs if l), "desc": x.get("descriptionHtml"),
             "type": job_type(x.get("employmentType")), "salary": clean(comp),
             "posted": parse_date(x.get("publishedAt")), "apply": x.get("jobUrl"),
             "source": "Ashby", "ats_id": x.get("id"),
@@ -2047,6 +2046,9 @@ def rules_on_page(j, page):
             return False, "needs another language"
     if limits(low):
         return False, "limited to another country: " + limits(low)
+    for m in re.finditer(r"\bremote ?\(([^()\n]{2,60})\)", low[:3000]):  # "Remote (Europe)" beside the title
+        if other_place(m.group(1)) and not world_place(m.group(1)) and not re.search(r"hour|time|overlap|shift", m.group(1)):
+            return False, "limited to another country: " + m.group(0)
     places = [clean(x) for x in re.findall(r"(?im)^\W*locations?\W*[:\n]\W*(.{3,200})$", text[:12000])]
     for p in places if micro1 else []:
         if other_place(p) and not world_place(p):
@@ -2174,6 +2176,11 @@ def selftest():
     assert says("Engineer", "Salary N1,000,000 - N1,200,000\nThis is a remote position.", "Acme")
     assert not says("Analyst", "Location: Remote (Middle East & Africa)\nRemote Global - Middle East and North Africa", "Acme")
     assert not says("Bilingual Virtual Assistant", "Worldwide", "Acme")
+    assert not says("Full-Stack Engineer", "Remote (Europe) · Full-time\nProducts used worldwide.", "Acme", region="Global", origin="feed")
+    assert says("Data Analyst", "Remote (must accommodate US working hours)", "Acme", region="Worldwide", origin="feed")
+    assert says("Full-Stack Engineer", "Remote (Europe, Africa) · Full-time", "Acme", region="Global", origin="feed")
+    assert office_role("Country of Operations / Kenya / Nigeria / Rwanda", "Government Relations Specialist", "Countries: Kenya, Nigeria")
+    assert not office_role("Kenya / Nigeria / Rwanda / Ghana", "Data Lead", "This is a remote role")
     age = lambda days: confirm_role({"title": "X", "company": "Acme", "apply": "x", "added": today().isoformat(),
                                      "posted": days is not None and (today() - dt.timedelta(days=days)).isoformat()}, {"feed_max_age_days": 7})[1]
     assert "7 days" in age(8) and "7 days" not in age(7) and age(None) == "no posting date" and "future" in age(-3)
