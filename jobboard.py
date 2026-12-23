@@ -2250,7 +2250,7 @@ def card(j, cfg, page=False):
     link = j["apply"]
     href = link if link.startswith("http") else ("mailto:" + link if "@" in link else link)
     bullets = "".join(f"<li>{e(b)}</li>" for b in j["bullets"])
-    src = e(j.get("source") or "")
+    src = e(re.sub(r"\s*\(link you sent\)", "", j.get("source") or ""))
     chk = dt.date.fromisoformat(j["checked"]) if j.get("checked") else None
     chk_txt = f" · Link checked {chk.day} {chk.strftime('%b')}" if chk else ""
     if page:
@@ -2346,11 +2346,11 @@ def teaser_html(live, ctx, base):
                 f'<p class="gl-live"><i aria-hidden="true"></i><span><b>{n}</b> remote role{"s" if n != 1 else ""} open to people in Nigeria '
                 f'are live on the board right now, each one checked twice a day.</span></p>\n<!--JOBTEASE:END-->')
     t0 = today()
-    recent = {t0.isoformat(), (t0 - dt.timedelta(days=1)).isoformat()}
+    week = (t0 - dt.timedelta(days=7)).isoformat()  # "new" as on the board: posted in the last 7 days
     counts, new = {}, {}
     for j in live:
         counts[j["family"]] = counts.get(j["family"], 0) + 1
-        if j.get("added") in recent:
+        if board_date(j) >= week:
             new[j["family"]] = new.get(j["family"], 0) + 1
     top = sorted(counts, key=lambda f: -counts[f])[:8]
     n = len(live)
@@ -2391,9 +2391,10 @@ def render(cfg):
     live = load(F_LIVE, {"listings": []})["listings"]
     t0 = today()
     live = [j for j in live if expiry(j, cfg) >= t0]
-    # Newest on the site first: a role added today sits under "Today" even if the
-    # employer posted it earlier (the card still says "Posted 12 Oct").
-    key = lambda j: (j.get("added", ""), board_date(j))
+    # Roles posted in the last 7 days first, newest on the site at the top; the rest,
+    # still open, follow. The page's script draws the headings from the same rule.
+    week = (t0 - dt.timedelta(days=7)).isoformat()
+    key = lambda j: (board_date(j) >= week, j.get("added", ""), board_date(j))
     live.sort(key=key, reverse=True)
     cards = "\n".join(card(j, cfg) for j in live)
     payload = {j["id"]: {"t": copy_text(j, cfg), "e": copy_text_e(j), "title": j["title"], "company": j["company"]} for j in live}

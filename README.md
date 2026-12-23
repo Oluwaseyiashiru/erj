@@ -244,7 +244,7 @@ channel post format with a **Copy post** button. It runs itself:
   6. The apply link opens that exact job.
   7. What cannot be confirmed is not shown. A page that could not be read waits
      off the board (`pending` in `listings.json`) and is tried again each run.
-- **Today on the board** means the day a role went onto the site: cards are grouped and sorted by that day and marked New for two days, while each card still shows the employer's own date ("Posted 12 Oct").
+- **New** means the employer posted the role in the last 7 days. New roles come first, grouped by the day they went onto the site ("Today"); older ones that are still open follow under "Older, still open", for 30 days at most. Each card shows the employer's own date ("Posted 12 Oct").
 - **A role comes off** when its deadline passes, its page closes, nobody could
   confirm it is open for more than 3 days, or it is 30 days past its posting date.
 - **Sources pulled on every run:** Remotive and the Greenhouse / Lever / Ashby /
