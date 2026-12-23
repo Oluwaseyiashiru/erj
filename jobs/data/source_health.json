@@ -120,7 +120,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:elastic": {
-  "read": 318,
+  "read": 319,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -144,7 +144,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:turing": {
-  "read": 30,
+  "read": 31,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -152,7 +152,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:sourcegraph91": {
-  "read": 8,
+  "read": 7,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:cloudflare": {
-  "read": 560,
+  "read": 551,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:datadog": {
-  "read": 392,
+  "read": 391,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -300,7 +300,7 @@
   "last_day": "2026-12-23"
  },
  "lever:jobgether": {
-  "read": 3000,
+  "read": 2990,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -483,7 +483,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:bjakcareer": {
-  "read": 1544,
+  "read": 1543,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -1060,7 +1060,7 @@
   "last_day": "2026-12-23"
  },
  "micro1": {
-  "read": 389,
+  "read": 372,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
