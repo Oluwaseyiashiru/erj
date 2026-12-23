@@ -790,14 +790,108 @@ a.promo-tick{text-decoration:none;display:block;}
 <p class="eb-foot">© 2026 Everything Remote Job · Business Play Limited. Pay in parts until 24 January 2027.</p>
 </div>
 </main>
+
+<!-- Cohort 16 early bird: swapped in by the script below once the Cohort 15
+     instalment window closes (Sun 24 Jan 2027, 11:59 PM WAT). -->
+<template id="ebNext">
+<!-- HERO -->
+<section class="eb-top">
+<div>
+<span class="eb-badge"><span class="dot"></span> Cohort 16 · Instalment Window</span>
+<h1 class="eb-h1" data-after="The window to start <em>has closed.</em><br/>New seats: full payment by <em>28 February.</em>">Start with <em>₦100,000.</em><br/>Hold your seat in <em>Cohort 16.</em></h1>
+<p class="eb-sub" data-after="The fee stays <strong>₦250,000</strong>. The instalment window closed on <strong>Sunday 21 February</strong>. New seats are full payment, by <strong>Sunday 28 February</strong>.">The fee stays <strong>₦250,000</strong>. Hold your seat with <strong>₦100,000 by midnight, Sunday 21 February</strong>, then pay the rest by <strong>Sunday 28 February</strong>.</p>
+</div>
+<figure class="eb-photo">
+<img alt="Oluwaseyi Ashiru, Lead Facilitator, welcoming you with a hand on his heart" decoding="async" height="1100" loading="lazy" src="photo-seyi-welcome.webp" width="880"/>
+</figure>
+</section>
+
+<!-- PRICE -->
+<section class="eb-sec">
+<div class="eb-price reveal">
+<div class="eb-now">
+<div class="eb-fig">₦250,000</div>
+<div class="eb-tag">All four stages · 20 training days · everything included</div>
+</div>
+<div class="eb-when">
+<div class="eb-when-a">
+<p class="eb-start" data-after="Full payment only, from now.">It begins with <em>₦100,000.</em></p>
+<div aria-live="polite" class="eb-clock" id="ebClock">
+<div class="eb-unit"><b data-d="">--</b><span>Days</span></div>
+<div class="eb-unit"><b data-h="">--</b><span>Hours</span></div>
+<div class="eb-unit"><b data-m="">--</b><span>Minutes</span></div>
+<div class="eb-unit"><b data-s="">--</b><span>Seconds</span></div>
+</div>
+</div>
+<p class="eb-deadline">Balance due by <strong>Sun 28 February, 8:00 PM WAT</strong>. Not ready? Ask before then and your money comes back, less what the bank charged us.</p>
+</div>
+<div class="eb-plan">
+<div class="eb-plan-top"><span>Pay today</span><b id="ebPay">₦100,000</b></div>
+<input aria-label="Amount to pay today" id="ebRange" max="250000" min="100000" step="5000" type="range" value="100000"/>
+<div class="eb-plan-row"><span>Pay the rest by <strong>Sun 28 Feb</strong></span><b id="ebLeft">—</b></div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="eb-sec">
+<div class="eb-steps">
+<div class="eb-step reveal" data-after="&lt;div class=&quot;eb-step-n&quot;&gt;01 · NOW&lt;/div&gt;&lt;div class=&quot;eb-step-t&quot;&gt;Pay the full fee&lt;/div&gt;&lt;p class=&quot;eb-step-d&quot;&gt;One payment of ₦250,000 holds your seat.&lt;/p&gt;"><div class="eb-step-n">01 · BY 21 FEBRUARY</div><div class="eb-step-t">Pay ₦100,000</div><p class="eb-step-d">Or more. Your seat is held.</p></div>
+<div class="eb-step reveal"><div class="eb-step-n">02 · AT YOUR PACE</div><div class="eb-step-t">Pay the rest</div><p class="eb-step-d">Every payment is recorded against your name.</p></div>
+<div class="eb-step reveal"><div class="eb-step-n">03 · BY 28 FEBRUARY</div><div class="eb-step-t">Finish, then begin</div><p class="eb-step-d">Balance cleared, full access opens when class starts.</p></div>
+</div>
+<p class="eb-tag" style="text-align:left;margin-top:1.1rem">What you get: <a href="foundationtraining/" style="color:var(--accent)">everything in Foundation Training</a>.</p>
+</section>
+
+<!-- PAY -->
+<section class="eb-sec">
+<div class="eb-pay">
+<div class="eb-card accent">
+<h2>Pay by card or transfer</h2>
+<ul class="eb-bank">
+<li><span>Pay with</span><b>Card, transfer or USSD</b></li>
+<li><span>Minimum</span><b data-after="The full fee, ₦250,000">₦100,000</b></li>
+</ul>
+<a class="eb-btn" href="https://paystack.shop/pay/earlybirdstages1-4" data-after="Pay the full fee →">Hold my seat →</a>
+<p class="eb-fine" data-after="Enter the full fee of ₦250,000 on the payment page, or the balance you still owe.">Type the amount on the payment page.</p>
+</div>
+<div class="eb-card">
+<h2>Or transfer directly</h2>
+<ul class="eb-bank">
+<li><span>Account name</span><b>Business Play Ltd</b></li>
+<li><span>Account number</span><b>0761646755</b></li>
+<li><span>Bank</span><b>Guaranty Trust Bank</b></li>
+</ul>
+<a class="eb-btn2" href="https://wa.me/2348032925957?text=COHORT%2016%20INSTALMENT%0A%0AHere%20is%20my%20proof%20of%20payment%20toward%20Foundation%20Training%20Stages%201-4%20for%20Cohort%2016." rel="noopener" target="_blank">Send proof on WhatsApp →</a>
+<p class="eb-fine">Send your receipt after every payment. Your running balance is confirmed the same day.</p>
+</div>
+</div>
+</section>
+
+<section class="eb-sec">
+<div class="eb-price reveal" style="text-align:left">
+<div class="eb-tag" style="text-align:left;line-height:1.9">
+<strong style="color:var(--ink);font-size:1rem;display:block;margin-bottom:.6rem">The dates that matter</strong>
+<b style="color:var(--accent)">Sun 21 Feb, 11:59 PM WAT</b> — last moment to hold a seat in parts.<br/>
+<b style="color:var(--accent)">Sun 28 February 2027, 8:00 PM WAT</b> — balances due. The gate does not move.<br/>
+<b style="color:var(--accent)">Refunds</b> — after Stage 1, before Stage 2 begins: what you paid, minus ₦70,000 for Stage 1.<br/>
+<b style="color:var(--accent)">Mon 1 March 2027, 8:00 PM WAT</b> — Cohort 16 begins.
+</div>
+<p class="eb-tag eb-sooner" data-gone="2027-01-31T20:00:00+01:00" style="text-align:left;margin-top:1.1rem">Want to start sooner? Cohort 15 begins on <strong>Monday 1 February 2027</strong> at the full fee, and its enrolment closes on <strong>Sunday 31 January 2027, 8:00 PM WAT</strong>. Already paying for Cohort 15? Your balance is due by then too. See <a href="foundationtraining/" style="color:var(--accent)">Foundation Training</a>.</p>
+<p class="eb-tag" style="text-align:left;margin-top:1.1rem">Not sure this is your door? <a href="diagnose/" style="color:var(--accent)">Run the free diagnosis</a>, or <a href="https://wa.me/2348032925957?text=COHORT%2016%20FIT%0A%0AI%20want%20to%20check%20whether%20Cohort%2016%20is%20the%20right%20door%20for%20me%20before%20I%20pay%20anything.%0A%0AMy%20target%20role%3A%0AApplications%20in%20the%20last%2030%20days%3A%0AInterviews%20in%20the%20last%2030%20days%3A" rel="noopener" target="_blank" style="color:var(--accent)">ask before you pay</a>.</p>
+</div>
+</section>
+<p class="eb-foot">© 2026 Everything Remote Job · Business Play Limited. Pay in parts until 21 February 2027.</p>
+</template>
 <script>
 (function(){
   /* The current cohort's instalment window, counting down to its close (WAT, UTC+1).
      When it closes, rewrite the static text for the next cohort and prepare that one
      the same way: the early bird always moves straight on to the next cohort. */
   var PHASES = [
-    { until: '2027-01-24T23:59:00+01:00',
-      closed: 'The instalment window has closed. Cohort 15 is open at the full fee until 31 January 2027.' }
+    { until: '2027-01-24T23:59:00+01:00', next: 'ebNext' },
+    { until: '2027-02-21T23:59:00+01:00',
+      closed: 'The instalment window has closed. Cohort 16 is open at the full fee until 28 February 2027.' }
   ];
   var wrap = document.querySelector('.eb-wrap');
   var i = 0;

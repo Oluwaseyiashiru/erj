@@ -75,7 +75,10 @@
     /* Cohort 15 begins Mon 1 Feb 2027 (enrolment closes Sun 31 Jan). 1 Feb 2027
        falls in Shevat (Shevat 5787 runs from about 9 Jan to 7 Feb 2027). New logins
        stay labelled Cohort 14 until its registration closes on 3 Jan. */
-    { n: 15, starts: '2027-02-01', ends: '2027-02-28', closes: '2027-01-31T20:00:00+01:00', year: 2027, hm: 'SH', confirmed: false }
+    { n: 15, starts: '2027-02-01', ends: '2027-02-28', closes: '2027-01-31T20:00:00+01:00', year: 2027, hm: 'SH', confirmed: false },
+    /* Cohort 16 begins Mon 1 March 2027 (enrolment closes Sun 28 Feb). 1 March
+       falls in Adar I (5787 is a leap year). Cohort 17 will be Adar II: 'A2'. */
+    { n: 16, starts: '2027-03-01', ends: '2027-03-28', closes: '2027-02-28T20:00:00+01:00', year: 2027, hm: 'AD', confirmed: false }
   ];
 
   /* Every cohort begins at 20:00 WAT on its start date — never at midnight.

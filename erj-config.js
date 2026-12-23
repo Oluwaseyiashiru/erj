@@ -198,7 +198,19 @@
             closes:  '2027-01-31T20:00:00+01:00',
             begins:  '2027-02-01T20:00:00+01:00',
             closesDisplay: 'Sun 31 Jan 2027 \u00b7 8:00 PM WAT',
-            beginsDisplay: 'Mon 1 Feb 2027 \u00b7 8:00 PM WAT' }
+            beginsDisplay: 'Mon 1 Feb 2027 \u00b7 8:00 PM WAT' },
+          { number: 16,
+            instalmentWindowCloses: '2027-02-21',
+            closes:  '2027-02-28T20:00:00+01:00',
+            begins:  '2027-03-01T20:00:00+01:00',
+            closesDisplay: 'Sun 28 Feb 2027 \u00b7 8:00 PM WAT',
+            beginsDisplay: 'Mon 1 March 2027 \u00b7 8:00 PM WAT' },
+          { number: 17,
+            instalmentWindowCloses: '2027-03-21',
+            closes:  '2027-03-28T20:00:00+01:00',
+            begins:  '2027-03-29T20:00:00+01:00',
+            closesDisplay: 'Sun 28 March 2027 \u00b7 8:00 PM WAT',
+            beginsDisplay: 'Mon 29 March 2027 \u00b7 8:00 PM WAT' }
         ]
       },
 
