@@ -2016,6 +2016,30 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
   .hs2-stage .hs2-panel{margin-top:.6rem;}
 }
 @media(max-width:370px){.hs2-stage .hs2-go-i{display:none;}.hs2-stage .hs2-go{padding-left:1.1rem;}}
+/* hero v6: words on one left edge; the founder stands before the globe and presents it */
+.hs2{overflow:clip;overflow-clip-margin:80px;padding-bottom:0!important;}
+.hs2-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;gap:clamp(1rem,2vw,2rem)!important;align-items:center!important;}
+.hs2-wel{margin:0 0 .9rem;font:600 1.08rem/1.3 var(--font-body);color:var(--ink-soft);}
+.hs2-h{font-size:clamp(2.3rem,4.7vw,3.9rem);line-height:1.04;margin:0 0 1.1rem;}
+.hs2-h em{text-decoration:none;animation:none!important;display:block;}
+.hs2-lede{margin:0;max-width:34ch;font-size:clamp(1.08rem,1.5vw,1.25rem);text-wrap:balance;}
+
+.hs2-stage{margin-top:1.9rem;min-height:0;}
+.hs2-stage .hs2-drop{max-width:none;padding-top:0;}
+.hs2-stage .hs2-go{margin:0;max-width:100%;}
+.hs2-stage .hs2-panel{margin-top:.8rem;text-align:left;}
+@media(min-width:521px) and (max-width:860px){.hs2-stage .hs2-go{width:auto;display:inline-flex;}}
+.hs2-scene{position:relative;height:clamp(470px,44vw,570px);}
+.hs2-scene .hs2-globe{position:absolute!important;right:-4%;top:2%;width:86%!important;max-width:none;margin:0!important;}
+.hs2-man{position:absolute;left:0;bottom:0;height:96%;aspect-ratio:860/1060;margin:0;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent);}
+.hs2-man img{display:block;width:100%;height:100%;}
+.hs2-id{position:absolute;right:2%;bottom:5%;margin:0;text-align:right;font-size:.84rem;line-height:1.4;color:var(--ink-soft);}
+.hs2-id b{display:block;font:700 1.05rem/1.3 var(--font-display);color:var(--ink);}
+.hs2-globe .hz-sat.s3{display:none;}
+@media(min-width:861px){.hs2-grid:has(.hs2-drop[open]){align-items:start!important;}}
+@media(max-width:860px){.hs2-grid{grid-template-columns:1fr!important;gap:1.4rem!important;}.hs2-lede{max-width:none;}
+  .hs2-scene{height:min(108vw,470px);width:min(100%,460px);margin:0 auto;}
+  .hs2-scene .hs2-globe{width:88%!important;right:-5%;top:0;}.hs2-man{height:94%;left:-3%;}.hs2-id{bottom:3%;font-size:.76rem;}}
 </style>
 </head>
 <body>
@@ -2030,15 +2054,10 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 <span aria-hidden="true" class="ht-anchor" id="tour"></span><span aria-hidden="true" class="ht-anchor" id="promise"></span><span aria-hidden="true" class="ht-anchor" id="about"></span><span aria-hidden="true" class="ht-anchor" id="help"></span><span aria-hidden="true" class="ht-anchor" id="help-diy"></span><span aria-hidden="true" class="ht-anchor" id="help-dwy"></span><span aria-hidden="true" class="ht-anchor" id="help-dwy-go"></span><span aria-hidden="true" class="ht-anchor" id="help-dfy"></span><span aria-hidden="true" class="ht-anchor" id="free"></span><span aria-hidden="true" class="ht-anchor" id="paths"></span>
 <div class="hs2-grid">
 <div class="hs2-main">
-<h1 class="hs2-h">Welcome to <em>ERJ.</em></h1>
-<p class="hs2-lede">A manager abroad has never met you. <b>We find what&rsquo;s holding your search back and help you build something they can open and see.</b></p>
+<p class="hs2-wel">Welcome to ERJ</p>
+<h1 class="hs2-h">You are good at your work. <em>Let the right people see it.</em></h1>
+<p class="hs2-lede">We find what&rsquo;s holding your search back and help you build something they can open and see.</p>
 <div class="hs2-stage">
-<figure class="hs2-face">
-<div class="hs2-lift">
-<picture><source sizes="(max-width:860px) 160px, 250px" srcset="photo-seyi-suit-480.webp 480w, photo-seyi-suit.webp 880w" type="image/webp"/><img alt="Oluwaseyi Ashiru, Lead Facilitator of Everything Remote Job, gesturing towards the button beside him" decoding="async" fetchpriority="high" height="1100" src="photo-seyi-suit.jpg" width="880"/></picture>
-<figcaption><b>Oluwaseyi Ashiru</b><span>Lead Facilitator · in remote roles since 2013</span></figcaption>
-</div>
-</figure>
 <details class="hs2-drop" id="hs2Drop">
 <summary class="hs2-go"><i class="hs2-go-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg></i><span class="hs2-go-in"><span class="hs2-go-t">What’s in your way?</span><span class="hs2-go-s">Tap · ten seconds · free</span></span><i class="hs2-go-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></i></summary>
 <div class="hs2-panel">
@@ -2086,7 +2105,11 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 </details>
 </div>
 </div>
+<div class="hs2-scene">
 <div class="hs2-globe" id="hsGlobe" aria-hidden="true"><span class="hz-sat s1"><b>UK</b></span><span class="hz-sat s2"><b>US</b></span><span class="hz-sat s3"><b>EU</b></span></div>
+<figure class="hs2-man"><img alt="Oluwaseyi Ashiru, Lead Facilitator of Everything Remote Job, presenting the globe with an open hand" decoding="async" fetchpriority="high" height="1060" sizes="(max-width:860px) 380px, 460px" src="photo-seyi-suit-cutout.webp" srcset="photo-seyi-suit-cutout-520.webp 520w, photo-seyi-suit-cutout.webp 860w" width="860"/></figure>
+<p class="hs2-id"><b>Oluwaseyi Ashiru</b>Lead Facilitator, in remote roles since 2013</p>
+</div>
 </div>
 </section>
 

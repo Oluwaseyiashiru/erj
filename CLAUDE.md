@@ -208,7 +208,8 @@ precached; keep it free of shared scripts so it renders with no network.
   magnetic buttons on wide screens with a fine pointer; nothing depends on
   it. Its card list and the CSS card list should name the same classes.
 - Photos of the founder are `photo-seyi-<pose>.webp` (suit, welcome, invite,
-  thumbsup, typing, headset, desk). A new photo gets a new name; delete the
+  thumbsup, typing, headset, desk), plus the see-through `photo-seyi-suit-cutout`
+  that stands before the globe on the home page. A new photo gets a new name; delete the
   file it replaces so no residue ships.
 - On sale until 22 March 2027: only the ids in `canon.onSale` (Foundation Training and
   CV Fix). Do not name, link to, price or recommend any other product on a public page,
