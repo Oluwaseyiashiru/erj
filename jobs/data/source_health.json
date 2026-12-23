@@ -104,7 +104,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:gitlab": {
-  "read": 232,
+  "read": 235,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:elastic": {
-  "read": 320,
+  "read": 317,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:cloudflare": {
-  "read": 547,
+  "read": 544,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:datadog": {
-  "read": 384,
+  "read": 380,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -215,7 +215,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:nysonian": {
-  "read": 14,
+  "read": 15,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -308,7 +308,7 @@
   "last_day": "2026-12-23"
  },
  "lever:rws": {
-  "read": 132,
+  "read": 124,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -332,7 +332,7 @@
   "last_day": "2026-12-23"
  },
  "lever:toptal": {
-  "read": 17,
+  "read": 14,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -387,7 +387,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:Scale Army Careers": {
-  "read": 73,
+  "read": 72,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -475,7 +475,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:Clera": {
-  "read": 310,
+  "read": 307,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -640,7 +640,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:langchain": {
-  "read": 100,
+  "read": 98,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -679,7 +679,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:goodstack": {
-  "read": 5,
+  "read": 6,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -718,7 +718,7 @@
   "last_day": "2026-12-23"
  },
  "breezy:minerva-project": {
-  "read": 1,
+  "read": 2,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -954,7 +954,7 @@
   "last_day": "2026-12-23"
  },
  "workable:hire-overseas": {
-  "read": 527,
+  "read": 533,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -1060,7 +1060,7 @@
   "last_day": "2026-12-23"
  },
  "micro1": {
-  "read": 373,
+  "read": 374,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
