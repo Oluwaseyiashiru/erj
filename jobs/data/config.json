@@ -3,7 +3,6 @@
  "phone": "+2348032925957",
  "sheet_window_days": null,
  "max_age_days": 30,
- "max_age_unknown_days": 21,
  "feed_max_age_days": 7,
  "feed_max_new_per_day": null,
  "feed_max_per_company": null,
@@ -334,19 +333,6 @@
   "remotiko": true
  },
  "company_daily_caps": {},
- "company_max_age_days": {
-  "micro1": 30,
-  "mercor": 30,
-  "Metabase": 45,
-  "Growe": 45,
-  "Growetalents": 45,
-  "Growe Talents": 45,
-  "GROWE": 45,
-  "Hire Overseas": 45,
-  "Hire-Overseas": 45,
-  "Sand Technologies": 45,
-  "Chapters": 45
- },
  "indirect_domains": [
   "weworkremotely.com",
   "remotive.com",

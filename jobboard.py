@@ -18,7 +18,8 @@ Commands (run from the repo root):
   python3 jobboard.py build              # expire old rows and re-render jobs/index.html
   python3 jobboard.py build --check      # CI: fail if jobs/index.html is out of date
   python3 jobboard.py remove ID|URL      # take one listing down by hand
-  python3 jobboard.py micro1-recheck     # read live micro1 roles' own pages; drop US/Canada-only ones
+  python3 jobboard.py confirm            # read the page of every role not yet confirmed; apply the seven rules
+  python3 jobboard.py selftest           # check the seven rules on known wordings
   python3 jobboard.py micro1-import P1.json [P2.json ...]
                                          # add today's micro1 roles from saved pages of
                                          # micro1's referral job list (used by the scheduled
@@ -49,6 +50,8 @@ import os
 import re
 import shutil
 import sys
+import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -485,15 +488,12 @@ def why_line(j):
     """'WHY IT MADE THE BOARD' — written from the listing's own facts, never invented."""
     region = j["region"].lower()
     parts = []
-    if (j.get("company") or "").lower() == "micro1":
-        # micro1 pages carry one stock list of countries; only the role text can limit a country
-        parts.append("micro1 lists this as fully remote and its posting names no country limit; confirm on the role page before you apply")
-    elif "nigeria" in region or "lagos" in region or "abuja" in region:
+    if "nigeria" in region or "lagos" in region or "abuja" in region:
         parts.append("Open to candidates in Nigeria by name")
     elif "africa" in region:
         parts.append("Open across Africa, Nigeria included")
     elif re.search(r"worldwide|anywhere|global|all countries|any country", region):
-        parts.append("Open worldwide with no country exclusion, so you can apply from Nigeria")
+        parts.append("The job page opens this role worldwide, so you can apply from Nigeria")
     else:
         parts.append("Open to remote applicants in Nigeria")
     sal = j["salary"]
@@ -584,7 +584,8 @@ OTHER_COUNTRIES = (r"kenya|ghana|zambia|uganda|jamaica|caribbean|south africa|\b
                    r"argentina|colombia|chile|peru|ireland|netherlands|italy|sweden|new zealand|singapore|malaysia|"
                    r"israel|uae|dubai|saudi|qatar|mauritius|seychelles|madagascar|mozambique|angola|sudan|somalia|tunisia|"
                    r"algeria|libya|benin|togo|mali\b|burkina|liberia|sierra leone|gambia|lesotho|eswatini|congo|drc\b|gabon|"
-                   r"zimbabwe|botswana|malawi|senegal|ivory coast|côte|pakistan|bangladesh|apac|asia")
+                   r"zimbabwe|botswana|malawi|senegal|ivory coast|côte|pakistan|bangladesh|apac|asia|"
+                   r"casablanca|cairo|accra|kigali|johannesburg|cape town|nairobi|north america|americas")
 
 
 def region_open_to_nigeria(region):
@@ -944,7 +945,7 @@ def import_sheet(path, cfg, window_days=None):
     """window_days=None imports every eligible row; 2 = rows posted today or yesterday."""
     live = load(F_LIVE, {"listings": []})
     archive = load(F_ARCHIVE, {"listings": []})
-    have = {j["id"] for j in live["listings"]} | {j["id"] for j in archive["listings"]}
+    have = {j["id"] for j in live["listings"] + live.get("pending", []) + archive["listings"]}
     have_keys = {dupe_key(j["title"], j["company"]) for j in live["listings"]}
     added, skipped = [], []
     t0 = today()
@@ -1187,67 +1188,12 @@ FOREIGN_LANGUAGE = re.compile(
     r"\b(korean|japanese|chinese|mandarin|cantonese|hindi|bengali|urdu|arabic|hebrew|turkish|russian|ukrainian|polish|"
     r"german|dutch|swedish|norwegian|danish|finnish|italian|spanish|portuguese|vietnamese|thai|indonesian|malay|tagalog|"
     r"filipino|greek|czech|romanian|hungarian|persian|farsi|swahili|amharic|zulu|afrikaans|tamil|telugu|marathi|gujarati|"
-    r"punjabi|burmese|khmer|lao|nepali|sinhala|serbian|croatian|bulgarian|slovak)\b", re.I)
+    r"punjabi|burmese|khmer|lao|nepali|sinhala|serbian|croatian|bulgarian|slovak|french|wolof|deutsch|espanol|portugues|francais)\b", re.I)
 LICENSED = re.compile(r"\b(attorney|litigator|bar[- ]admitted|licensed|board[- ]certified|cpa\b|us gov|government|federal|"
                       r"(british|american|australian|canadian|irish|scottish) english)\b", re.I)
 
 
-MICRO1_LIMIT = re.compile(
-    r"\bUS[- ]only\b|\b(USA?|U\.S\.|United States)\s*(&amp;|&|and)\s*Canada\b|\bUSA?\s*[-–—]\s*Remote\b|"
-    r"\bRemote\s*[-–—(]\s*\(?(USA?|United States)\b|\b(USA?|United States|UK|Canada)\s+only\b|"
-    r"located in the (United States|US|USA|UK|United Kingdom|Canada)\b|"
-    r"\b(US|United States|UK|Canadian)\s+(residents?|citizens?)\b", re.I)
 MICRO1_PREFERS = re.compile(r"\bUSA? (candidates?|applicants?) preferred\b", re.I)  # a preference, not a limit
-_M1_TEXT = {}
-_M1_ERR = []
-
-
-def micro1_page_text(url):
-    """The role's own text from its micro1 page (its JSON-LD carries the full description).
-    micro1 answers 403 to GitHub's servers, so fall back to Firecrawl when the key exists.
-    Returns '' when neither route could read it."""
-    url = re.sub(r"\?.*", "", url or "")
-    if url in _M1_TEXT:
-        return _M1_TEXT[url]
-    txt = ""
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
-        with urllib.request.urlopen(req, timeout=25) as r:
-            txt = r.read(900_000).decode("utf-8", "replace")
-    except Exception:
-        key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
-        if key:
-            try:
-                for attempt in (1, 2):
-                    # Firecrawl's plan allows about 10 requests a minute: pace them, retry a 429 once
-                    __import__("time").sleep(6.5 if attempt == 1 else 40)
-                    try:
-                        req = urllib.request.Request(
-                            "https://api.firecrawl.dev/v2/scrape",
-                            data=json.dumps({"url": url, "formats": ["markdown"], "maxAge": 0}).encode(),
-                            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-                        with urllib.request.urlopen(req, timeout=90) as r:
-                            txt = ((json.loads(r.read().decode("utf-8", "replace")).get("data") or {}).get("markdown")) or ""
-                        break
-                    except urllib.error.HTTPError as e:
-                        if e.code != 429 or attempt == 2:
-                            raise
-            except Exception as e:  # shown in the run log; never contains the key
-                body = e.read(200).decode("utf-8", "replace") if isinstance(e, urllib.error.HTTPError) else ""
-                _M1_ERR.append(f"{type(e).__name__}: {e} {body}".strip()[:240])
-                txt = ""
-        else:
-            _M1_ERR.append("no FIRECRAWL_API_KEY in this run, and micro1 refused the direct read")
-    txt = html.unescape(txt.replace("\\u0026", "&"))
-    _M1_TEXT[url] = txt
-    return txt
-
-
-def micro1_limited(url):
-    """Why this role is closed to Nigeria, from its own text, or '' when it names no limit
-    (or could not be read: such roles are re-read on a later run, see cmd_micro1_recheck)."""
-    m = MICRO1_LIMIT.search(MICRO1_PREFERS.sub("", micro1_page_text(url)))
-    return f"micro1 role limited to {m.group(0).strip()}" if m else ""
 
 
 def feed_micro1(code):
@@ -1602,7 +1548,7 @@ def company_name(raw, cfg):
 def cmd_fetch(cfg, log):
     live = load(F_LIVE, {"listings": []})
     archive = load(F_ARCHIVE, {"listings": []})
-    have = {j["id"] for j in live["listings"]} | {j["id"] for j in archive["listings"]}
+    have = {j["id"] for j in live["listings"] + live.get("pending", []) + archive["listings"]}
     have_keys = {dupe_key(j["title"], j["company"]) for j in live["listings"]}
     t0 = today()
     added, turned = 0, {}
@@ -1616,8 +1562,7 @@ def cmd_fetch(cfg, log):
         if not title or not apply:
             continue
         posted = x.get("posted")
-        max_age = cfg.get("company_max_age_days", {}).get(company_name(x.get("company"), cfg), cfg["feed_max_age_days"])
-        if not posted or (t0 - posted).days > max_age:
+        if not posted or (t0 - posted).days > cfg["feed_max_age_days"]:
             continue  # feeds carry old evergreen posts; only fresh roles go on the board
         jid = make_id(apply, title, x.get("company"))
         if jid in have:
@@ -1638,8 +1583,6 @@ def cmd_fetch(cfg, log):
                 ok, why = False, "needs another language"
             elif LICENSED.search(title):
                 ok, why = False, "needs a licence or clearance from another country"
-            elif micro1_limited(apply):
-                ok, why = False, "micro1 role limited to one or two countries"
         if ok and x.get("source") == "Workable" and not x.get("remote"):
             ok, why = False, "Workable role is not remote"
         if ok and not_english(title, x.get("desc"), " ".join(x.get("skills") or [])):
@@ -1660,7 +1603,7 @@ def cmd_fetch(cfg, log):
         if cap is not None and per_co[company] > cap:  # no cap set = take every eligible role
             continue
         if x.get("source") == "We Work Remotely":
-            apply = with_referral(direct_link(apply, cfg) or apply, cfg)
+            apply = with_referral(direct_link(apply, cfg, title) or apply, cfg)
         desc = x.get("desc") or page_description(apply)
         j = {
             "id": jid, "title": title, "company": company,
@@ -1747,7 +1690,7 @@ ATS_HOSTS = re.compile(
     r"micro1\.ai|mercor\.com|typeform\.com|forms\.gle|docs\.google\.com/forms|tally\.so|airtable\.com/app", re.I)
 
 
-def direct_link(url, cfg):
+def direct_link(url, cfg, title):
     """Read a job-board page and return the employer's own apply link, or None.
     Used for boards that sit between the reader and the employer (sign-up walls,
     aggregators), so a card always opens where the application actually happens."""
@@ -1775,8 +1718,11 @@ def direct_link(url, cfg):
             found.append((3, href))
     if not found:
         return None
-    href = sorted(found, key=lambda x: -x[0])[0][1]
-    return re.sub(r"([?&])(utm_[^=&]+|ref|source)=[^&]*&?", r"\1", href).rstrip("?&")
+    for _, href in sorted(found, key=lambda x: -x[0])[:4]:
+        page = read_page(href, scrape=False)  # adverts and related jobs sit on the same page: the title decides
+        if page and names_job(title, page):
+            return re.sub(r"([?&])(utm_[^=&]+|ref|source)=[^&]*&?", r"\1", href).rstrip("?&")
+    return None
 
 
 def with_referral(apply, cfg):
@@ -1821,7 +1767,7 @@ def cmd_direct(cfg, log):
     todo = [j for j in live["listings"] if j["apply"].startswith("http") and
             any(domain(j["apply"]) == b or domain(j["apply"]).endswith("." + b) for b in indirect | gated)]
     with ThreadPoolExecutor(max_workers=6) as ex:
-        found = list(ex.map(lambda j: direct_link(j["apply"], cfg), todo))
+        found = list(ex.map(lambda j: direct_link(j["apply"], cfg, j["title"]), todo))
     t0 = today().isoformat()
     swapped, down = 0, []
     for j, href in zip(todo, found):
@@ -1860,6 +1806,8 @@ def link_state(j):
         with urllib.request.urlopen(req, timeout=25) as r:
             body = r.read(400_000).decode("utf-8", "replace")
             final = r.geturl()
+        if went_home(j["apply"], final):
+            return False
         if re.search(r"[?&]error=true|/jobs/?$|/careers/?$", final) and final.rstrip("/") != j["apply"].rstrip("/"):
             return False
         return not CLOSED_TEXT.search(html_text(body)[:60000])
@@ -1877,9 +1825,10 @@ def cmd_check(cfg, log):
         states = list(ex.map(link_state, live["listings"]))
     keep = []
     for j, s in zip(live["listings"], states):
-        if s is False:
+        unseen = (today() - dt.date.fromisoformat(j.get("checked") or j["added"])).days
+        if s is False or s is None and unseen > 3:
             j["closed"] = t0
-            j["closed_reason"] = "employer page closed"
+            j["closed_reason"] = "employer page closed" if s is False else "could not confirm it is still open"
             archive["listings"].append(j)
             log["closed"].append(f"{j['title']} — {j['company']}")
         else:
@@ -1900,12 +1849,9 @@ def board_date(j):
 
 
 def expiry(j, cfg):
-    """The day a listing comes off the board."""
-    if j.get("deadline"):
-        return dt.date.fromisoformat(j["deadline"])
-    if j.get("posted"):
-        return dt.date.fromisoformat(j["posted"]) + dt.timedelta(days=cfg["max_age_days"])
-    return dt.date.fromisoformat(j.get("listed") or j["added"]) + dt.timedelta(days=cfg["max_age_unknown_days"])
+    """The day a listing comes off the board: its deadline, or max_age_days after posting if sooner."""
+    last = dt.date.fromisoformat(board_date(j)) + dt.timedelta(days=cfg["max_age_days"])
+    return min(last, dt.date.fromisoformat(j["deadline"])) if j.get("deadline") else last
 
 
 OPEN_WORDS = re.compile(r"nigeria|nigerian|lagos|abuja|africa|worldwide|anywhere|global|any country|all countries|"
@@ -1919,34 +1865,278 @@ def region_names_nigeria_or_africa(j):
     return bool(OPEN_WORDS.search(r)) and region_open_to_nigeria(r)
 
 
-def cmd_micro1_recheck(cfg, log, cap=60):
-    """Read each live micro1 role's own page once (cap per run, so a Firecrawl run stays small).
-    A role whose text limits it to the US, Canada or similar is taken down; a clean read is
-    stamped m1_ok and gets the honest 'why' line. Unreadable pages are tried again next run."""
+# ───────────────────────────────────────────────── the gate: seven rules
+# Every role, from every source, passes confirm_role() once before it is shown:
+#  1. the employer's own page opens it to Nigeria, Africa or the world ("Remote" alone fails)
+#  2. no other country limit: location, licence, clearance, veteran status
+#  3. English only (Yoruba, Igbo, Hausa and Pidgin are fine)
+#  4. posted within feed_max_age_days when it went up, no company excepted
+#  5. it stays while it is open, max_age_days at most (see expiry and cmd_check)
+#  6. the apply link opens that exact job
+#  7. what cannot be confirmed is not shown
+
+def fold(s):
+    """Lower case, no accents, 'U.S.' read as 'us': one spelling for the rules to match."""
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\bu\.\s?s\.?(\s?a\b\.?)?", "us", s)
+
+
+_COUNTRY = (r"(us|usa|united states|uk|united kingdom|canada|mexico|india|brazil|australia|europe|eu|latam|"
+            r"latin america|philippines|south africa)")
+LIMIT = re.compile(
+    _COUNTRY + r"[- ]based (only|experts?|candidates?|applicants?|professionals?|contractors?|participants?)\b|"
+    r"\bmust be " + _COUNTRY + r"[- ]based\b|\b" + _COUNTRY + r"[- ](only|residents?|citizens?|citizenship|persons?)\b|"
+    r"\b(experts?|candidates?|applicants?|professionals?|participants?|contributors?|nurses?|you)\b[^.\n]{0,40}"
+    r"\b(based|located|resid\w+|living|live) in (the )?" + _COUNTRY + r"\b|"
+    r"\b(eligib\w+|authori[sz]\w+) to work in (the )?" + _COUNTRY + r"\b|\bwork (is )?done in the us\b|"
+    r"\bacross select countries\b|"
+    r"\b(licen[sc]ed|admitted|barred|bar admission)\b[^.\n]{0,60}\b(us|united states|canada|uk|any state)\b|"
+    r"\bus[- ](licen[sc]\w+|board|military|veterans?|army|navy|based experience)\b|\bmilitary veterans?\b|"
+    r"\bamerican board of\b|\b(ts/sci|security clearance|active clearance|secret clearance)\b")
+_WORLD = r"(worldwide|anywhere|globally|any country|all countries|around the world|nigerian?s?|africans?|africa)"
+REACH = re.compile(
+    r"\b(open to|hir(e|es|ing)|recruit\w*|candidates?|applicants?|applications?|based|locat\w+|liv(e|ing)|resid\w+|"
+    r"work(ing)?|remote(ly)?|talent)\b[^.\n]{0,70}\b" + _WORLD + r"\b(?!\s+(in|within|across)\s+(?!the world|nigeria|africa))|"
+    r"\b(worldwide|global|globally|nigeria|africa)\b\W{0,4}(fully )?(remote|candidates|applicants)\b")
+NOT_HIRING = re.compile(r"\b(customers?|clients?|users?|compan(y|ies)|business(es)?|offices?|partners?|markets?|brands?|"
+                        r"merchants?|operations?|employees|staff|teams?|people served|communities)\b")
+OPEN_PLACE = re.compile(r"\b(worldwide|anywhere|global|globally|nigeria|lagos|abuja|africa|all countries|any country)\b")
+NEEDS_LANGUAGE = re.compile(
+    r"\b(fluen\w+|native|professional proficiency|proficien\w+)\b[^.\n]{0,25}\b(korean|japanese|chinese|mandarin|hindi|arabic|"
+    r"hebrew|turkish|russian|german|dutch|swedish|norwegian|danish|italian|spanish|portuguese|french|polish)\b[^.\n]*")
+
+
+def world_place(place):
+    """A location that names Nigeria, Africa or the world, South Africa not counted."""
+    return bool(OPEN_PLACE.search(fold(place).replace("south africa", "")))
+
+
+def other_place(place):
+    return bool(re.search(r"\b(" + OTHER_COUNTRIES + r")\b", fold(place)))
+
+
+_PAGES = {}
+_PAGE_ERR = []
+_SCRAPES = [0]
+SCRAPE_CAP = 250  # Firecrawl reads per run; roles past it wait for the next run
+
+
+def read_page(url, scrape=True):
+    """A job page as {title, text, url}, or None. Read directly first; when the direct read is
+    refused or shows no text (pages built by script), through Firecrawl if its key exists."""
+    if "micro1.ai" in url:
+        url = re.sub(r"\?.*", "", url)
+    got = _PAGES.get(url)
+    if got is None:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raw, final = r.read(1_500_000).decode("utf-8", "replace"), r.geturl()
+            if "ashbyhq.com" in url:  # the advert sits in the page's own data script
+                raw = re.sub(r"</?script[^>]*>", "\n", raw)
+                for a, b in (("\\u003c", "<"), ("\\u003e", ">"), ("\\u0026", "&"), ("\\n", "\n"), ('","', "\n")):
+                    raw = raw.replace(a, b)
+            m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
+            got = {"title": html_text(m.group(1)) if m else "", "text": html_text(raw), "url": final}
+        except Exception:
+            got = {"title": "", "text": "", "url": url}
+        got["scraped"] = False
+        _PAGES[url] = got
+    if scrape and not got["scraped"] and len(got["text"]) < 1500:
+        got = scrape_page(url) or got
+        _PAGES[url] = got
+    return got if got["text"] else None
+
+
+def scrape_page(url):
+    key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
+    if not key:
+        _PAGE_ERR.append("no FIRECRAWL_API_KEY in this run, and the page refused the direct read")
+        return None
+    if _SCRAPES[0] >= SCRAPE_CAP:
+        return None
+    _SCRAPES[0] += 1
+    for attempt in (1, 2):
+        # Firecrawl's plan allows about 10 requests a minute: pace them, retry a 429 once
+        time.sleep(6.5 if attempt == 1 else 40)
+        try:
+            req = urllib.request.Request(
+                "https://api.firecrawl.dev/v2/scrape",
+                data=json.dumps({"url": url, "formats": ["markdown"], "maxAge": 0}).encode(),
+                headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                d = json.loads(r.read().decode("utf-8", "replace")).get("data") or {}
+            m = d.get("metadata") or {}
+            return {"title": clean(m.get("title")), "text": html.unescape(d.get("markdown") or ""),
+                    "url": m.get("url") or url, "scraped": True}
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 2:
+                body = e.read(200).decode("utf-8", "replace")  # never contains the key
+                _PAGE_ERR.append(f"HTTP {e.code} {body}"[:240])
+                return None
+        except Exception as e:
+            _PAGE_ERR.append(f"{type(e).__name__}: {e}"[:240])
+            return None
+
+
+def went_home(url, final):
+    """A closed job often sends the reader to the site's front page or job list."""
+    a, b = urllib.parse.urlsplit(url), urllib.parse.urlsplit(final)
+    a, b = a.path.rstrip("/"), b.path.rstrip("/")
+    return a != b and a.startswith(b + "/")
+
+
+def names_job(title, page):
+    """Does this page carry this job's title? Short titles must be in the page's heading area."""
+    norm = lambda s: " " + re.sub(r"[^a-z0-9]+", " ", fold(s)).strip() + " "
+    head, text = norm(page["title"] + " " + page["text"][:1500]), norm(page["text"])
+    parts = [title, re.split(r"\s[-–—|]\s|\(|:|\[", title)[0]]
+    for t in (norm(p) for p in parts):
+        if t.strip() and (t in head or len(t.split()) >= 3 and t in text):
+            return True
+    return False
+
+
+def rules_on_title(title):
+    t = fold(title)
+    if re.search(r"\b(" + OTHER_COUNTRIES + r")\b", t) and not re.search(r"nigeria|\bafrica\b|worldwide|global", t.replace("south africa", "")):
+        return "title names another country or region"
+    if FOREIGN_LANGUAGE.search(t) and not re.search(r"yoruba|igbo|hausa|pidgin", t):
+        return "needs another language"
+    if re.search(r"\b(veterans?|cleared)\b", t):
+        return "for another country's veterans or cleared staff"
+    return ""
+
+
+def rules_on_page(j, page):
+    """(True, place) when the page opens the role to Nigeria, else (False, why)."""
+    title, text = j["title"], page["text"]
+    micro1 = (j.get("company") or "").lower() == "micro1"
+    if j.get("source", "").startswith("We Work Remotely") or "weworkremotely" in j["apply"]:
+        text = re.sub(r"(?i)anywhere in the world", " ", text)  # that site's label, not the employer's words
+    if not_english(title, text[:6000]):
+        return False, "advert is not in English"
+    low = MICRO1_PREFERS.sub("", fold(re.sub(r"[*_]{2,}", "", text)))
+    for m in NEEDS_LANGUAGE.finditer(low):
+        if not re.search(r"plus|bonus|nice|prefer|advantage|asset|desir|or english|optional", m.group(0)):
+            return False, "needs another language"
+    for m in LIMIT.finditer(low):
+        if not re.search(r"\bif\b", low[max(0, m.start() - 25):m.end()]):
+            return False, "limited to another country: " + clean(m.group(0))[:80]
+    if NEGATIVE.search(low):
+        return False, "limited to another country: " + clean(NEGATIVE.search(low).group(0))[:80]
+    places = [clean(x) for x in re.findall(r"(?im)^\W*locations?\W*[:\n]\W*(.{3,200})$", re.sub(r"[*_]{2,}", "", text)[:12000])]
+    for p in places if micro1 else []:
+        if other_place(p) and not world_place(p):
+            return False, "limited to another country: " + p[:80]
+    # The employer's own board gave us the location (company boards, not aggregators or sheets).
+    region = j["region"]
+    if j.get("origin") == "feed" and j.get("source") not in AGGREGATORS and not micro1:
+        first = region.split(" / ")[0]
+        if j.get("source") == "Greenhouse" and other_place(first) and not re.search(r"worldwide|anywhere|nigeria|\bafrica\b", fold(first).replace("south africa", "")):
+            return False, "limited to another country: " + first[:80]
+        if world_place(region):
+            return True, region
+    for p in places:
+        if world_place(p) and not NOT_HIRING.search(fold(p)):
+            return True, p if len(p) <= 60 else region
+    for m in REACH.finditer(low.replace("south africa", "")):
+        if not NOT_HIRING.search(m.group(0)):
+            return True, "Worldwide" if micro1 else region
+    if not micro1:  # a short line near the top of the advert, such as "Remote, Nigeria"
+        for line in low.replace("south africa", "")[:3000].split("\n"):
+            if len(line) <= 80 and OPEN_PLACE.search(line) and re.search(r"remote|locat|based", line) and not NOT_HIRING.search(line):
+                return True, region
+    return False, "page does not say Nigeria, Africa or worldwide"
+
+
+def confirm_role(j, cfg):
+    """(True, place), (False, why) or (None, why) when the page could not be read."""
+    posted, added = j.get("posted"), dt.date.fromisoformat(j["added"])
+    if not posted:
+        return False, "no posting date"
+    if (added - dt.date.fromisoformat(posted)).days > cfg["feed_max_age_days"]:
+        return False, f"posted more than {cfg['feed_max_age_days']} days before it reached us"
+    why = rules_on_title(j["title"])
+    if why:
+        return False, why
+    if not j["apply"].startswith("http"):
+        return False, "no job page to confirm"
+    page = read_page(j["apply"])
+    if page and went_home(j["apply"], page["url"]):
+        return False, "employer page closed"
+    if page and not names_job(j["title"], page) and not page["scraped"]:
+        page["text"] = page["text"][:1400]  # a page built by script: read it once more, rendered
+        page = read_page(j["apply"])
+    if not page or not page["scraped"] and not names_job(j["title"], page):
+        return None, "page could not be read"
+    if not names_job(j["title"], page):
+        return False, "apply link does not open this job"
+    if CLOSED_TEXT.search(page["text"]):
+        return False, "employer page closed"
+    if office_role(j["region"], j["title"], page["text"]):
+        return False, "office role in one place, not remote"
+    return rules_on_page(j, page)
+
+
+def cmd_confirm(cfg, log):
+    """Pass every role not yet confirmed through the gate. Unreadable ones wait in
+    listings.json under 'pending', off the board, and are dropped once they are no longer fresh."""
     live = load(F_LIVE, {"listings": []})
     archive = load(F_ARCHIVE, {"listings": []})
-    todo = [j for j in live["listings"] if (j.get("company") or "").lower() == "micro1" and not j.get("m1_ok")][:cap]
-    gone = []
+    t0 = today()
+    todo = [j for j in live["listings"] if not j.get("confirmed")] + live.get("pending", [])
+    keep, pending, n = [j for j in live["listings"] if j.get("confirmed")], [], {True: 0, False: 0, None: 0}
+    with ThreadPoolExecutor(max_workers=6) as ex:  # direct reads together; Firecrawl reads stay one at a time
+        list(ex.map(lambda j: read_page(j["apply"], scrape=False) if j["apply"].startswith("http") else None, todo))
     for j in todo:
-        if not micro1_page_text(j["apply"]):
-            continue
-        if micro1_limited(j["apply"]):
-            j["closed"] = today().isoformat()
-            j["closed_reason"] = micro1_limited(j["apply"])
-            gone.append(j)
+        ok, why = confirm_role(j, cfg)
+        if ok is None and (t0 - dt.date.fromisoformat(j["added"])).days > cfg["feed_max_age_days"]:
+            ok, why = False, "could not be confirmed"
+        n[ok] += 1
+        if ok:
+            j["confirmed"], j["checked"] = t0.isoformat(), t0.isoformat()
+            j.pop("m1_ok", None)
+            if j["region"] != why or (j.get("company") or "").lower() == "micro1":
+                j["region"] = scrub(why)
+                j["why"] = why_line(j)
+            keep.append(j)
+        elif ok is None:
+            pending.append(j)
         else:
-            j["m1_ok"] = today().isoformat()
-            j["why"] = why_line(j)
-            if MICRO1_PREFERS.search(micro1_page_text(j["apply"])):
-                j["why"] += " US candidates are preferred."
-    live["listings"] = [j for j in live["listings"] if j not in gone]
-    archive["listings"] += gone
+            j["closed"], j["closed_reason"] = t0.isoformat(), why
+            archive["listings"].append(j)
+            log["closed"].append(f"{j['title']} — {j['company']} ({why})")
+    live["listings"], live["pending"] = keep, pending
     save(F_LIVE, live)
     save(F_ARCHIVE, archive)
-    log["closed"] += [f"{j['title']} ({j['closed_reason']})" for j in gone]
-    if _M1_ERR:
-        print(f"micro1-recheck: {len(_M1_ERR)} page(s) unreadable; first reason: {_M1_ERR[0]}")
-    print(f"micro1-recheck: read {len([j for j in todo if j.get('m1_ok') or j in gone])} of {len(todo)}, took down {len(gone)}")
+    if _PAGE_ERR:
+        print(f"confirm: {len(_PAGE_ERR)} page read(s) failed; first reason: {_PAGE_ERR[0]}")
+    print(f"confirm: {len(todo)} read, {n[True]} confirmed, {n[False]} turned away, {n[None]} waiting; "
+          f"{_SCRAPES[0]} Firecrawl reads")
+
+
+def selftest():
+    """The seven rules on the wordings that once slipped through (python3 jobboard.py selftest)."""
+    def says(title, text, company="micro1", **kw):
+        j = {"title": title, "company": company, "region": "Remote", "apply": "https://x.test/1", "source": "", **kw}
+        why = rules_on_title(title)
+        return False if why else rules_on_page(j, {"title": title, "text": title + "\n" + text})[0]
+    for place in ("Remote, US-based only", "Remote (Mexico)", "Remote (U.S.)", "United States, Remote", "U.S based", "Remote",
+                  "Remote - Based in United States or Canada", "Remote - based in Alabama, Alaska", "Remote (India, Brazil-based)"):
+        assert not says("Data Expert", f"**Location:** {place}"), place
+    for place in ("Global, fully remote", "Remote (Globally)", "Remote, worldwide", "Remote, Nigeria"):
+        assert says("Data Expert", f"**Location:** {place}"), place
+    for title in ("Enfermero/a (México)", "At-Home Video Recorder (U.S)", "Expert – French Speaking", "Greek: Wolof", "Veterans Program"):
+        assert not says(title, "**Location:** Global, fully remote"), title
+    assert not says("Tax Expert", "Location: Global\nLicensed attorney admitted to practice law in the US (any state)")
+    assert not says("Product Lead", "We serve 100 million customers worldwide. Work with clients worldwide.", "Acme")
+    assert says("Product Lead", "We hire from anywhere in the world.", "Acme")
+    assert not says("Product Lead", "Work from anywhere in the US.", "Acme")
+    assert not says("Product Lead", "Anywhere in the World\nWork with us.", "Acme", source="We Work Remotely")
+    assert not names_job("Engineering Manager", {"title": "Toptal - Enterprise Sales Development Representative", "text": "Canada"})
+    assert went_home("https://a.co/remote-jobs/x-1", "https://a.co/") and not went_home("https://a.co/x", "https://a.co/x/")
+    print("selftest: all rules hold")
 
 
 def cmd_expire(cfg, log):
@@ -2481,26 +2671,29 @@ def main(argv):
         if cfg["feeds"].get("enabled", True):
             cmd_fetch(cfg, log)
         cmd_direct(cfg, log)
+        cmd_confirm(cfg, log)
         cmd_check(cfg, log)
-        cmd_micro1_recheck(cfg, log)
         cmd_expire(cfg, log)
         cmd_build(cfg)
         print_log(log)
         write_summary(log)
-    elif cmd == "micro1-recheck":
-        cmd_micro1_recheck(cfg, log); cmd_build(cfg); print_log(log)
+    elif cmd == "confirm":
+        cmd_confirm(cfg, log); cmd_expire(cfg, log); cmd_build(cfg); print_log(log)
+    elif cmd == "selftest":
+        selftest()
     elif cmd == "import":
         if len(argv) < 3:
             sys.exit("usage: jobboard.py import FILE.xlsx [--all]")
         win = None if "--all" in argv else cfg["sheet_window_days"]
         added, skipped = import_sheet(argv[2], cfg, window_days=win)
+        cmd_confirm(cfg, log)
         print(f"import: {len(added)} added, {len(skipped)} turned away")
         cmd_expire(cfg, log)
         cmd_build(cfg)
     elif cmd == "inbox":
-        cmd_inbox(cfg); cmd_expire(cfg, log); cmd_build(cfg)
+        cmd_inbox(cfg); cmd_confirm(cfg, log); cmd_expire(cfg, log); cmd_build(cfg)
     elif cmd == "fetch":
-        cmd_fetch(cfg, log); cmd_build(cfg); print_log(log)
+        cmd_fetch(cfg, log); cmd_confirm(cfg, log); cmd_build(cfg); print_log(log)
     elif cmd == "check":
         cmd_check(cfg, log); cmd_expire(cfg, log); cmd_build(cfg)
     elif cmd == "direct":
@@ -2517,6 +2710,7 @@ def main(argv):
         get_json = lambda url, timeout=30, tries=3: {"data": rows, "total": len(rows)}
         only = dict(cfg, feeds={"micro1": cfg["feeds"]["micro1"]})
         cmd_fetch(only, log)
+        cmd_confirm(cfg, log)
         cmd_expire(cfg, log)
         cmd_build(cfg)
         print_log(log)
