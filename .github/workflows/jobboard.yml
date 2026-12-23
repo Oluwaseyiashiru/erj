@@ -42,6 +42,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The branch as it is when this run starts, not when it was queued: a run that
+          # waited for another one must build on what that one saved.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
