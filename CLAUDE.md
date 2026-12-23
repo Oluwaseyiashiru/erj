@@ -236,6 +236,10 @@ precached; keep it free of shared scripts so it renders with no network.
   run and how many days in a row it read nothing. micro1 and any host that refuses
   GitHub's servers are read through Firecrawl when the `FIRECRAWL_API_KEY` Actions
   secret exists (the key is never written to a file).
+  Every role passes one gate, `cmd_confirm` (the owner's seven rules, listed in
+  `README.md`), before it shows. Never add a per-company exception, never treat a bare
+  "Remote" or an aggregator's label as proof, and run `python3 jobboard.py selftest` after
+  touching the rules.
   The same build writes one page per role at `jobs/<id>/` (live, or "this role
   has closed" plus similar roles once it is archived), `jobs/job.css` (the
   board's card styles) and `jobs/data/live.json`, and keeps live job pages in

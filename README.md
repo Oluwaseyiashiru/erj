@@ -232,26 +232,30 @@ channel post format with a **Copy post** button. It runs itself:
   `jobs/data/config.json`, re-opens every live apply link, takes down closed
   and expired roles, and rebuilds `jobs/index.html`. The run report is in the
   Actions log.
-- **Only Nigeria-eligible roles publish.** A feed role needs its location to
-  name Nigeria, Africa or worldwide (bare "Remote" is not enough) and no
-  country restriction in the description. Sheet rows need a clear yes in the
-  eligibility column and a Live / Closing soon status.
+- **The seven rules.** Every role, from a feed or a sheet, passes the same gate
+  (`cmd_confirm` in `jobboard.py`) once before it shows:
+  1. The employer's own page says Nigeria, Africa or worldwide. "Remote" alone
+     is not enough, for micro1 too.
+  2. No other country limit in the title, location or requirements (foreign
+     licence, security clearance and veteran status included).
+  3. English only, plus Yoruba, Igbo, Hausa and Pidgin.
+  4. Posted within 7 days when it goes up. No company has an exception.
+  5. It stays only while it is open, and 30 days at most.
+  6. The apply link opens that exact job.
+  7. What cannot be confirmed is not shown. A page that could not be read waits
+     off the board (`pending` in `listings.json`) and is tried again each run.
 - **Today on the board** means the day a role went onto the site: cards are grouped and sorted by that day and marked New for two days, while each card still shows the employer's own date ("Posted 12 Oct").
-- **A role comes off** when its deadline passes, its page closes, it is 30
-  days past its posting date, or 21 days past its last check if the posting
-  date is unknown.
+- **A role comes off** when its deadline passes, its page closes, nobody could
+  confirm it is open for more than 3 days, or it is 30 days past its posting date.
 - **Sources pulled on every run:** Remotive and the Greenhouse / Lever / Ashby /
   Breezy / Workable company boards listed in `config.json`, all free public
-  APIs (no Firecrawl). There is no daily cap: every eligible new role goes up.
+  APIs. There is no daily cap: every role that passes the rules goes up.
   Add a company by putting its board name in the right list in `config.json`.
-- **micro1** roles come in through the ERJ search sheets (the micro1 Referral
-  tab), whose links already carry ERJ's referral code. micro1's API refuses
-  GitHub's servers, so the Action does not call it (`feeds.micro1.fetch` is
-  false). The old daily Firecrawl task for micro1 is switched off.
-  micro1 roles needing another language, a foreign licence or on-site work
-  are skipped.
-- **Sheets:** upload to `jobs/inbox/`; every eligible row is taken (the ERJ
-  sheets carry new roles only). Blank template:
+- **micro1** roles come in through the daily run and carry ERJ's referral code.
+  micro1 refuses GitHub's servers, so its list and job pages are read through
+  Firecrawl (`FIRECRAWL_API_KEY` Actions secret). Most of its pages only say
+  "Remote" or name the US, so most do not pass the gate.
+- **Sheets:** upload to `jobs/inbox/`; every row goes through the seven rules. Blank template:
   `jobs/ERJ_Job_Board_Upload_Template.xlsx`. The Master, All Fields, monthly
   and dated search sheets work as they are.
 - **Take one role down by hand:** `python3 jobboard.py remove <id or apply URL>`

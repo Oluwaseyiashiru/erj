@@ -31,7 +31,7 @@ Data lives in jobs/data/:
   archive.json   closed / expired listings, kept so feeds never re-add them
 
 Sheets: drop an .xlsx or .csv into jobs/inbox/ (GitHub: Add file > Upload files).
-The run that starts on upload imports every eligible row (the ERJ sheets already
+Every row then goes through the seven rules (cmd_confirm). The run that starts on upload reads every row (the ERJ sheets already
 carry new roles only; set sheet_window_days in config.json to a number to accept
 only rows dated within that many days) and moves the file to jobs/inbox/done/. The three ERJ sheet layouts in use (Master, All-Fields,
 monthly October-style) are recognised by their headers, as is the simple
