@@ -1889,14 +1889,15 @@ LIMIT = re.compile(
     r"\b(experts?|candidates?|applicants?|professionals?|participants?|contributors?|nurses?|you)\b[^.\n]{0,40}"
     r"\b(based|located|resid\w+|living|live) in (the )?" + _COUNTRY + r"\b|"
     r"\b(eligib\w+|authori[sz]\w+) to work in (the )?" + _COUNTRY + r"\b|\bwork (is )?done in the us\b|"
-    r"\bacross select countries\b|"
+    r"\bacross select countries\b|\b(role|position|job)\b[^.\n]{0,40}\bbased in (the )?" + _COUNTRY + r"\b|"
     r"\b(licen[sc]ed|admitted|barred|bar admission)\b[^.\n]{0,60}\b(us|united states|canada|uk|any state)\b|"
     r"\bus[- ](licen[sc]\w+|board|military|veterans?|army|navy|based experience)\b|\bmilitary veterans?\b|"
     r"\bamerican board of\b|\b(ts/sci|security clearance|active clearance|secret clearance)\b")
 _WORLD = r"(worldwide|anywhere|globally|any country|all countries|around the world|nigerian?s?|africans?|africa)"
 REACH = re.compile(
     r"\b(open to|hir(e|es|ing)|recruit\w*|candidates?|applicants?|applications?|based|locat\w+|liv(e|ing)|resid\w+|"
-    r"work(ing)?|remote(ly)?|talent)\b[^.\n]{0,70}\b" + _WORLD + r"\b(?!\s+(in|within|across)\s+(?!the world|nigeria|africa))|"
+    r"work(ing)?|remote(ly)?|talent)\b[^.\n]{0,70}\b" + _WORLD + r"\b(?!\s+(in|within|across)\s+(?!the world|nigeria|africa))"
+    r"(?!\s+(distributed|diverse|recogni\w+|known|trusted|scal\w+))|"
     r"\b(worldwide|global|globally|nigeria|africa)\b\W{0,4}(fully )?(remote|candidates|applicants)\b")
 NOT_HIRING = re.compile(r"\b(customers?|clients?|users?|compan(y|ies)|business(es)?|offices?|partners?|markets?|brands?|"
                         r"merchants?|operations?|employees|staff|teams?|people served|communities)\b")
@@ -1904,6 +1905,22 @@ OPEN_PLACE = re.compile(r"\b(worldwide|anywhere|global|globally|nigeria|lagos|ab
 NEEDS_LANGUAGE = re.compile(
     r"\b(fluen\w+|native|professional proficiency|proficien\w+)\b[^.\n]{0,25}\b(korean|japanese|chinese|mandarin|hindi|arabic|"
     r"hebrew|turkish|russian|german|dutch|swedish|norwegian|danish|italian|spanish|portuguese|french|polish)\b[^.\n]*")
+
+
+OPENS_WIDER = re.compile(r"\b(nigerians?|nigeria|africans?|africa|worldwide|anywhere in the world)\b")
+NAIRA_PAY = re.compile(r"\b(salary|pay|compensation)\b\W{0,6}(ngn|n)\s?\d{2,3},\d{3}\b")
+
+
+def limits(low):
+    """The first wording that shuts Nigeria out. 'LATAM, Africa and Eastern Europe' does not."""
+    for m in [*LIMIT.finditer(low), *NEGATIVE.finditer(low)]:
+        a = max(low.rfind("\n", 0, m.start()), low.rfind(". ", 0, m.start())) + 1
+        b = min(x for x in (low.find("\n", m.end()), low.find(". ", m.end()), len(low)) if x >= 0)
+        said = low[a:b].replace("south africa", "")
+        if re.search(r"(exclud|except|not )[^.]{0,80}nigeria", said) or not OPENS_WIDER.search(said) \
+                and not re.search(r"\bif\b", low[max(0, m.start() - 25):m.end()]):
+            return clean(m.group(0))[:80]
+    return ""
 
 
 def world_place(place):
@@ -2001,7 +2018,7 @@ def rules_on_title(title):
     t = fold(title)
     if re.search(r"\b(" + OTHER_COUNTRIES + r")\b", t) and not re.search(r"nigeria|\bafrica\b|worldwide|global", t.replace("south africa", "")):
         return "title names another country or region"
-    if FOREIGN_LANGUAGE.search(t) and not re.search(r"yoruba|igbo|hausa|pidgin", t):
+    if re.search(FOREIGN_LANGUAGE.pattern + r"|\bbilingual\b", t) and not re.search(r"yoruba|igbo|hausa|pidgin", t):
         return "needs another language"
     if re.search(r"\b(veterans?|cleared)\b", t):
         return "for another country's veterans or cleared staff"
@@ -2016,16 +2033,17 @@ def rules_on_page(j, page):
         text = re.sub(r"(?i)anywhere in the world", " ", text)  # that site's label, not the employer's words
     if not_english(title, text[:6000]):
         return False, "advert is not in English"
-    low = MICRO1_PREFERS.sub("", fold(re.sub(r"[*_]{2,}", "", text)))
+    # The form after the advert (US veteran and disability questions) is not the job's own limit,
+    # and "RemoteNigeriaFull-time" is three labels whose spacing was lost.
+    text = re.split(r"(?i)voluntary self-identification|pursuant to VEVRAA", text)[0]
+    text = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", re.sub(r"[*_]{2,}", " ", text))
+    low = MICRO1_PREFERS.sub("", fold(text))
     for m in NEEDS_LANGUAGE.finditer(low):
         if not re.search(r"plus|bonus|nice|prefer|advantage|asset|desir|or english|optional", m.group(0)):
             return False, "needs another language"
-    for m in LIMIT.finditer(low):
-        if not re.search(r"\bif\b", low[max(0, m.start() - 25):m.end()]):
-            return False, "limited to another country: " + clean(m.group(0))[:80]
-    if NEGATIVE.search(low):
-        return False, "limited to another country: " + clean(NEGATIVE.search(low).group(0))[:80]
-    places = [clean(x) for x in re.findall(r"(?im)^\W*locations?\W*[:\n]\W*(.{3,200})$", re.sub(r"[*_]{2,}", "", text)[:12000])]
+    if limits(low):
+        return False, "limited to another country: " + limits(low)
+    places = [clean(x) for x in re.findall(r"(?im)^\W*locations?\W*[:\n]\W*(.{3,200})$", text[:12000])]
     for p in places if micro1 else []:
         if other_place(p) and not world_place(p):
             return False, "limited to another country: " + p[:80]
@@ -2045,8 +2063,12 @@ def rules_on_page(j, page):
             return True, "Worldwide" if micro1 else region
     if not micro1:  # a short line near the top of the advert, such as "Remote, Nigeria"
         for line in low.replace("south africa", "")[:3000].split("\n"):
+            if line.strip(" #-*") in ("global", "worldwide", "nigeria", "africa"):
+                return True, region
             if len(line) <= 80 and OPEN_PLACE.search(line) and re.search(r"remote|locat|based", line) and not NOT_HIRING.search(line):
                 return True, region
+        if NAIRA_PAY.search(low):  # an advert paid in naira is a Nigerian one
+            return True, region
     return False, "page does not say Nigeria, Africa or worldwide"
 
 
@@ -2065,7 +2087,7 @@ def confirm_role(j, cfg):
     page = read_page(j["apply"])
     if page and went_home(j["apply"], page["url"]):
         return False, "employer page closed"
-    if page and not names_job(j["title"], page) and not page["scraped"]:
+    if page and not page["scraped"] and (not names_job(j["title"], page) or not_english(j["title"], page["text"][:6000])):
         page["text"] = page["text"][:1400]  # a page built by script: read it once more, rendered
         page = read_page(j["apply"])
     if not page or not page["scraped"] and not names_job(j["title"], page):
@@ -2134,6 +2156,14 @@ def selftest():
     assert says("Product Lead", "We hire from anywhere in the world.", "Acme")
     assert not says("Product Lead", "Work from anywhere in the US.", "Acme")
     assert not says("Product Lead", "Anywhere in the World\nWork with us.", "Acme", source="We Work Remotely")
+    assert says("Recruiter", "This role is open to candidates based in LATAM, Africa, and Eastern Europe.\nHiring in Africa.", "Acme")
+    assert not says("Accountant", "Worldwide\nYou must be currently based in Latin America (LATAM) or Europe.", "Acme")
+    assert not says("ML Engineer", "Working in a globally distributed team.\nThis role will be remote, and based in India - Karnataka.", "Acme")
+    assert not says("Talent Manager", "Experience recruiting within a globally distributed organization.", "Acme")
+    assert says("Planner", "Remote, Global\nVoluntary Self-Identification\na veteran of the U.S. military", "Acme")
+    assert says("Sales Head", "**Remote**NigeriaBusiness DevelopmentFull-time", "Acme")
+    assert says("IT Support", "Salary N400,000 - N600,000\nThis is a remote position.", "Acme")
+    assert not says("Bilingual Virtual Assistant", "Worldwide", "Acme")
     assert not names_job("Engineering Manager", {"title": "Toptal - Enterprise Sales Development Representative", "text": "Canada"})
     assert went_home("https://a.co/remote-jobs/x-1", "https://a.co/") and not went_home("https://a.co/x", "https://a.co/x/")
     print("selftest: all rules hold")
