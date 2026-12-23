@@ -104,7 +104,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:gitlab": {
-  "read": 235,
+  "read": 240,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -230,27 +230,6 @@
   "last_ok": "2026-12-23",
   "last_day": "2026-12-23"
  },
- "greenhouse:automatticcareers": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
- "greenhouse:xai": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
- "greenhouse:growetalents": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
  "greenhouse:educate": {
   "read": 12,
   "error": null,
@@ -300,7 +279,7 @@
   "last_day": "2026-12-23"
  },
  "lever:jobgether": {
-  "read": 3707,
+  "read": 3069,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -332,7 +311,7 @@
   "last_day": "2026-12-23"
  },
  "lever:toptal": {
-  "read": 14,
+  "read": 11,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -377,13 +356,6 @@
   "checked": "2026-12-23",
   "quiet_days": 0,
   "last_ok": "2026-12-23",
-  "last_day": "2026-12-23"
- },
- "lever:kraken": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
   "last_day": "2026-12-23"
  },
  "ashby:Scale Army Careers": {
@@ -546,20 +518,6 @@
   "last_ok": "2026-12-23",
   "last_day": "2026-12-23"
  },
- "ashby:SKELAR": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
- "ashby:Spirio": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
  "ashby:gismart": {
   "read": 6,
   "error": null,
@@ -608,13 +566,6 @@
   "last_ok": "2026-12-23",
   "last_day": "2026-12-23"
  },
- "ashby:deel": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
  "ashby:n8n": {
   "read": 76,
   "error": null,
@@ -640,7 +591,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:langchain": {
-  "read": 98,
+  "read": 99,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -656,18 +607,11 @@
   "last_day": "2026-12-23"
  },
  "ashby:linear": {
-  "read": 32,
+  "read": 30,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
   "last_ok": "2026-12-23",
-  "last_day": "2026-12-23"
- },
- "ashby:raycast": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
   "last_day": "2026-12-23"
  },
  "ashby:clipboard": {
@@ -694,15 +638,8 @@
   "last_ok": "2026-12-23",
   "last_day": "2026-12-23"
  },
- "ashby:Chapters": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 404: Not Found",
-  "checked": "2026-12-23",
-  "quiet_days": 2,
-  "last_day": "2026-12-23"
- },
  "breezy:20four7va": {
-  "read": 102,
+  "read": 95,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -1066,5 +1003,101 @@
   "quiet_days": 0,
   "last_day": "2026-12-23",
   "last_ok": "2026-12-23"
+ },
+ "greenhouse:globalli": {
+  "read": 14,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "greenhouse:oneacrefund": {
+  "read": 54,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "ashby:futuremedia": {
+  "read": 5,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "ashby:circle": {
+  "read": 4,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "ashby:mati-carbon": {
+  "read": 8,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "ashby:talentsafari": {
+  "read": 21,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "breezy:euler": {
+  "read": 20,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "workable:pavago": {
+  "read": 2626,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "workable:matific": {
+  "read": 13,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "workable:chaingpt": {
+  "read": 64,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "workable:ratehawk": {
+  "read": 27,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
+ },
+ "workable:snap-dental-labs": {
+  "read": 43,
+  "error": null,
+  "checked": "2026-12-23",
+  "quiet_days": 0,
+  "last_ok": "2026-12-23",
+  "last_day": "2026-12-23"
  }
 }
