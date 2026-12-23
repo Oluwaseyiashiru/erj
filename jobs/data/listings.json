@@ -2080,60 +2080,6 @@
    "direct": false
   },
   {
-   "id": "2ace20d65e",
-   "title": "Senior Backend Engineer II (.NET)",
-   "company": "M-KOPA",
-   "region": "Nairobi / Cape Town / Lagos / Kampala / Accra / Johannesburg",
-   "type": "Full-Time",
-   "experience": "Not stated",
-   "salary": "Undisclosed",
-   "bullets": [
-    "Strong grasp of C# and .NET development",
-    "Experience with event-driven systems, ideally including event sourcing",
-    "Microservices architecture experience, ideally on Azure and Kubernetes",
-    "Experience using observability tooling (e.g. Grafana, Application Insights) to understand production behaviour"
-   ],
-   "apply": "https://jobs.ashbyhq.com/M-KOPA/d7b29626-4250-4e54-a24f-bb69dbfc7671",
-   "posted": "2026-12-01",
-   "deadline": null,
-   "checked": "2026-12-23",
-   "added": "2026-12-01",
-   "listed": "2026-12-01",
-   "source": "Ashby",
-   "origin": "feed",
-   "ats_id": "d7b29626-4250-4e54-a24f-bb69dbfc7671",
-   "family": "Tech & IT",
-   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
-   "id": "9214d5adac",
-   "title": "Senior Backend Engineer III (.NET)",
-   "company": "M-KOPA",
-   "region": "Nairobi / Cape Town / Lagos / Kampala / Accra / Johannesburg",
-   "type": "Full-Time",
-   "experience": "Not stated",
-   "salary": "Undisclosed",
-   "bullets": [
-    "Strong grasp of C# and .NET development",
-    "Experience with event-driven systems, ideally including event sourcing",
-    "Microservices architecture experience, ideally on Azure and Kubernetes",
-    "Experience using observability tooling (e.g. Grafana, Application Insights) to understand production behaviour"
-   ],
-   "apply": "https://jobs.ashbyhq.com/M-KOPA/5c740320-d792-4b48-a56f-17b1e3cd5331",
-   "posted": "2026-12-01",
-   "deadline": null,
-   "checked": "2026-12-23",
-   "added": "2026-12-01",
-   "listed": "2026-12-01",
-   "source": "Ashby",
-   "origin": "feed",
-   "ats_id": "5c740320-d792-4b48-a56f-17b1e3cd5331",
-   "family": "Tech & IT",
-   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
    "id": "335a205feb",
    "title": "Patient Support & Coaching Virtual Assistant",
    "company": "20four7VA",
@@ -11949,33 +11895,6 @@
    "m1_ok": "2026-12-22"
   },
   {
-   "id": "2675bf609b",
-   "title": "Finance Intern",
-   "company": "Moniepoint",
-   "region": "Remote, Nigeria / Moniepoint Headquaters",
-   "type": "Internship",
-   "experience": "Not stated",
-   "salary": "Undisclosed",
-   "bullets": [
-    "Technical Skills",
-    "Analytical Mindset",
-    "Communication: Ability to distill complex numerical data into clear, clear, visual summaries or reports",
-    "Autonomy: Strong time-management skills and the ability to execute tasks independently in a remote environment"
-   ],
-   "apply": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/4943403101",
-   "posted": "2026-12-22",
-   "deadline": null,
-   "checked": "2026-12-23",
-   "added": "2026-12-22",
-   "listed": "2026-12-22",
-   "source": "Greenhouse",
-   "origin": "feed",
-   "ats_id": "4943403101",
-   "family": "Volunteer & Internship",
-   "why": "Open to candidates in Nigeria by name. You apply directly on the employer's own page.",
-   "direct": true
-  },
-  {
    "id": "34ac41ee0e",
    "title": "Principal, Talent & Performance Management",
    "company": "Moniepoint",
@@ -12444,6 +12363,33 @@
    "why": "micro1 lists this as fully remote and its posting names no country limit; confirm on the role page before you apply, and pays in foreign currency ($120 – $150 / hour). Contract work: a fast way to earn a first remote reference.",
    "direct": false,
    "m1_ok": "2026-12-23"
+  },
+  {
+   "id": "9cbf85cf31",
+   "title": "B2B SaaS Account Executive",
+   "company": "Scale Army",
+   "region": "Egypt / Argentina / Nigeria",
+   "type": "Contract",
+   "experience": "2+ years",
+   "salary": "$1K – $2K per month",
+   "bullets": [
+    "Strong consultative selling skills with the ability to identify business challenges before presenting solutions",
+    "Ability to communicate technical product capabilities and business value to senior marketing and technical stakeholders",
+    "Foundational knowledge of SEO or the ability to quickly develop an understanding of AI-powered search",
+    "Strong written and verbal communication skills"
+   ],
+   "apply": "https://jobs.ashbyhq.com/Scale%20Army%20Careers/9c49b32a-837e-47fb-aa96-46bf09be3b36",
+   "posted": "2026-12-23",
+   "deadline": null,
+   "checked": "2026-12-23",
+   "added": "2026-12-23",
+   "listed": "2026-12-23",
+   "source": "Ashby",
+   "origin": "feed",
+   "ats_id": "9c49b32a-837e-47fb-aa96-46bf09be3b36",
+   "family": "Sales & Accounts",
+   "why": "Open to candidates in Nigeria by name, and pays in foreign currency ($1K – $2K per month). Contract work: a fast way to earn a first remote reference.",
+   "direct": true
   }
  ]
 }

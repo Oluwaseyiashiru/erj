@@ -1,6 +1,6 @@
 {
  "Remotive": {
-  "read": 13,
+  "read": 12,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -48,7 +48,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:okx": {
-  "read": 419,
+  "read": 421,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -80,7 +80,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:moniepoint": {
-  "read": 58,
+  "read": 55,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:gitlab": {
-  "read": 231,
+  "read": 233,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:elastic": {
-  "read": 319,
+  "read": 318,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -176,7 +176,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:grafanalabs": {
-  "read": 102,
+  "read": 97,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:cloudflare": {
-  "read": 551,
+  "read": 547,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-23"
  },
  "greenhouse:datadog": {
-  "read": 391,
+  "read": 387,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -268,7 +268,7 @@
   "last_day": "2026-12-23"
  },
  "lever:weloglobal": {
-  "read": 432,
+  "read": 421,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -300,7 +300,7 @@
   "last_day": "2026-12-23"
  },
  "lever:jobgether": {
-  "read": 2990,
+  "read": 3475,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -387,7 +387,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:Scale Army Careers": {
-  "read": 76,
+  "read": 77,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -395,7 +395,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:M-KOPA": {
-  "read": 51,
+  "read": 48,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -679,7 +679,7 @@
   "last_day": "2026-12-23"
  },
  "ashby:goodstack": {
-  "read": 10,
+  "read": 4,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -812,7 +812,7 @@
   "last_day": "2026-12-23"
  },
  "workable:renmoney": {
-  "read": 108,
+  "read": 103,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -820,7 +820,7 @@
   "last_day": "2026-12-23"
  },
  "workable:huzzle": {
-  "read": 2260,
+  "read": 2245,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -1024,7 +1024,7 @@
   "last_ok": "2026-12-22"
  },
  "Remotiko": {
-  "read": 300,
+  "read": 298,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
@@ -1060,7 +1060,7 @@
   "last_day": "2026-12-23"
  },
  "micro1": {
-  "read": 372,
+  "read": 373,
   "error": null,
   "checked": "2026-12-23",
   "quiet_days": 0,
