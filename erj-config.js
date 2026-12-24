@@ -61,7 +61,7 @@
       /* Foundation participants claiming the included access (dashboard.html). No payment is asked for. */
       /* Affiliate ambassador enquiries (home, testimonials, jobs pages): data-wa-msg="ambassador". */
       ambassador: 'AMBASSADOR\n\nHello ERJ \u2014 I would like to become an Everything Remote Job ambassador. Please tell me what it involves, how ambassadors are rewarded and how to get started.\n\nFull name:\nWhere I would share ERJ (WhatsApp groups, LinkedIn, school, church, community):\nRoughly how many people I reach:',
-      /* Foundation Training page: hold a seat in a named cohort ({cohort} = 'Cohort 14, begins Mon 4 Jan 2027'). */
+      /* Foundation Training page: hold a seat in a named cohort ({cohort} = 'Cohort 15, begins Mon 1 Feb 2027'). */
       ftSeat: 'FOUNDATION\n\nI want a seat in {cohort}.\n\nMy target role is:\nThe date I want to start applying:\nFull name:\nClass I can keep: 7 PM weekdays / 8 PM weekdays / weekends\n\nPlease send me how to pay and what happens next.',
       /* The Job Hunter (jobhunter/): {plan} = 'One Hunt \u00b7 \u20a650,000' or 'Hunt Month \u00b7 \u20a6120,000'. */
       jobHunter: 'THE JOB HUNTER\n\nPlan: {plan}\n\nFull name:\nTarget role(s):\nCountries / time zones I can work in:\nLowest monthly pay I will accept:\nMy CV: I will attach it here.\n\nPlease send me how to pay and when my shortlist will arrive.',
@@ -151,7 +151,7 @@
 
       figures: {
         trained: '462+',
-        cohortsCompleted: 12
+        cohortsCompleted: 13
       },
 
       /* The diagnostic model. Capacity is first and the order is
@@ -169,33 +169,25 @@
       },
 
       cohort: {
-        /* Cohort 13 began Mon 30 Nov 2026 and enrolment for it is closed.
-           Cohort 14 is the cohort now enrolling. */
-        number: 14,
+        /* Cohort 14 began Mon 4 Jan 2027 and enrolment for it is closed.
+           Cohort 15 is the cohort now enrolling. */
+        number: 15,
         feeNaira: 250000,
-        opens:   '2026-11-30',
-        closes:  '2027-01-03T20:00:00+01:00',
-        begins:  '2027-01-04T20:00:00+01:00',
-        opensDisplay:  'Mon 30 Nov',
-        closesDisplay: 'Sun 3 Jan 2027 \u00b7 8:00 PM WAT',
-        beginsDisplay: 'Mon 4 Jan 2027 \u00b7 8:00 PM WAT',
-        /* Cohort 14 instalment window (early bird): any amount holds a seat
-           until Sat 19 Dec 2026, 11:59 PM WAT. After that, full payment only. */
-        instalmentWindowCloses: '2026-12-19',
+        opens:   '2027-01-03',
+        closes:  '2027-01-31T20:00:00+01:00',
+        begins:  '2027-02-01T20:00:00+01:00',
+        opensDisplay:  'Sun 3 Jan',
+        closesDisplay: 'Sun 31 Jan 2027 \u00b7 8:00 PM WAT',
+        beginsDisplay: 'Mon 1 Feb 2027 \u00b7 8:00 PM WAT',
+        /* Cohort 15 instalment window (early bird): 100,000 naira holds a seat
+           until Sun 24 Jan 2027, 11:59 PM WAT. After that, full payment only. */
+        instalmentWindowCloses: '2027-01-24',
         instalmentHref: 'earlybird.html',
         instalmentNote: 'It changes the payment timing, not the price.',
         /* The cohorts after this one, already open for registration (people
            may register forward). Pages may name them; validate-facts.py accepts
            their numbers alongside the current one. Remove a cohort once it is current. */
         upcoming: [
-          { number: 15,
-            /* Early bird (instalment window): any amount holds a seat until
-               Sun 24 Jan 2027; after that, full payment only. Same fee. */
-            instalmentWindowCloses: '2027-01-24',
-            closes:  '2027-01-31T20:00:00+01:00',
-            begins:  '2027-02-01T20:00:00+01:00',
-            closesDisplay: 'Sun 31 Jan 2027 \u00b7 8:00 PM WAT',
-            beginsDisplay: 'Mon 1 Feb 2027 \u00b7 8:00 PM WAT' },
           { number: 16,
             instalmentWindowCloses: '2027-02-21',
             closes:  '2027-02-28T20:00:00+01:00',

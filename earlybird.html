@@ -705,7 +705,6 @@ a.promo-tick{text-decoration:none;display:block;}
 <span class="eb-badge"><span class="dot"></span> Cohort 15 · Instalment Window</span>
 <h1 class="eb-h1" data-after="The window to start <em>has closed.</em><br/>New seats: full payment by <em>31 January.</em>">Start with <em>₦100,000.</em><br/>Hold your seat in <em>Cohort 15.</em></h1>
 <p class="eb-sub" data-after="The fee stays <strong>₦250,000</strong>. The instalment window closed on <strong>Sunday 24 January</strong>. New seats are full payment, by <strong>Sunday 31 January</strong>.">The fee stays <strong>₦250,000</strong>. Hold your seat with <strong>₦100,000 by midnight, Sunday 24 January</strong>, then pay the rest by <strong>Sunday 31 January</strong>.</p>
-<p class="eb-sub" data-gone="2027-01-03T00:00:00+01:00" style="margin-top:.7rem"><strong style="color:var(--accent)">Until Saturday 2 January, any amount holds your seat.</strong></p>
 </div>
 <figure class="eb-photo">
 <img alt="Oluwaseyi Ashiru, Lead Facilitator, welcoming you with a hand on his heart" decoding="async" height="1100" loading="lazy" src="photo-seyi-welcome.webp" width="880"/>
@@ -756,7 +755,7 @@ a.promo-tick{text-decoration:none;display:block;}
 <h2>Pay by card or transfer</h2>
 <ul class="eb-bank">
 <li><span>Pay with</span><b>Card, transfer or USSD</b></li>
-<li><span>Minimum</span><b data-after="The full fee, ₦250,000">₦100,000 from 3 January</b></li>
+<li><span>Minimum</span><b data-after="The full fee, ₦250,000">₦100,000</b></li>
 </ul>
 <a class="eb-btn" href="https://paystack.shop/pay/earlybirdstages1-4" data-after="Pay the full fee →">Hold my seat →</a>
 <p class="eb-fine" data-after="Enter the full fee of ₦250,000 on the payment page, or the balance you still owe.">Type the amount on the payment page.</p>
@@ -783,7 +782,6 @@ a.promo-tick{text-decoration:none;display:block;}
 <b style="color:var(--accent)">Refunds</b> — after Stage 1, before Stage 2 begins: what you paid, minus ₦70,000 for Stage 1.<br/>
 <b style="color:var(--accent)">Mon 1 February 2027, 8:00 PM WAT</b> — Cohort 15 begins.
 </div>
-<p class="eb-tag eb-sooner" data-gone="2027-01-03T20:00:00+01:00" style="text-align:left;margin-top:1.1rem">Want to start sooner? Cohort 14 begins on <strong>Monday 4 January 2027</strong> at the full fee, and its enrolment closes on <strong>Sunday 3 January 2027, 8:00 PM WAT</strong>. See <a href="foundationtraining/" style="color:var(--accent)">Foundation Training</a>.</p>
 <p class="eb-tag" style="text-align:left;margin-top:1.1rem">Not sure this is your door? <a href="diagnose/" style="color:var(--accent)">Run the free diagnosis</a>, or <a href="https://wa.me/2348032925957?text=COHORT%2015%20QUESTION%0A%0AI%20have%20a%20question%20before%20I%20pay%20for%20Cohort%2015.%0A%0AI%20know%20the%20fee%20is%20%E2%82%A6250%2C000.%0A1.%20I%20am%20ready%20to%20pay%20now%0A2.%20I%20am%20ready%2C%20but%20I%20need%20to%20pay%20in%20parts%0A%0AMy%20choice%20%281%20or%202%29%3A%20%0AMy%20question%3A%20" rel="noopener" target="_blank" style="color:var(--accent)">ask before you pay</a>.</p>
 </div>
 </section>
@@ -904,7 +902,6 @@ a.promo-tick{text-decoration:none;display:block;}
   [].forEach.call(document.querySelectorAll('[data-gone]'), function(el){ if (Date.now() >= new Date(el.getAttribute('data-gone')).getTime()) el.remove(); });
   var rg = document.getElementById('ebRange');
   if (rg) {
-    if (Date.now() < new Date('2027-01-03T00:00:00+01:00').getTime()) rg.min = 5000;
     var fmt = function(n){ return '₦' + n.toLocaleString('en-NG'); };
     var go = function(){
       var v = +rg.value;

@@ -55,28 +55,22 @@ Cold or uncertain visitors should not be asked to choose among ERJ products firs
 
 The homepage remains the institutional ERJ ecosystem and leads with the main promise, not the diagnostic. Its order is: promise → founder welcome → proof, the Five-Finger Model, free resources and paid routes → story, pledge and FAQs → the diagnosis block ("Still unsure where to start?") → the cohort timer and enrolment. A small Free Diagnosis button stays in the opening screen for visitors ready to act immediately.
 
-## Current Cohort 14 campaign
+## Current Cohort 15 campaign
 
-- **Enrolment opened:** Monday, 30 November 2026 (the previous cohort's enrolment closed Sunday 29 November and it began on Monday 30 November)
-- **Enrolment closes:** Sunday, 3 January 2027 · 8:00 PM WAT
-- **Cohort 14 begins:** Monday, 4 January 2027 · 8:00 PM WAT
-- **Foundation Training fee:** ₦250,000
-
-### Next: Cohort 15 (in `cohort.upcoming`)
-
-- **Early bird (instalment window) closes:** Sunday, 24 January 2027 · ₦100,000 holds a seat until then (any amount until Saturday 2 January); full payment after
+- **Enrolment opened:** Sunday, 3 January 2027, when the previous cohort closed
+- **Early bird (instalment window) closes:** Sunday, 24 January 2027 · ₦100,000 holds a seat until then; full payment after
 - **Enrolment closes:** Sunday, 31 January 2027 · 8:00 PM WAT
 - **Cohort 15 begins:** Monday, 1 February 2027 · 8:00 PM WAT
-- **Fee:** ₦250,000 (unchanged)
+- **Foundation Training fee:** ₦250,000
 
-### After that: Cohorts 16 and 17 (in `cohort.upcoming`)
+### Next: Cohorts 16 and 17 (in `cohort.upcoming`)
 
 - **Cohort 16:** early bird to Sunday, 21 February 2027 · enrolment closes Sunday, 28 February, 8:00 PM WAT · begins Monday, 1 March 2027, 8:00 PM WAT
 - **Cohort 17:** early bird to Sunday, 21 March 2027 · enrolment closes Sunday, 28 March, 8:00 PM WAT · begins Monday, 29 March 2027, 8:00 PM WAT. Only the blog names it so far.
 
 The blog has one post scheduled for every day up to 23 March 2027. Each points to the cohort that is open on its date.
 
-The countdowns on the home page, the store and the Foundation Training page count down to 3 January 2027. When Cohort 14 closes, promote the next cohort in canon (`cohort.number`, or `cohort.upcoming` while it is still ahead) and update the pages that name it.
+The countdowns on the home page, the store and the Foundation Training page count down to 31 January 2027. When Cohort 15 closes, promote the next cohort in canon (`cohort.number`, or `cohort.upcoming` while it is still ahead) and update the pages that name it.
 
 New participant logins are labelled with the cohort still enrolling (`nextCohort()` in `erj-passcode.js`, which reads each cohort's `closes`). Existing participants keep the cohort they registered under.
 
@@ -84,7 +78,7 @@ New participant logins are labelled with the cohort still enrolling (`nextCohort
 
 `earlybird.html` carries the instalment route for Foundation Training. It **changes the payment timing, not the price** — the fee remains ₦250,000 either way.
 
-The Cohort 14 instalment window runs from 30 November to Saturday 19 December 2026, 11:59 PM WAT (`instalmentWindowCloses` in canon). Any amount paid by then holds a seat, and the balance can be paid in instalments until enrolment closes on Sunday 3 January 2027, 8:00 PM WAT. Balances close at that gate, the Sunday before the Monday class, for every cohort. Refunds are after Stage 1, before Stage 2 begins: what was paid, minus ₦70,000 for Stage 1. After the window, new seats are full payment only.
+The Cohort 15 instalment window runs to Sunday 24 January 2027, 11:59 PM WAT (`instalmentWindowCloses` in canon). ₦100,000 paid by then holds a seat, and the balance can be paid in parts until enrolment closes on Sunday 31 January 2027, 8:00 PM WAT. Balances close at that gate, the Sunday before the Monday class, for every cohort. Refunds are after Stage 1, before Stage 2 begins: what was paid, minus ₦70,000 for Stage 1. After the window, new seats are full payment only.
 
 Any page still advertising an open instalment window after that date is stale and must be corrected.
 
@@ -121,7 +115,7 @@ This is the full catalogue, shown at `register-full.html`.
 | Stage 3 — Async Communication Mastery | ₦70,000 | Capacity |
 | Stage 4 — Start Your Remote Career | ₦100,000 | Representation and Aim |
 | Stage 2 — The Digital Toolkit | ₦130,000 | Capacity |
-| Remote Job Foundation Training (Cohort 14) | ₦250,000 | Capacity, Supply, Representation, Aim |
+| Remote Job Foundation Training (Cohort 15) | ₦250,000 | Capacity, Supply, Representation, Aim |
 | The Inner Circle — 12 months 1:1, Foundation alumni only | ₦250,000 a year | Conversion |
 | Done-For-You Placement Engine — Stage 5 | ₦300,000 | Supply, Representation, Aim |
 | Get Your Dream Job Offer — Stages 1–5 | ₦500,000 | The full route |
