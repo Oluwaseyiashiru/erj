@@ -251,6 +251,11 @@ channel post format with a **Copy post** button. It runs itself:
   Breezy / Workable company boards listed in `config.json`, all free public
   APIs. There is no daily cap: every role that passes the rules goes up.
   Add a company by putting its board name in the right list in `config.json`.
+- **Nigerian and remote job boards:** MyJobMag, Moledao (`boards`) and Tezera
+  (under `sitepages`, because employers post there themselves). On MyJobMag and
+  Moledao only the advert's own words count, never the board's "Remote" or
+  "Worldwide" label. When a MyJobMag role is applied for on a careers site in
+  `sitepages`, the card links to that site and the role is checked there.
 - **micro1** roles come in through the daily run and carry ERJ's referral code.
   micro1 refuses GitHub's servers, so its list and job pages are read through
   Firecrawl (`FIRECRAWL_API_KEY` Actions secret). Most of its pages only say

@@ -234,7 +234,8 @@ precached; keep it free of shared scripts so it renders with no network.
   `bamboohr`, `jazzhr`, `workday`), company career pages (`sitepages`, read from
   the visible page when it has no JobPosting data; a page that says applications
   are closed publishes nothing until it reopens), the Remotiko WordPress feed
-  (`remotiko`) and the micro1 list. A new source goes into `config.json`, not into
+  (`remotiko`), the job boards in `boards` (MyJobMag and Moledao, described in `BOARDS`;
+  only the advert's own text is evidence, see `advert_only`) and the micro1 list. A new source goes into `config.json`, not into
   a sheet. `jobs/data/source_health.json` records what each source read on its last
   run and how many days in a row it read nothing. micro1 and any host that refuses
   GitHub's servers are read through Firecrawl when the `FIRECRAWL_API_KEY` Actions
