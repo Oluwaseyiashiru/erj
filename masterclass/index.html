@@ -65,6 +65,7 @@
   .mc-l{font-size:0.56rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint);margin-top:0.35rem;}
   .mc-when{font-size:0.85rem;color:var(--ink-soft);font-weight:300;}
   .mc-when strong{color:var(--ink);font-weight:600;}
+  .mc-when a{color:var(--accent);font-weight:600;}
   @media(max-width:560px){.mc-count{flex-direction:column;align-items:flex-start;gap:1rem;}}
 
   /* ── Agenda list ── */
@@ -249,7 +250,7 @@
 <h1>Bring your CV. <em>Leave knowing where you stand.</em></h1>
 <p class="lede">Every Saturday, live on Zoom, <b>we go through it with you, line by line,</b> and show you where you stand for a remote job, and the one thing to fix first. No job advert needed.</p>
 <div class="hero-cta">
-<a class="btn-primary-ui btn-yes" href="#reserve"><span>Save my place</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
+<a class="btn-primary-ui btn-yes" href="#reserve" id="heroCta"><span>Save my place</span><span class="arrow-wrap"><span class="arrow">→</span></span></a>
 <a class="btn-more btn-secondary-ui" href="#book"><span>Can&rsquo;t make Saturday? Get a free CV verdict</span><span class="arrow-wrap"><span class="arrow is-down">↓</span></span></a>
 </div>
 </div>
@@ -434,6 +435,10 @@
   /* Weekly countdown: every Saturday 4:00 PM WAT (15:00 UTC). It rolls on to the next Saturday by itself, so no date is ever edited by hand. */
   (function () {
     var LIVE_MINUTES = 120; /* keep the "live now" state while a session may still be running */
+    /* Saturdays with no walkthrough (WAT date, YYYY-MM-DD). While the next Saturday is one of these, the page
+       shows a short notice and points people to the free WhatsApp CV verdict instead of the countdown. */
+    var SKIP = ['2026-12-26'];
+    var heroCta = document.getElementById('heroCta');
     var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var d = document.getElementById('mcD'), h = document.getElementById('mcH'),
         m = document.getElementById('mcM'), s = document.getElementById('mcS'),
@@ -452,8 +457,24 @@
       var w = new Date(start + 3600000); /* shift to WAT, then read the UTC fields */
       return 'Saturday, ' + w.getUTCDate() + ' ' + MONTHS[w.getUTCMonth()] + ' ' + w.getUTCFullYear() + ' · 4:00 PM WAT';
     }
+    function watKey(start) {
+      var w = new Date(start + 3600000);
+      return w.getUTCFullYear() + '-' + pad(w.getUTCMonth() + 1) + '-' + pad(w.getUTCDate());
+    }
+    function dayMonth(start) {
+      var w = new Date(start + 3600000);
+      return w.getUTCDate() + ' ' + MONTHS[w.getUTCMonth()];
+    }
     function tick() {
       var now = Date.now(), start = thisOrNextStart(now);
+      if (SKIP.indexOf(watKey(start)) !== -1) {
+        lbl.textContent = 'No walkthrough this Saturday';
+        when.innerHTML = '<strong>There is no walkthrough on Saturday, ' + dayMonth(start) + '.</strong> <a href="#book">Send your CV on WhatsApp</a> and get a free written verdict within 48 hours.';
+        if (blocks) blocks.style.display = 'none';
+        if (heroCta) { heroCta.setAttribute('href', '#book'); heroCta.firstElementChild.textContent = 'Get a free CV verdict'; }
+        return;
+      }
+      if (heroCta) { heroCta.setAttribute('href', '#reserve'); heroCta.firstElementChild.textContent = 'Save my place'; }
       if (now >= start) {
         lbl.textContent = 'Happening now';
         when.innerHTML = '<strong>We are live.</strong> If you registered, open your Zoom confirmation email and use your personal join link.';
