@@ -261,8 +261,8 @@ precached; keep it free of shared scripts so it renders with no network.
   Stage 1, before Stage 2 begins: what was paid, minus ₦70,000 for Stage 1. Keep the page copy to a few short lines.
 - The Launchpad (`masterclass/index.html`, the URL is kept) runs every Saturday
   at 4:00 PM WAT. Its countdown computes the next Saturday in the browser, so
-  no date is edited by hand; the Zoom registration link must be for a
-  recurring meeting. Older blog posts still say "Clinic" and are left as the
+  no date is edited by hand; people save a place by joining the WhatsApp
+  event linked on that page (it is held on WhatsApp, not Zoom). Older blog posts still say "Clinic" and are left as the
   archive they are.
 - Blog posts are scheduled by date (Africa/Lagos, WAT). Each post has one
   conversion job (diagnose, CV scan, Launchpad, a named product).

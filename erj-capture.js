@@ -222,7 +222,7 @@
             const withPdf = (fn) => {
                 if (window.ERJCvPDF) return fn();
                 const sc = document.createElement('script');
-                sc.src = 'report-pdf.js?v=20261222a';
+                sc.src = 'report-pdf.js?v=20261224a';
                 sc.onload = fn;
                 sc.onerror = () => { if (fn !== showTitle) window.print(); };
                 document.head.appendChild(sc);
