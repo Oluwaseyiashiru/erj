@@ -1377,7 +1377,7 @@ def advert_only(page):
 
 def feed_board(name, own_sites=()):
     """A public job board: its newest remote roles, each read from its own page. A role that sends
-    people to a careers site we already read (own_sites) is left to that source."""
+    people to a careers site we know (own_sites) is linked to, and checked on, that site instead."""
     from urllib.parse import urljoin
     base, pages, link = BOARDS[name]
     urls = []
@@ -1390,13 +1390,24 @@ def feed_board(name, own_sites=()):
             page = _get_page(u)
         except Exception:
             return []
-        if any(f" on {d}<" in page for d in own_sites):
-            return []
-        return [x for x in _page_postings(u, page, u) if x["remote"]]
+        site = next((b for b in own_sites if re.search(r" on (www\.)?" + re.escape(domain(b)) + "<", page)), "")
+        return [{**x, "site": site} for x in _page_postings(u, page, u) if x["remote"]]
+
+    roles = {}  # careers site -> {role title: its page}; such a site may only fill in inside a browser
+
+    def on_site(site, title):
+        if site not in roles:
+            text = (scrape_page(site) or {}).get("text", "")
+            roles[site] = {fold(t): h for t, h in re.findall(r"\*\*([^*\n]+)\*\*[^\[\]]*\]\((https?://[^)\s]+)\)", text)}
+        return roles[site].get(fold(title))
 
     with ThreadPoolExecutor(max_workers=4) as ex:
         for rows in ex.map(read, dict.fromkeys(urls)):
             for x in rows:
+                if x["site"]:
+                    x["apply"] = on_site(x["site"], x["title"])
+                    if not x["apply"]:
+                        continue
                 wide = x["location"].count(" / ") > 20  # Moledao writes "Worldwide" as a list of some 55 countries
                 yield {**x, "source": name, "location": "Remote — Worldwide" if wide else x["location"]}
 
@@ -1538,8 +1549,7 @@ def iter_feeds(cfg, log):
         plan.append((f"workday:{b}", lambda n=b: feed_workday(n)))
     if f.get("remotiko"):
         plan.append(("Remotiko", lambda: feed_remotiko()))
-    own = [domain(b) for b in f.get("sitepages", [])]
-    own += ["www." + d for d in own]
+    own = f.get("sitepages", [])
     for b in f.get("boards", []):
         plan.append((f"board:{b}", lambda n=b: feed_board(n, own)))
     for b in f.get("sitepages", []):
