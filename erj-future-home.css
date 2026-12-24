@@ -155,7 +155,7 @@ html[data-theme="day"] .ep-n{background:linear-gradient(180deg,#E8470F,#AD350A)!
 .wt-toast{position:fixed;left:50%;top:78px;z-index:40;transform:translate(-50%,-8px);padding:.5rem .95rem;border-radius:999px;font:700 .68rem/1 var(--font-body);letter-spacing:.13em;text-transform:uppercase;color:#fff;background:rgba(18,18,22,.82);border:1px solid rgba(255,138,61,.5);box-shadow:0 10px 30px -12px rgba(255,87,34,.7);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;white-space:nowrap;}
 .wt-toast::before{content:'◎';margin-right:.5em;color:#FF8A3D;}
 .wt-toast.on{opacity:1;transform:translate(-50%,0);}
-@media(min-width:1180px){
+@media(min-width:981px){
 .wt-rail{display:flex;flex-direction:column;gap:.15rem;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;}
 .wt-rail a{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;padding:.42rem .2rem;text-decoration:none;color:var(--ink-faint);font:700 .66rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;}
 .wt-rail a span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;padding:.4rem .6rem;border-radius:999px;background:var(--card);border:1px solid var(--card-line,var(--line));}
@@ -166,5 +166,5 @@ html[data-theme="day"] .ep-n{background:linear-gradient(180deg,#E8470F,#AD350A)!
 .wt-read{display:block;position:fixed;right:18px;bottom:14px;z-index:30;font:600 .68rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--ink-faint);pointer-events:none;}
 }
 
-/* the tour rail already names the next stop here, so the arrows lose their "Next" pill on this page */
-.erj-tournav .erj-tournext{display:none!important;}
+/* narrower computers: the name would sit on the text, so it shows on hover (the label above names the stop) */
+@media(min-width:981px) and (max-width:1179px){.wt-rail a.on:not(:hover) span{opacity:0;}}
