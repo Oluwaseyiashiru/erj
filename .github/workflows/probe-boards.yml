@@ -1,0 +1,29 @@
+# Temporary: can GitHub's servers read the three new boards? Removed after one run.
+name: Probe boards
+on:
+  push:
+    branches: [claude/epic-mccarthy-atre9c]
+    paths: [.github/workflows/probe-boards.yml]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python3 - <<'P'
+          import re, urllib.request
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          for u in ["https://www.tezera.ai/sitemap.xml", "https://www.tezera.ai/j/social-media-manager-49c61c",
+                    "https://www.myjobmag.com/jobs-by-type/remote", "https://www.myjobmag.com/jobs-by-type/remote/2",
+                    "https://www.myjobmag.com/job/contract-technical-and-programmatic-seo-specialist-camel",
+                    "https://moledao.io/jobs/remote/", "https://moledao.io/jobs/remote/?current=2",
+                    "https://moledao.io/jobs/kcex/customer-service-quality-assurance-specialist/raexnp/"]:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as r:
+                      p = r.read(1500000).decode("utf-8", "replace")
+                  links = re.findall(r'(?:href="|<loc>)([^"<]*(?:/j/|/job/|/jobs/[^/"<]+/[^/"<]+/)[^"<]*)', p)
+                  print(r.status, len(p), "JobPosting" in p, len(set(links)), links[:2], u)
+              except Exception as e:
+                  print("FAIL", type(e).__name__, e, u)
+          P
