@@ -207,6 +207,9 @@ precached; keep it free of shared scripts so it renders with no network.
   allowance (see `.jb-pin`). `erj-future.js` only adds pointer light and
   magnetic buttons on wide screens with a fine pointer; nothing depends on
   it. Its card list and the CSS card list should name the same classes.
+- Button text size is set by the first block of `erj-future.js`: buttons with the
+  same parent are always sized together, so one long label never shrinks its
+  neighbour alone. Keep button labels short (about 30 characters) for phones.
 - Photos of the founder are `photo-seyi-<pose>.webp` (suit, welcome, invite,
   thumbsup, typing, headset, desk), plus the see-through `photo-seyi-suit-cutout`
   that stands before the globe on the home page. A new photo gets a new name; delete the

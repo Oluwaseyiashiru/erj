@@ -5,40 +5,58 @@
 (function () {
   'use strict';
   var SEL = '.btn-primary-ui,.btn-secondary-ui,.btn-yes,.btn-more,.btn-block,.cap-go,.csc-go,.cap-dl-btn,.cap-btn,.iv-buy,.bn-cta,.eb-btn2,.p-add,.csc-start,.eb-btn,.cvfix-alt-btn';
-  var MIN = 11.5, timer = 0;
+  var MIN = 11.5, timer = 0, fontsIn = 0;
   /* some pages set white-space:normal on the label span, so nowrap goes on the whole button, children included */
   var st = document.createElement('style');
   st.id = 'erjFitCss';
   st.textContent = SEL.split(',').map(function (x) { return x + ',' + x + ' *'; }).join(',') + '{white-space:nowrap!important;}';
   (document.head || document.documentElement).appendChild(st);
-  function fitOne(el) {
+  /* Buttons that share a parent are sized together. One long label stretches the
+     whole column, so sizing them one by one shrank the short label for the long
+     one's sake. Side padding tightens before the text gets smaller. */
+  function fitGroup(par, els) {
     /* fit once per screen width: refitting on every page change made labels
        grow and shrink while counters ticked and bars slid in (it read as a zoom) */
-    if (el.__erjFitW === window.innerWidth && el.__erjFitT === el.textContent) return;
-    var cs = getComputedStyle(el);
-    if (cs.display === 'none' || !el.getClientRects().length) return;
-    el.__erjFitW = window.innerWidth; el.__erjFitT = el.textContent;
-    el.style.removeProperty('font-size');
-    var size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
-    var par = el.parentElement;
-    var tooWide = function () {
-      var r = el.getBoundingClientRect();
-      return el.scrollWidth > el.clientWidth + 1 ||
-        (par && r.width > par.getBoundingClientRect().width + 1) ||
-        r.right > window.innerWidth - 4;
+    var key = window.innerWidth + '|' + fontsIn + '|' + els.map(function (el) { return el.textContent; }).join('|');
+    if (par.__erjFit === key) return;
+    par.__erjFit = key;
+    var set = function (prop, value) {
+      els.forEach(function (el) { if (value) el.style.setProperty(prop, value, 'important'); else el.style.removeProperty(prop); });
     };
-    while (tooWide() && size > MIN && guard++ < 30) { size -= 0.5; el.style.setProperty('font-size', size + 'px', 'important'); }
+    ['font-size', 'padding-left', 'padding-right', 'gap'].forEach(function (prop) { set(prop, ''); });
+    var base = els.map(function (el) { return parseFloat(getComputedStyle(el).fontSize); });
+    var tooWide = function () {
+      var box = par.getBoundingClientRect(), edge = window.innerWidth - Math.max(4, Math.min(box.left, 20));
+      return els.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return el.scrollWidth > el.clientWidth + 1 || r.width > box.width + 1 || (r.left < edge && r.right > edge + 1);
+      });
+    };
+    if (!tooWide()) return;
+    if (window.innerWidth <= 520) { set('padding-left', '14px'); set('padding-right', '14px'); set('gap', '8px'); }
+    var size = Math.max.apply(null, base), guard = 0;
+    while (tooWide() && size > MIN && guard++ < 30) {
+      size -= 0.5;
+      els.forEach(function (el, i) { if (base[i] > size) el.style.setProperty('font-size', size + 'px', 'important'); });
+    }
+    /* still too wide at the smallest size: the text is not the cause, so leave it readable */
+    if (tooWide()) set('font-size', '');
   }
   function fitAll() {
-    var list = document.querySelectorAll(SEL);
-    for (var i = 0; i < list.length; i++) fitOne(list[i]);
+    var groups = new Map();
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (!el.getClientRects().length) return;
+      var par = el.parentElement;
+      if (groups.has(par)) groups.get(par).push(el); else groups.set(par, [el]);
+    });
+    groups.forEach(function (els, par) { fitGroup(par, els); });
   }
   function later() { clearTimeout(timer); timer = setTimeout(fitAll, 120); }
   window.erjFitButtons = fitAll;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitAll); else fitAll();
   addEventListener('load', fitAll);
   addEventListener('resize', later);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsIn = 1; fitAll(); });
   if (window.MutationObserver) {
     new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
   }
