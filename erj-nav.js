@@ -596,7 +596,7 @@
                 'background:var(--card,#111);color:var(--ink,#fff);cursor:pointer;display:flex;align-items:center;justify-content:center;' +
                 'box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .25s,border-color .25s,opacity .3s;padding:0;opacity:.55;}' +
                 '.erj-tournav:hover button,.erj-tournav button:focus-visible{opacity:1;}' +
-                '.erj-tournav button:not(.erj-tournext):hover{transform:scale(1.08);border-color:var(--accent,#FF5722);opacity:1;}' +
+                '.erj-tournav button:hover{transform:scale(1.08);border-color:var(--accent,#FF5722);opacity:1;}' +
                 '.erj-tournav button:focus-visible{outline:2px solid var(--accent,#FF5722);outline-offset:2px;}' +
                 '.erj-tournav button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}' +
                 '.erj-tournav button[disabled]{opacity:.16;cursor:default;transform:none;}' +
@@ -604,20 +604,14 @@
                 '.erj-tournav button{width:33px;height:33px;box-shadow:0 4px 14px rgba(0,0,0,.24);}' +
                 '.erj-tournav button svg{width:13px;height:13px;}}' +
                 '@media(max-width:380px){.erj-tournav{display:none;}}' +
-                /* "Next · <stop>" pill beside the down arrow: says where the arrow goes. */
-                '.erj-tournav button.erj-tournext{width:auto;height:auto;opacity:1;justify-content:flex-start;position:absolute;left:calc(100% + .5rem);bottom:2px;display:inline-flex;align-items:center;gap:.4rem;max-width:min(60vw,320px);' +
-                'padding:.42rem .8rem .42rem .55rem;border-radius:100px;border:0;background:var(--accent-btn,#FF5722);color:#fff;font-family:inherit;font-size:.74rem;font-weight:700;line-height:1.2;cursor:pointer;' +
-                'box-shadow:0 10px 26px rgba(255,87,34,.35);white-space:nowrap;visibility:hidden;transform:translateX(-10px) scale(.96);transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s;}' +
-                '.erj-tournav .erj-tournext b{overflow:hidden;text-overflow:ellipsis;}' +
-                '.erj-tournav .erj-tournext img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin:-.2rem 0 -.2rem -.3rem;flex:none;}' +
-                '.erj-tournav .erj-tournext i{font-style:normal;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;}' +
-                '.erj-tournav button.erj-tournext.on{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.22,1,.36,1),visibility 0s;}' +
-                /* phones: no pill. Anywhere on a phone screen it sits over the text;
-                   the two small arrows still step through the page. */
-                '@media(max-width:768px){.erj-tournav button.erj-tournext{display:none;}}' +
+                /* The tour label: names the part of the page you have just reached, the same look as the home page's .wt-toast. */
+                '.erj-tourlabel{position:fixed;left:50%;top:78px;z-index:40;transform:translate(-50%,-8px);max-width:92vw;overflow:hidden;text-overflow:ellipsis;padding:.5rem .95rem;border-radius:999px;font:700 .68rem/1 var(--font-body,Inter,sans-serif);' +
+                'letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:#fff;background:rgba(18,18,22,.82);border:1px solid rgba(255,138,61,.5);box-shadow:0 10px 30px -12px rgba(255,87,34,.7);pointer-events:none;visibility:hidden;transition:transform .35s,visibility 0s .35s;}' +
+                '.erj-tourlabel::before{content:"\\25CE";margin-right:.5em;color:#FF8A3D;}' +
+                '.erj-tourlabel.on{visibility:visible;transform:translate(-50%,0);transition:transform .35s,visibility 0s;}' +
                 '.erj-tournav button.is-hint{opacity:1;border-color:var(--accent,#FF5722);animation:erjHint 1.8s ease-out infinite;}' +
                 '@keyframes erjHint{0%{box-shadow:0 0 0 0 rgba(255,87,34,.6)}75%{box-shadow:0 0 0 12px rgba(255,87,34,0)}100%{box-shadow:0 0 0 0 rgba(255,87,34,0)}}' +
-                '@media(prefers-reduced-motion:reduce){.erj-tournav button.is-hint{animation:none;}.erj-tournext{transition:none;}}';
+                '@media(prefers-reduced-motion:reduce){.erj-tournav button.is-hint{animation:none;}.erj-tourlabel{transition:none;}}';
         document.head.appendChild(css);
         const box = document.createElement('div');
         box.className = 'erj-tournav';
@@ -630,13 +624,13 @@
         const labels = nav.onPage
             .filter(s => s && s.href && s.href.charAt(0) === '#' && document.querySelector(s.href))
             .map(s => s.label);
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = 'erj-tournext';
-        pill.setAttribute('aria-label', 'Go to the next section');
-        /* Seyi, the facilitator, points the way: the tour feels guided, not mechanical */
-        pill.innerHTML = '<img src="' + (nav.base || '') + 'photo-seyi-face.webp" alt="" width="26" height="26" decoding="async"><i>Next</i><b></b>';
-        box.appendChild(pill);
+        /* the home page's globe names its own stops (erj-world.js), so it gets no second label */
+        const label = window.ERJ_WORLD && window.ERJ_WORLD.rail ? null : document.createElement('div');
+        if (label) {
+            label.className = 'erj-tourlabel';
+            label.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(label);
+        }
         document.body.appendChild(box);
         const upBtn = box.children[0];
         const downBtn = box.children[1];
@@ -645,22 +639,19 @@
         try { hinted = localStorage.getItem('erj-tour-used') === '1'; } catch (e) { /* noop */ }
         if (!hinted) downBtn.classList.add('is-hint');
         const used = () => { downBtn.classList.remove('is-hint'); try { localStorage.setItem('erj-tour-used', '1'); } catch (e) { /* noop */ } };
-        let pillTimer = 0, settleTimer = 0, lastShown = -2;
-        /* Phones never show the pill (it would sit over the text). Desktop
-           keeps it beside the arrows for 2.6s, in the empty margin. */
-        const small = window.matchMedia ? window.matchMedia('(max-width:768px)') : { matches: false };
-        const reveal = (idx) => {
-            const nxt = labels[idx + 1];
-            if (!nxt) { pill.classList.remove('on'); return; }
-            pill.querySelector('b').textContent = nxt;
-            pill.classList.add('on');
+        let labelTimer = 0, lastShown = -1;
+        const showLabel = () => {
+            if (!label) return;
+            const line = window.pageYOffset + window.innerHeight * 0.3;
+            /* the stop nearest above the line: some pages list stops out of page order */
+            const idx = tops().reduce((best, t, i, all) => t <= line && (best < 0 || t > all[best]) ? i : best, -1);
+            if (idx === lastShown) return;
             lastShown = idx;
-            clearTimeout(pillTimer);
-            pillTimer = setTimeout(() => pill.classList.remove('on'), small.matches ? 1800 : 2600);
-        };
-        const showNext = (idx) => {
-            if (small.matches) { pill.classList.remove('on'); return; }
-            reveal(idx);
+            label.classList.toggle('on', idx >= 0);
+            if (idx < 0) return;
+            label.textContent = labels[idx];
+            clearTimeout(labelTimer);
+            labelTimer = setTimeout(() => label.classList.remove('on'), 1900);
         };
         const OFFSET = 84;
         const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -700,7 +691,7 @@
             _measured = true;
             const ci = currentIndex();
             downBtn.disabled = ci >= stops.length - 1;
-            if (!atTop) showNext(ci);
+            showLabel();
         };
         const go = (dir) => {
             const idx = currentIndex();
@@ -731,7 +722,6 @@
         };
         upBtn.addEventListener('click', () => go(-1));
         downBtn.addEventListener('click', () => { used(); go(1); });
-        pill.addEventListener('click', () => { used(); go(1); });
         /* any link into the page tour (e.g. "Start the tour") counts as starting it */
         document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#htStart,.f-stop'); if (a) used(); });
         let ticking = false;
