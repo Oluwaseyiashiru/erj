@@ -609,6 +609,19 @@
                 'letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:#fff;background:rgba(18,18,22,.82);border:1px solid rgba(255,138,61,.5);box-shadow:0 10px 30px -12px rgba(255,87,34,.7);pointer-events:none;visibility:hidden;transition:transform .35s,visibility 0s .35s;}' +
                 '.erj-tourlabel::before{content:"\\25CE";margin-right:.5em;color:#FF8A3D;}' +
                 '.erj-tourlabel.on{visibility:visible;transform:translate(-50%,0);transition:transform .35s,visibility 0s;}' +
+                /* computers: dots on the right with the name beside the current one, as on the home page (.wt-rail); no overhead label.
+                   Where the side margin is too thin for the name, it shows for a moment and on hover, so it never sits on the text. */
+                '.erj-tourrail{display:none;}' +
+                '@media(min-width:981px){.erj-tourlabel{display:none;}' +
+                '.erj-tourrail{display:flex;flex-direction:column;gap:.15rem;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;pointer-events:none;}' +
+                '.erj-tourrail a{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;padding:.42rem .2rem;text-decoration:none;color:var(--ink-faint,#8a8a8a);font:700 .66rem/1 var(--font-body,Inter,sans-serif);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;}' +
+                '.erj-tourrail i{flex:none;box-sizing:content-box;width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor;pointer-events:auto;cursor:pointer;position:relative;transition:transform .25s,background .25s,box-shadow .25s;}' +
+                '.erj-tourrail i::after{content:"";position:absolute;inset:-9px;}' +
+                '.erj-tourrail span{visibility:hidden;transform:translateX(6px);transition:transform .25s;padding:.4rem .6rem;border-radius:999px;background:var(--card,#111);border:1px solid var(--card-line,rgba(128,128,128,.28));}' +
+                '.erj-tourrail a:hover span,.erj-tourrail.say a.on span{visibility:visible;transform:none;}' +
+                '.erj-tourrail a:hover,.erj-tourrail a.on{color:var(--accent,#FF5722);}' +
+                '.erj-tourrail a.on i{background:var(--accent,#FF5722);border-color:var(--accent,#FF5722);transform:scale(1.35);box-shadow:0 0 0 5px rgba(255,87,34,.18);}}' +
+                '@media(min-width:1480px){.erj-tourrail a.on span{visibility:visible;transform:none;}}' +
                 '.erj-tournav button.is-hint{opacity:1;border-color:var(--accent,#FF5722);animation:erjHint 1.8s ease-out infinite;}' +
                 '@keyframes erjHint{0%{box-shadow:0 0 0 0 rgba(255,87,34,.6)}75%{box-shadow:0 0 0 12px rgba(255,87,34,0)}100%{box-shadow:0 0 0 0 rgba(255,87,34,0)}}' +
                 '@media(prefers-reduced-motion:reduce){.erj-tournav button.is-hint{animation:none;}.erj-tourlabel{transition:none;}}';
@@ -631,6 +644,22 @@
             label.setAttribute('aria-hidden', 'true');
             document.body.appendChild(label);
         }
+        const rail = label && document.createElement('nav');
+        if (rail) {
+            rail.className = 'erj-tourrail';
+            rail.setAttribute('aria-hidden', 'true'); /* the arrows are the keyboard and screen-reader route */
+            stops.forEach((el, i) => {
+                const a = document.createElement('a'), name = document.createElement('span');
+                a.href = '#' + el.id;
+                a.tabIndex = -1;
+                name.textContent = labels[i];
+                a.append(name, document.createElement('i'));
+                a.addEventListener('click', e => { e.preventDefault(); used(); jump(i); });
+                rail.appendChild(a);
+            });
+            rail.children[0].classList.add('on');
+            document.body.appendChild(rail);
+        }
         document.body.appendChild(box);
         const upBtn = box.children[0];
         const downBtn = box.children[1];
@@ -648,10 +677,12 @@
             if (idx === lastShown) return;
             lastShown = idx;
             label.classList.toggle('on', idx >= 0);
+            rail.classList.toggle('say', idx >= 0);
+            Array.from(rail.children).forEach((a, i) => a.classList.toggle('on', i === Math.max(idx, 0)));
             if (idx < 0) return;
             label.textContent = labels[idx];
             clearTimeout(labelTimer);
-            labelTimer = setTimeout(() => label.classList.remove('on'), 1900);
+            labelTimer = setTimeout(() => { label.classList.remove('on'); rail.classList.remove('say'); }, 1900);
         };
         const OFFSET = 84;
         const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -707,6 +738,9 @@
                 sync();
                 return;
             }
+            jump(next);
+        };
+        const jump = (next) => {
             _tops = null;
             window.scrollTo({ top: tops()[next], behavior: reduced ? 'auto' : 'smooth' });
             /* land exactly: if sections above finished rendering on the way down,

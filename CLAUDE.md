@@ -207,6 +207,9 @@ precached; keep it free of shared scripts so it renders with no network.
   allowance (see `.jb-pin`). `erj-future.js` only adds pointer light and
   magnetic buttons on wide screens with a fine pointer; nothing depends on
   it. Its card list and the CSS card list should name the same classes.
+- The page tour (`ERJ_NAV.onPage`, drawn by `erj-nav.js`) names the section in view: dots on the
+  right from 981px up, a label under the menu below that. The home page draws its own from
+  `erj-world.js`, styled in `erj-future-home.css`: keep the two looking the same.
 - Button text size is set by the first block of `erj-future.js`: buttons with the
   same parent are always sized together, so one long label never shrinks its
   neighbour alone. Keep button labels short (about 30 characters) for phones.
