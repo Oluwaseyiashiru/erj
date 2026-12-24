@@ -48,7 +48,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:okx": {
-  "read": 422,
+  "read": 424,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:gitlab": {
-  "read": 244,
+  "read": 246,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:cloudflare": {
-  "read": 544,
+  "read": 543,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-24"
  },
  "lever:weloglobal": {
-  "read": 421,
+  "read": 419,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-24"
  },
  "lever:jobgether": {
-  "read": 3495,
+  "read": 3525,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -359,7 +359,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:Scale Army Careers": {
-  "read": 72,
+  "read": 73,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:Clera": {
-  "read": 307,
+  "read": 306,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -567,7 +567,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:n8n": {
-  "read": 76,
+  "read": 75,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -631,7 +631,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:rwazi": {
-  "read": 24,
+  "read": 25,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-24"
  },
  "micro1": {
-  "read": 363,
+  "read": 365,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-24"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 50,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-24"
  },
  "board:Moledao": {
-  "read": 38,
+  "read": 40,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1117,7 +1117,7 @@
   "last_day": "2026-12-24"
  },
  "site:https://www.tezera.ai/j": {
-  "read": 11,
+  "read": 10,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
