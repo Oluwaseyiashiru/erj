@@ -1065,7 +1065,7 @@ def post_json(url, body, timeout=30):
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
-AGGREGATORS = {"Remotive", "Jobicy", "We Work Remotely", "Remotiko"}
+AGGREGATORS = {"Remotive", "Jobicy", "We Work Remotely", "Remotiko", "MyJobMag", "Moledao"}
 
 
 def feed_wwr(cfg):
@@ -1355,6 +1355,46 @@ def feed_sitepages(base):
         yield from _page_postings(u, page, root)
 
 
+# Job boards read through their list pages: (list page, pages to read, link to one job)
+BOARDS = {
+    "MyJobMag": ("https://www.myjobmag.com/jobs-by-type/remote{}", ["", "/2", "/3"], r"/job/[a-z0-9-]+"),
+    "Moledao": ("https://moledao.io/jobs/remote/{}", ["", "?current=2", "?current=3", "?current=4"], r"/jobs/[^/\"]+/[^/\"]+/\w+/"),
+}
+BOARD_HOSTS = ("myjobmag.com", "moledao.io")
+
+
+def advert_only(page):
+    """The employer's own words on a board page: the JobPosting description, without the board's
+    menus and labels ("Remote Jobs in Nigeria", "Worldwide"), which are not proof. "" when there is none."""
+    return "\n".join(html_text(x["desc"]) for x in _page_postings("", page, "") if x["desc"] and x["posted"])
+
+
+def feed_board(name, own_sites=()):
+    """A public job board: its newest remote roles, each read from its own page. A role that sends
+    people to a careers site we already read (own_sites) is left to that source."""
+    from urllib.parse import urljoin
+    base, pages, link = BOARDS[name]
+    urls = []
+    for p in pages:
+        u = base.format(p)
+        urls += [urljoin(u, h) for h in re.findall(r'href="((?:https?://[^/"]+)?' + link + r')"', _get_page(u))]
+
+    def read(u):
+        try:
+            page = _get_page(u)
+        except Exception:
+            return []
+        if any(f" on {d}<" in page for d in own_sites):
+            return []
+        return [x for x in _page_postings(u, page, u) if x["remote"]]
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for rows in ex.map(read, dict.fromkeys(urls)):
+            for x in rows:
+                wide = x["location"].count(" / ") > 20  # Moledao writes "Worldwide" as a list of some 55 countries
+                yield {**x, "source": name, "location": "Remote — Worldwide" if wide else x["location"]}
+
+
 def feed_jazzhr(slug):
     """JazzHR boards (name.applytojob.com): the board lists every role; each role page carries its own JobPosting."""
     base = f"https://{slug}.applytojob.com"
@@ -1492,6 +1532,10 @@ def iter_feeds(cfg, log):
         plan.append((f"workday:{b}", lambda n=b: feed_workday(n)))
     if f.get("remotiko"):
         plan.append(("Remotiko", lambda: feed_remotiko()))
+    own = [domain(b) for b in f.get("sitepages", [])]
+    own += ["www." + d for d in own]
+    for b in f.get("boards", []):
+        plan.append((f"board:{b}", lambda n=b: feed_board(n, own)))
     for b in f.get("sitepages", []):
         plan.append((f"site:{b}", lambda n=b: feed_sitepages(n)))
     if (f.get("micro1") or {}).get("fetch") and f["micro1"].get("referral_code"):
@@ -1876,7 +1920,7 @@ def region_names_nigeria_or_africa(j):
 
 def fold(s):
     """Lower case, no accents, 'U.S.' read as 'us': one spelling for the rules to match."""
-    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFKD", str(s or "").replace("₦", " ngn ")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"\bu\.\s?s\.?(\s?a\b\.?)?", "us", s)
 
 
@@ -1903,7 +1947,8 @@ NOT_HIRING = re.compile(r"\b(customers?|clients?|users?|compan(y|ies)|business(e
 OPEN_PLACE = re.compile(r"\b(worldwide|anywhere|global|globally|nigeria|lagos|abuja|africa|all countries|any country)\b")
 NEEDS_LANGUAGE = re.compile(
     r"\b(fluen\w+|native|professional proficiency|proficien\w+)\b[^.\n]{0,25}\b(korean|japanese|chinese|mandarin|hindi|arabic|"
-    r"hebrew|turkish|russian|german|dutch|swedish|norwegian|danish|italian|spanish|portuguese|french|polish)\b[^.\n]*")
+    r"hebrew|turkish|russian|german|dutch|swedish|norwegian|danish|italian|spanish|portuguese|french|polish)\b[^.\n]*|"
+    r"\b((chinese|mandarin) (and|&) english|english (and|&) (chinese|mandarin))\b[^.\n]*")
 
 
 OPENS_WIDER = re.compile(r"\b(nigerians?|nigeria|africans?|africa|worldwide|anywhere in the world)\b")
@@ -1958,6 +2003,8 @@ def read_page(url, scrape=True):
                     raw = raw.replace(a, b)
             m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
             got = {"title": html_text(m.group(1)) if m else "", "text": html_text(raw), "url": final}
+            if domain(url).endswith(BOARD_HOSTS):
+                got["advert"] = advert_only(raw)
         except Exception:
             got = {"title": "", "text": "", "url": url}
         got["scraped"] = False
@@ -2104,7 +2151,12 @@ def confirm_role(j, cfg):
         return False, "apply link does not open this job"
     if CLOSED_TEXT.search(page["text"]):
         return False, "employer page closed"
-    if office_role(j["region"], j["title"], page["text"]) or HYBRID.search(fold(page["text"])):
+    region = j["region"]
+    if domain(j["apply"]).endswith(BOARD_HOSTS):  # from here on only the employer's words count
+        if not page.get("advert"):
+            return None, "page could not be read"
+        page, region = {**page, "text": page["advert"]}, ""
+    if office_role(region, j["title"], page["text"]) or HYBRID.search(fold(page["text"])):
         return False, "office role in one place, not remote"
     return rules_on_page(j, page)
 
@@ -2171,6 +2223,10 @@ def selftest():
     assert says("Planner", "Remote, Global\nVoluntary Self-Identification\na veteran of the U.S. military", "Acme")
     assert says("Sales Head", "**Remote**NigeriaBusiness DevelopmentFull-time", "Acme")
     assert says("IT Support", "Salary N400,000 - N600,000\nThis is a remote position.", "Acme")
+    assert says("Editor", "Pay\n₦120,000 to ₦150,000\nRemote", "Acme")
+    assert not says("Growth Intern", "Remote, worldwide\nStrong Chinese and English reading skills", "Acme")
+    ad = json.dumps({"@type": "JobPosting", "title": "X", "datePosted": today().isoformat(), "description": "<p>Based in APAC</p>"})
+    assert advert_only(f'<a>Remote Jobs in Nigeria</a><script type="application/ld+json">{ad}</script>') == "Based in APAC"
     assert HYBRID.search(fold("This is a **hybrid role**, working from our office in Lagos")) and not HYBRID.search("hybrid or fully remote work")
     assert HYBRID.search(fold("Junior Account Lead\n\nLondon - Hybrid\n\nAbout us"))
     assert says("Engineer", "Salary N1,000,000 - N1,200,000\nThis is a remote position.", "Acme")

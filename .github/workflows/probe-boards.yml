@@ -1,29 +1,34 @@
-# Temporary: can GitHub's servers read the three new boards? Removed after one run.
+# Temporary: read the three new boards from GitHub's servers and print what passes. Saves nothing.
 name: Probe boards
 on:
   push:
     branches: [claude/epic-mccarthy-atre9c]
     paths: [.github/workflows/probe-boards.yml]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
       - run: |
           python3 - <<'P'
-          import re, urllib.request
-          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-          for u in ["https://www.tezera.ai/sitemap.xml", "https://www.tezera.ai/j/social-media-manager-49c61c",
-                    "https://www.myjobmag.com/jobs-by-type/remote", "https://www.myjobmag.com/jobs-by-type/remote/2",
-                    "https://www.myjobmag.com/job/contract-technical-and-programmatic-seo-specialist-camel",
-                    "https://moledao.io/jobs/remote/", "https://moledao.io/jobs/remote/?current=2",
-                    "https://moledao.io/jobs/kcex/customer-service-quality-assurance-specialist/raexnp/"]:
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as r:
-                      p = r.read(1500000).decode("utf-8", "replace")
-                  links = re.findall(r'(?:href="|<loc>)([^"<]*(?:/j/|/job/|/jobs/[^/"<]+/[^/"<]+/)[^"<]*)', p)
-                  print(r.status, len(p), "JobPosting" in p, len(set(links)), links[:2], u)
-              except Exception as e:
-                  print("FAIL", type(e).__name__, e, u)
+          import jobboard as b, json
+          cfg = b.load(b.os.path.join("jobs", "data", "config.json"), {})
+          cfg["feeds"] = {"enabled": True, "boards": cfg["feeds"]["boards"], "sitepages": ["https://www.tezera.ai/j", "https://www.vtnation.com/careers/"]}
+          base = b.load(b.F_LIVE, {"listings": []}); old = {j["id"] for j in base["listings"]}
+          log = {"feeds": {}, "added": [], "closed": []}
+          seen = []
+          real = b.location_ok
+          def spy(loc, desc="", strict=False):
+              r = real(loc, desc, strict); seen.append((loc, r)); return r
+          b.location_ok = spy
+          b.cmd_fetch(cfg, log); print("ROW feeds", log["feeds"]); print("ROW turned", log["turned_away"])
+          for a in log["added"]: print("ROW added", a)
+          b.cmd_confirm(cfg, log)
+          for c in log["closed"]: print("ROW no", c)
+          d = b.load(b.F_LIVE, {})
+          for j in d["listings"] + d.get("pending", []):
+              if j["id"] not in old: print("ROW", "YES" if j.get("confirmed") else "WAIT", json.dumps({k: j.get(k) for k in ("title", "company", "region", "salary", "posted", "type", "bullets", "apply")}))
           P
