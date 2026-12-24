@@ -255,8 +255,8 @@ precached; keep it free of shared scripts so it renders with no network.
   for that cohort and the next one is prepared the same way. The Foundation
   page's instalment line (`data-from` / `data-until`) and the store's transfer
   note follow the same order.
-  From Cohort 15 on, ₦100,000 paid by the window's last day holds a seat
-  (before 3 January 2027, any amount); the balance is due by the enrolment gate, the Sunday
+  From Cohort 15 on, ₦100,000 paid by the window's last day holds a seat;
+  the balance is due by the enrolment gate, the Sunday
   (8:00 PM WAT) before the Monday class, for every cohort. Refunds are after
   Stage 1, before Stage 2 begins: what was paid, minus ₦70,000 for Stage 1. Keep the page copy to a few short lines.
 - The Launchpad (`masterclass/index.html`, the URL is kept) runs every Saturday
