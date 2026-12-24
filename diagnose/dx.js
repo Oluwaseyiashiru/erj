@@ -335,7 +335,7 @@
                 '<div class="cr-actions">' +
                 '<a class="cap-btn" id="dxAudit" href="../masterclass/"><span>Join the free Launchpad</span></a>' +
                 '</div>' +
-                '<p class="dxr-privacy">No payment is required for the diagnosis or the Launchpad. If you do not need a paid ERJ service, we will tell you that too.</p>' +
+                '<p class="dxr-privacy">The diagnosis and the Launchpad are free. Personal help from us is paid and starts from \u20a630,000. If you do not need it, we will tell you that too.</p>' +
                 '</div>' +
 
                 '<div class="dxr-scores"><div class="dxs-k">How your answers fell</div>' + bars +
