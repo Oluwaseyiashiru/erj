@@ -46,9 +46,10 @@ Diagnose the earliest evidenced constraint. Ties resolve upstream. A person may 
 Cold or uncertain visitors should not be asked to choose among ERJ products first. The current acquisition path is:
 
 1. **Your Starting Line** — `starthere.html` is the default cold-traffic destination for social posts, ads, QR codes, generic learn-more links and first-contact campaigns.
-2. **Find the problem** — the free five-part diagnostic at `/diagnose/` identifies the earliest failing point and returns a branded PDF report.
+2. **Find the problem** — the free five-part diagnostic at `/diagnose/` identifies the earliest failing point and returns a branded PDF report. The result page says the diagnosis and the Launchpad are free and that personal help is paid, from ₦30,000.
 3. **Free first action** — the visitor receives a useful next move before any paid recommendation.
 4. **The Launchpad** — `/masterclass/`, free every Saturday at 4:00 PM WAT on WhatsApp, where CVs are audited live; people who cannot make it send their CV on WhatsApp for a free written verdict within 48 hours. Every job on the board, the diagnosis result and its PDF send people here. A private AUDIT is no longer free: it is a feature for Foundation Training participants and every programme above it.
+   The CV Scan's WhatsApp messages (`scanHelp`, `scanChoose` in `erj-config.js`) end by asking if the person is ready to pay now, ready to pay in parts (Foundation Training only), or wants to do it alone for now.
 5. **Correct ERJ door** — only after diagnosis should the smallest suitable paid route be introduced.
 6. **Register / payment** — `register.html` supports a decision already made. It is not the default first-contact page.
 
@@ -81,7 +82,7 @@ The Cohort 15 instalment window runs to Sunday 24 January 2027, 11:59 PM WAT (`i
 
 Any page still advertising an open instalment window after that date is stale and must be corrected.
 
-> **Note for future cohorts:** the ₦50,000 reservation mechanic used by the previous cohort has been retired. ₦50,000 on the current store is the price of two unrelated products, The Job Hunter's One Hunt and Career Development — Self-Study. Do not reintroduce reservation copy at that figure.
+> **Note for future cohorts:** the ₦50,000 reservation mechanic used by the previous cohort has been retired. ₦50,000 is the price of an unrelated product, The Job Hunter's One Hunt. Do not reintroduce reservation copy at that figure.
 
 ## The store — two doors on sale (22 December 2026 to 22 March 2027)
 
@@ -97,7 +98,7 @@ The whole site as it stood is on the branch `original-site-2026-12-22`. To bring
 This is the full catalogue, shown at `register-full.html`.
 
 
-`register-full.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Career Development — Self-Study), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, the Placement Engine and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
+`register-full.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Mentorine Year Partner), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, the Placement Engine and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
 
 | Door | Price | Part addressed |
 |------|-------|----------------|
@@ -152,7 +153,6 @@ There are two routes:
 - **Ownership:** ERJ owns Foundation enrolment, the assessment and next steps. The Mentorine School owns track access and materials. Both keep one shared record of payment verification, assigned track, code issue, activation and expiry.
 - **Distinct from the Self-Learn Pack:** Career Development builds the skills of the role; Self-Learn teaches ERJ's remote-job process.
 - **Where it appears:** the Foundation Training page (`#careerdev`, beside pricing, with its FAQ), the store card (`register.html#careerdev`, with the track picker; the card's choice travels into the basket and the WhatsApp confirmation), "How payment works", the participant dashboard, the home FAQ, the comparison page, and the Capacity Audit's below-threshold result where a matching track exists.
-- **Open:** Career Development has no Paystack link yet, so it is paid by transfer and confirmed on the official line. Add a Paystack link to canon when one exists.
 
 ## Commercial rules the site must keep true
 
@@ -291,6 +291,10 @@ Participant, admin and instructor surfaces are treated as private operational pa
 Paid participant material carries ERJ licensing and ownership notices together with participant-facing resource controls. Public website content remains normal accessible HTML; public pages are not presented as technically "uncopyable."
 
 Access codes for gated tooling carry a hard expiry month. Never write a specimen code into markup or into an HTML comment — a comment explaining that a code was removed still publishes the code.
+
+## Page tour
+
+Long public pages show the reader where they are. On computers, dots down the right side mark the sections; on phones, a short label under the menu names the section in view. The home page draws its own from the globe; every other page gets the same look from `erj-nav.js`.
 
 ## Brand assets
 
