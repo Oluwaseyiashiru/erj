@@ -104,7 +104,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:gitlab": {
-  "read": 241,
+  "read": 243,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:cloudflare": {
-  "read": 543,
+  "read": 544,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-24"
  },
  "lever:weloglobal": {
-  "read": 420,
+  "read": 419,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-24"
  },
  "lever:jobgether": {
-  "read": 3069,
+  "read": 3150,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -623,7 +623,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:goodstack": {
-  "read": 6,
+  "read": 7,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -733,7 +733,7 @@
   "last_day": "2026-12-24"
  },
  "workable:gigmos": {
-  "read": 5,
+  "read": 3,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -788,7 +788,7 @@
   "last_day": "2026-12-24"
  },
  "workable:chemin": {
-  "read": 55,
+  "read": 54,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-24"
  },
  "micro1": {
-  "read": 374,
+  "read": 365,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
