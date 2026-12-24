@@ -48,7 +48,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:okx": {
-  "read": 422,
+  "read": 423,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -80,7 +80,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:moniepoint": {
-  "read": 53,
+  "read": 48,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:gitlab": {
-  "read": 243,
+  "read": 245,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:elastic": {
-  "read": 315,
+  "read": 316,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:datadog": {
-  "read": 379,
+  "read": 378,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-24"
  },
  "lever:jobgether": {
-  "read": 3279,
+  "read": 3489,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -463,7 +463,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:centreforeffectivealtruism": {
-  "read": 6,
+  "read": 7,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -503,7 +503,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:lilt-production": {
-  "read": 445,
+  "read": 447,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -519,7 +519,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:gismart": {
-  "read": 6,
+  "read": 5,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -623,7 +623,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:goodstack": {
-  "read": 7,
+  "read": 8,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -701,7 +701,7 @@
   "last_day": "2026-12-24"
  },
  "breezy:startupblink": {
-  "read": 2,
+  "read": 3,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -757,7 +757,7 @@
   "last_day": "2026-12-24"
  },
  "workable:huzzle": {
-  "read": 2244,
+  "read": 2240,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-24"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 49,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
