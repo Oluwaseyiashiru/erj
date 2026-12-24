@@ -279,7 +279,7 @@
   "last_day": "2026-12-24"
  },
  "lever:jobgether": {
-  "read": 3150,
+  "read": 3272,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -733,7 +733,7 @@
   "last_day": "2026-12-24"
  },
  "workable:gigmos": {
-  "read": 3,
+  "read": 5,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-24"
  },
  "micro1": {
-  "read": 365,
+  "read": 367,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1094,6 +1094,30 @@
  },
  "workable:snap-dental-labs": {
   "read": 43,
+  "error": null,
+  "checked": "2026-12-24",
+  "quiet_days": 0,
+  "last_ok": "2026-12-24",
+  "last_day": "2026-12-24"
+ },
+ "board:MyJobMag": {
+  "read": 48,
+  "error": null,
+  "checked": "2026-12-24",
+  "quiet_days": 0,
+  "last_ok": "2026-12-24",
+  "last_day": "2026-12-24"
+ },
+ "board:Moledao": {
+  "read": 40,
+  "error": null,
+  "checked": "2026-12-24",
+  "quiet_days": 0,
+  "last_ok": "2026-12-24",
+  "last_day": "2026-12-24"
+ },
+ "site:https://www.tezera.ai/j": {
+  "read": 11,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
