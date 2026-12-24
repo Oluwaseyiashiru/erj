@@ -16,7 +16,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:alpaca": {
-  "read": 73,
+  "read": 72,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -48,7 +48,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:okx": {
-  "read": 423,
+  "read": 422,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-24"
  },
  "greenhouse:gitlab": {
-  "read": 245,
+  "read": 244,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-24"
  },
  "lever:weloglobal": {
-  "read": 419,
+  "read": 421,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-24"
  },
  "lever:jobgether": {
-  "read": 3489,
+  "read": 3495,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -287,7 +287,7 @@
   "last_day": "2026-12-24"
  },
  "lever:rws": {
-  "read": 124,
+  "read": 125,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -311,7 +311,7 @@
   "last_day": "2026-12-24"
  },
  "lever:toptal": {
-  "read": 10,
+  "read": 11,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -367,7 +367,7 @@
   "last_day": "2026-12-24"
  },
  "ashby:M-KOPA": {
-  "read": 48,
+  "read": 47,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-24"
  },
  "micro1": {
-  "read": 367,
+  "read": 363,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-24"
  },
  "board:MyJobMag": {
-  "read": 49,
+  "read": 48,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-24"
  },
  "board:Moledao": {
-  "read": 40,
+  "read": 38,
   "error": null,
   "checked": "2026-12-24",
   "quiet_days": 0,
