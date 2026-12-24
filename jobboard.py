@@ -1284,11 +1284,17 @@ def _page_postings(u, page, root):
                     ac = ac.get("name") if isinstance(ac, dict) else ac
                     where = " / ".join(v for v in (where, clean(ac)) if v)
             org = x.get("hiringOrganization") or {}
+            pay = x.get("baseSalary") if isinstance(x.get("baseSalary"), dict) else {}
+            amt = pay.get("value") if isinstance(pay.get("value"), dict) else {}
+            try:
+                salary = fmt_money(amt.get("minValue") or amt.get("value"), amt.get("maxValue"), pay.get("currency"), amt.get("unitText"))
+            except (TypeError, ValueError):  # pay written as words
+                salary = ""
             yield {
                 "title": x.get("title"), "company": (org.get("name") if isinstance(org, dict) else org) or urlparse(root).netloc,
                 "location": ("Remote — " if remote else "") + (where or ("Worldwide" if remote and not names else "")),
                 "desc": x.get("description") or "", "type": job_type(str(x.get("employmentType") or "")),
-                "posted": parse_date(x.get("datePosted")), "deadline": vt,
+                "posted": parse_date(x.get("datePosted")), "deadline": vt, "salary": salary,
                 "apply": u, "source": "Company site", "remote": remote,
             }
     if found:

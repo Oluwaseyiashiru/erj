@@ -1,4 +1,4 @@
-# Temporary: read the three new boards from GitHub's servers and print what passes. Saves nothing.
+# Temporary: read-only test from GitHub's servers. Saves nothing.
 name: Probe boards
 on:
   push:
@@ -9,26 +9,20 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'P'
-          import jobboard as b, json
-          cfg = b.load(b.os.path.join("jobs", "data", "config.json"), {})
-          cfg["feeds"] = {"enabled": True, "boards": cfg["feeds"]["boards"], "sitepages": ["https://www.tezera.ai/j", "https://www.vtnation.com/careers/"]}
-          base = b.load(b.F_LIVE, {"listings": []}); old = {j["id"] for j in base["listings"]}
-          log = {"feeds": {}, "added": [], "closed": []}
-          seen = []
-          real = b.location_ok
-          def spy(loc, desc="", strict=False):
-              r = real(loc, desc, strict); seen.append((loc, r)); return r
-          b.location_ok = spy
-          b.cmd_fetch(cfg, log); print("ROW feeds", log["feeds"]); print("ROW turned", log["turned_away"])
-          for a in log["added"]: print("ROW added", a)
-          b.cmd_confirm(cfg, log)
-          for c in log["closed"]: print("ROW no", c)
-          d = b.load(b.F_LIVE, {})
-          for j in d["listings"] + d.get("pending", []):
-              if j["id"] not in old: print("ROW", "YES" if j.get("confirmed") else "WAIT", json.dumps({k: j.get(k) for k in ("title", "company", "region", "salary", "posted", "type", "bullets", "apply")}))
+          import jobboard as b, re, json
+          for u in json.load(open("jobs/data/config.json"))["feeds"]["sitepages"][:4] + ["https://www.vtnation.com/careers/qa-and-software-tester"]:
+              try:
+                  p = b._get_page(u)
+                  m = b.CLOSED_PAGE.search(p)
+                  print("ROW", u, len(p), "closed:", m and p[max(0, m.start()-80):m.end()+40].replace("\n", " "), "links:", sorted(set(re.findall(r'href="([^"#?]*career[^"#?]*)"', p)))[:4], "ld:", "JobPosting" in p, "dates:", re.findall(r'(?i)(?:posted|published|created|updated)[^<>]{0,30}20\d\d[^<>"]{0,12}', p)[:4])
+                  print("ROW   rows", len(list(b._page_postings(u, p, u))), "h1", b.html_text((re.search(r"(?is)<h1.*?</h1>.{0,900}", p) or [""])[0])[:200].replace("\n", " / "))
+              except Exception as e: print("ROW", u, type(e).__name__, e)
+              for sm in ("/sitemap.xml",):
+                  try: print("ROW   sitemap", len(re.findall("<loc>[^<]*/careers/", b._get_page("https://" + u.split("/")[2] + sm))))
+                  except Exception as e: print("ROW   sitemap", e)
           P
