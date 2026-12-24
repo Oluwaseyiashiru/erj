@@ -74,8 +74,8 @@
 
     block('GET YOUR CV AUDITED LIVE, FREE',{size:8,bold:true,orange:true,after:4});
     block('The quiz names the weak point. At the Launchpad we go through your actual CV live and name the one thing to fix first.',{size:10,max:90,leading:14,after:4});
-    block('Every Saturday at 4:00 PM WAT, live on Zoom. Free. Register once, bring this report and your CV.',{size:10,bold:true,max:90,leading:14,after:7});
-    block('Register: everythingremotejob.com/masterclass/',{size:9,bold:true,orange:true,max:70});
+    block('Every Saturday at 4:00 PM WAT, live on WhatsApp. Free. Join the event, then bring this report and your CV.',{size:10,bold:true,max:90,leading:14,after:7});
+    block('Save your place: everythingremotejob.com/masterclass/',{size:9,bold:true,orange:true,max:70});
 
     rule(59);
     text('Everything Remote Job  |  Work Beyond Borders.',54,40,8,true,false);

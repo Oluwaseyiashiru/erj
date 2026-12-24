@@ -51,7 +51,7 @@ section{padding:2.4rem 0}.lab{font-size:.62rem;font-weight:500;letter-spacing:.2
 <header><div class="wrap">
   <div class="topline"><div class="brand">ERJ <span>Command Centre</span></div><div class="stamp">Internal · the Launchpad and Foundation Training · updated 14 Nov 2026</div></div>
   <div class="cc-clocks">
-    <div class="cc-clock"><div class="kicker">Next Launchpad</div><div class="cc-big" id="lpWhen">–</div><div class="cc-sub" id="lpLeft">Every Saturday · 4:00 PM WAT · Zoom</div></div>
+    <div class="cc-clock"><div class="kicker">Next Launchpad</div><div class="cc-big" id="lpWhen">–</div><div class="cc-sub" id="lpLeft">Every Saturday · 4:00 PM WAT · WhatsApp</div></div>
     <div class="cc-clock"><div class="kicker">Next Foundation gate</div><div class="cc-big" id="gtWhen">–</div><div class="cc-sub" id="gtLeft">–</div></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -97,7 +97,7 @@ section{padding:2.4rem 0}.lab{font-size:.62rem;font-weight:500;letter-spacing:.2
     <li><time>Tue</time><div><b>Spot the call-back.</b> Two opening lines, A or B, as a poll. Answer tomorrow.</div></li>
     <li><time>Wed</time><div><b>The reveal.</b> What, proof, where. Status for shy people: camera optional, CV shown only with consent.</div></li>
     <li><time>Thu</time><div><b>Send it ugly.</b> Register, then upload the CV as it is. The one-to-one invite to people in your own network.</div></li>
-    <li><time>Fri</time><div><b>Prepare.</b> 9 AM: export the Zoom registrant list and send the reminder. 6 PM: close uploads and match each CV to a registrant by email. Night: one line per CV (the earliest weak part, the one thing to fix first, and the door that fits).</div></li>
+    <li><time>Fri</time><div><b>Prepare.</b> 9 AM: check who joined the WhatsApp event and send the reminder. 6 PM: close uploads and match each CV to a person on the event. Night: one line per CV (the earliest weak part, the one thing to fix first, and the door that fits).</div></li>
     <li><time>Sat</time><div><b>The Launchpad.</b> Morning reminder. 3:30 PM open the room. 4:00 PM live. The offer once, at the end. Record every attendee before you sleep.</div></li>
   </ul>
   <div class="rule"></div>
@@ -115,9 +115,9 @@ section{padding:2.4rem 0}.lab{font-size:.62rem;font-weight:500;letter-spacing:.2
   <h2>The numbers that lead to a payment</h2>
   <p class="sub">Saved on this browser for the week ending <span id="wkLabel">this Saturday</span>.</p>
   <div class="grid" id="scores">
-    <div class="score" data-key="reg"><label>Launchpad registrations</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">From the Zoom report</div></div>
+    <div class="score" data-key="reg"><label>Launchpad registrations</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">From the WhatsApp event</div></div>
     <div class="score" data-key="cv"><label>CVs uploaded</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">From Tally</div></div>
-    <div class="score" data-key="att"><label>Attended on Saturday</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">From the Zoom report</div></div>
+    <div class="score" data-key="att"><label>Attended on Saturday</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">From the WhatsApp event</div></div>
     <div class="score" data-key="qual"><label>Passed the four questions</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">Work, funding, date, this week</div></div>
     <div class="score" data-key="offer"><label>Priced offers stated</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">One door each</div></div>
     <div class="score" data-key="seat"><label>Foundation seats held</label><div class="v"><span class="num">0</span><span class="counter"><button data-delta="-1">−</button><button data-delta="1">+</button></span></div><div class="target">Any amount, until 19 Dec</div></div>
@@ -131,7 +131,7 @@ section{padding:2.4rem 0}.lab{font-size:.62rem;font-weight:500;letter-spacing:.2
   <ul class="pg">
     <li><div><b>Few registrations</b><p>The posts are not reaching the right people, or Thursday's ask was weak. Check the poll counts.</p></div></li>
     <li><div><b>Registrations, few CVs</b><p>The upload step is the problem. Send the Friday reminder with the upload link alone.</p></div></li>
-    <li><div><b>CVs, few attendees</b><p>Timing or reminders. Send the 3:45 PM nudge with the personal Zoom link instruction.</p></div></li>
+    <li><div><b>CVs, few attendees</b><p>Timing or reminders. Send the 3:45 PM nudge telling people to open the WhatsApp event.</p></div></li>
     <li><div><b>Attendees, no offers</b><p>The session ran out of time or the offer was skipped. The offer is not optional.</p></div></li>
     <li><div><b>Offers, no payments</b><p>Read their words before touching the product or price.</p></div></li>
   </ul>
@@ -143,24 +143,25 @@ section{padding:2.4rem 0}.lab{font-size:.62rem;font-weight:500;letter-spacing:.2
 <section data-tab="Launchpad">
   <div class="lab">The Saturday run sheet</div>
   <h2>Before, during and after</h2>
-  <p class="sub">The page: <a href="masterclass/">everythingremotejob.com/masterclass/</a>. Step 01 registers on Zoom (recurring meeting, personal join link). Step 02 uploads the CV on Tally.</p>
+  <p class="sub">The page: <a href="masterclass/">everythingremotejob.com/masterclass/</a>. Step 01 joins the WhatsApp event. Step 02 uploads the CV on Tally.</p>
   <ul class="plan">
-    <li><time>Fri 6 PM</time><div><b>Match.</b> Every uploaded CV to a registrant, by email. Note who sent no CV and who said "do not show my CV".</div></li>
+    <li><time>Fri 6 PM</time><div><b>Match.</b> Every uploaded CV to a person on the WhatsApp event. Note who sent no CV and who said "do not show my CV".</div></li>
     <li><time>Fri night</time><div><b>Read once.</b> One line per CV: the earliest weak part (Capacity, Supply, Representation, Aim, Conversion), the one thing to fix first, and the door that fits if any.</div></li>
-    <li><time>Sat 3:30</time><div><b>Open the room.</b> Waiting room on. Screen share ready. The order of turns set, shortest fixes first.</div></li>
+    <li><time>Sat 3:30</time><div><b>Open the room.</b> Screen share ready. The order of turns set, shortest fixes first.</div></li>
     <li><time>4:00</time><div><b>The map, in a few minutes.</b> The five parts, Capacity first, so everyone knows what we look for.</div></li>
     <li><time>4:10</time><div><b>Turns.</b> One person at a time. Say what an employer abroad sees, the weakest part, and the one thing to fix. Short turns so everyone gets one.</div></li>
     <li><time>End</time><div><b>The offer, once.</b> Use the script below. Name the next Foundation gate if one is real. Then stop selling.</div></li>
     <li><time>Sat night</time><div><b>Record.</b> Every attendee: role, weak part, the four questions if answered, door named, decision. Then the after-session message.</div></li>
   </ul>
   <div class="rule"></div>
-  <details class="rep" open><summary><span class="q">Friday reminder · to every registrant</span><span class="tag">Copy</span></summary><div class="body"><pre id="lp-fri">Hi [first name], tomorrow at 4:00 PM WAT we go through CVs live on Zoom.
+  <details class="rep" open><summary><span class="q">Friday reminder · to every registrant</span><span class="tag">Copy</span></summary><div class="body"><pre id="lp-fri">Hi [first name], tomorrow at 4:00 PM WAT we go through CVs live on WhatsApp.
 
 If you haven't sent yours yet, send it as it is, before 6 PM today:
 https://tally.so/r/bZjy02
 
-Use the personal join link in your Zoom confirmation email. We don't send a general link.</pre><button class="copy" data-t="lp-fri">Copy</button></div></details>
-  <details class="rep"><summary><span class="q">Saturday 3:45 PM nudge</span><span class="tag">Copy</span></summary><div class="body"><pre id="lp-nudge">We start in 15 minutes. Open your Zoom confirmation email and tap your personal join link. Camera optional.</pre><button class="copy" data-t="lp-nudge">Copy</button></div></details>
+Not joined the WhatsApp event yet? Join it here:
+https://everythingremotejob.com/masterclass/</pre><button class="copy" data-t="lp-fri">Copy</button></div></details>
+  <details class="rep"><summary><span class="q">Saturday 3:45 PM nudge</span><span class="tag">Copy</span></summary><div class="body"><pre id="lp-nudge">We start in 15 minutes. Open the WhatsApp event you joined and tap to come in. Camera optional.</pre><button class="copy" data-t="lp-nudge">Copy</button></div></details>
   <details class="rep"><summary><span class="q">The offer at the end · say it once</span><span class="tag">Read aloud</span></summary><div class="body"><pre id="lp-offer">Before you go. Most of you saw today that the CV is only part of it. The one thing to fix first is yours to do this week, free. Come back next Saturday and show us.
 
 If what you saw today is bigger than one fix, that is what Foundation Training is for: twenty days, live, at the hour you choose, your work marked by a person, and a private audit of your search by your facilitator. It is ₦250,000. [Instalments are open until Saturday 19 December, any amount holds a seat.] Cohort 14 begins Monday 4 January 2027.
@@ -225,23 +226,23 @@ Say YES and I'll send the payment route.</pre><button class="copy" data-t="ft-of
   <div class="lab">For the official line</div>
   <h2>The replies you'll need most</h2>
   <p class="sub">Answer within the hour in the reply windows (6:30–9:30 AM, 7:00–10:00 PM). One question per message, never four, except the FOUNDATION reply.</p>
-  <details class="rep" open><summary><span class="q">LAUNCHPAD</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-lp">Welcome 👋 The Launchpad is free, live on Zoom, every Saturday at 4:00 PM WAT.
+  <details class="rep" open><summary><span class="q">LAUNCHPAD</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-lp">Welcome 👋 The Launchpad is free, live on WhatsApp, every Saturday at 4:00 PM WAT.
 
-Step 1: register (this is how you get your personal join link)
+Step 1: join the WhatsApp event to save your place
 https://everythingremotejob.com/masterclass/
 
 Step 2: send your CV, as it is
 https://tally.so/r/bZjy02
 
 One question so I can prepare: what work do you do now, and what remote role would you want?</pre><button class="copy" data-t="r-lp">Copy</button></div></details>
-  <details class="rep"><summary><span class="q">AUDIT, or "can you look at my CV?" · not in Foundation</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-audit">Thanks for reaching out. We now audit CVs live at the Launchpad: free, every Saturday at 4:00 PM WAT on Zoom. Register here and send your CV through the same page before Saturday:
+  <details class="rep"><summary><span class="q">AUDIT, or "can you look at my CV?" · not in Foundation</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-audit">Thanks for reaching out. We now audit CVs live at the Launchpad: free, every Saturday at 4:00 PM WAT on WhatsApp. Save your place here and send your CV through the same page before Saturday:
 https://everythingremotejob.com/masterclass/
 
 We'll go through yours and tell you the one thing to fix first.</pre><button class="copy" data-t="r-audit">Copy</button></div></details>
   <details class="rep"><summary><span class="q">AUDIT already under way before 14 Nov</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-mid">Hi [first name], I haven't forgotten your audit. Send the missing [CV / target role / last 30 days of applications and interviews] and I'll finish it here.
 
 From now on we audit CVs live at the Launchpad on Saturdays, so this is the last private one outside our programmes.</pre><button class="copy" data-t="r-mid">Copy</button></div></details>
-  <details class="rep"><summary><span class="q">From a job post · "do I qualify?"</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-job">Good question to ask before applying. Bring the job link and your CV to Saturday's Launchpad, 4:00 PM WAT on Zoom, and we'll check the fit live:
+  <details class="rep"><summary><span class="q">From a job post · "do I qualify?"</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-job">Good question to ask before applying. Bring the job link and your CV to Saturday's Launchpad, 4:00 PM WAT on WhatsApp, and we'll check the fit live:
 https://everythingremotejob.com/masterclass/</pre><button class="copy" data-t="r-job">Copy</button></div></details>
   <details class="rep"><summary><span class="q">Interview in the next 14 days</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-sprint">Congratulations. With an interview on [date], this one matters more than new applications. The Interview Sprint is two one-to-one sessions before your date: your answers from your own work, a full mock, and the money question. ₦40,000. When is it?</pre><button class="copy" data-t="r-sprint">Copy</button></div></details>
   <details class="rep"><summary><span class="q">"Is the Launchpad really free?"</span><span class="tag">Copy</span></summary><div class="body"><pre id="r-free">Yes. Nothing to pay to take part, and no group to join afterwards. If a paid ERJ service is truly right for you, we'll name it at the end and say what it doesn't do. If none is, we'll tell you that too.</pre><button class="copy" data-t="r-free">Copy</button></div></details>
@@ -330,7 +331,7 @@ function left(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Mat
 function tick(){
   const now=Date.now(),l=nextLaunchpad(),ll=new Date(l.getTime()+WAT),live=now>=l.getTime()&&now<l.getTime()+2*36e5;
   document.getElementById('lpWhen').textContent=live?'Live now':('Sat '+ll.getUTCDate()+' '+MONTHS[ll.getUTCMonth()]);
-  document.getElementById('lpLeft').textContent=live?'Open the room · make the offer at the end':('in '+left(l.getTime()-now)+' · 4:00 PM WAT · Zoom');
+  document.getElementById('lpLeft').textContent=live?'Open the room · make the offer at the end':('in '+left(l.getTime()-now)+' · 4:00 PM WAT · WhatsApp');
   const g=GATES.find(x=>new Date(x.t).getTime()>now);
   if(!g){document.getElementById('gtWhen').textContent='Add the next cohort';document.getElementById('gtLeft').textContent='Update GATES in this page from canon.';return}
   document.getElementById('gtWhen').textContent=g.label.split(' · ')[0];

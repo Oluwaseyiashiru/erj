@@ -331,7 +331,7 @@
                 '<div class="cap-read dxr-send dxr-human">' +
                 '<div class="cr-k">Get your CV audited live, free</div>' +
                 '<p><strong>The quiz names the weak point. To see what to fix first in your actual CV, join the Launchpad.</strong> ' +
-                'Every Saturday at 4:00 PM WAT, live on Zoom, we go through CVs one at a time and name the one thing to fix first. Bring this result and your CV.</p>' +
+                'Every Saturday at 4:00 PM WAT, live on WhatsApp, we go through CVs one at a time and name the one thing to fix first. Bring this result and your CV.</p>' +
                 '<div class="cr-actions">' +
                 '<a class="cap-btn" id="dxAudit" href="../masterclass/"><span>Join the free Launchpad</span></a>' +
                 '</div>' +

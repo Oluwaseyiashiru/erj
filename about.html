@@ -841,7 +841,7 @@ html[data-theme="day"] .jr-now .jr-n,html[data-theme="day"] .jr-now .jr-when{col
 <p class="section-label reveal">Where to start</p>
 <h2 class="reveal">Try us free first. <span>Then decide.</span></h2>
 <ol class="ab-path">
-<li><a class="ab-g ab-door" href="masterclass/"><em class="ab-free">Free</em><b>The Launchpad</b><span>Every Saturday at 4:00 PM WAT on Zoom. Bring your CV; we audit it live.</span><strong class="ab-tick" id="abNext" hidden></strong></a></li>
+<li><a class="ab-g ab-door" href="masterclass/"><em class="ab-free">Free</em><b>The Launchpad</b><span>Every Saturday at 4:00 PM WAT on WhatsApp. Bring your CV; we audit it live.</span><strong class="ab-tick" id="abNext" hidden></strong></a></li>
 <li><a class="ab-g ab-door" href="diagnose/"><em class="ab-free">Free</em><b>The 90-second diagnosis</b><span>Five questions. Find which of the five points is holding you back.</span></a></li>
 <li><a class="ab-g ab-door" href="jobs/"><em class="ab-free">Free</em><b>The free job board</b><span>Remote roles open to people in Nigeria, checked twice a day.</span><strong class="ab-tick" id="abJobs" hidden></strong></a></li>
 <li><a class="ab-g ab-door ab-paid" href="foundationtraining/"><em class="ab-free">When you're ready</em><b>Foundation Training</b><span>Twenty days, live, with your work marked by a person.</span></a></li>
@@ -870,7 +870,7 @@ html[data-theme="day"] .jr-now .jr-n,html[data-theme="day"] .jr-now .jr-when{col
 <script defer="" src="erj-product.js?v=20260924c"></script>
 <script defer="" src="erj-nav.js?v=20261222b"></script>
 <script defer="" src="erj-config.js?v=20261223a"></script>
-<script defer="" src="erj-capture.js?v=20261222a"></script>
+<script defer="" src="erj-capture.js?v=20261224a"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){var go=function(){navigator.serviceWorker.register("/sw.js").then(function(reg){reg.update();}).catch(function(){});};if("requestIdleCallback" in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1200);}});}</script>
 <script defer="" src="erj-schema.js?v=20261116a"></script>
 <script defer="" src="erj-alive.js?v=20261004a"></script>
@@ -944,7 +944,7 @@ else if(path){[].slice.call(path.children).forEach(function(s){s.classList.add('
 var fmt;try{fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'numeric',minute:'2-digit',hour12:true})}catch(e){}
 function nextLp(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),15,0,0)),add=(6-t.getUTCDay()+7)%7;t.setUTCDate(t.getUTCDate()+add);if(t-n<-90*60000)t.setUTCDate(t.getUTCDate()+7);return t}
 function clocks(){if(fmt){var s=fmt.format(new Date()).replace(' am',' AM').replace(' pm',' PM');var a=$('#abClockT');if(a){a.textContent=s;$('#abClock').hidden=false}var b=$('#abClockA');if(b)b.textContent=s}
- var el=$('#abNext');if(el){var ms=nextLp()-new Date();if(ms<=0){el.textContent='On now. Join on Zoom.'}else{var dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);el.textContent='Next one in '+(dd?dd+'d ':'')+hh+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s'}el.hidden=false}}
+ var el=$('#abNext');if(el){var ms=nextLp()-new Date();if(ms<=0){el.textContent='On now. Open the WhatsApp event.'}else{var dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);el.textContent='Next one in '+(dd?dd+'d ':'')+hh+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s'}el.hidden=false}}
 clocks();setInterval(clocks,1000);
 
 /* copy the email address */

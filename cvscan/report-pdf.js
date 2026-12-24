@@ -159,7 +159,7 @@
     /* Next */
     label('YOUR NEXT STEP');
     block(d.next, { size: 10, leading: 14, after: 6 });
-    block('Free every Saturday, 4:00 PM WAT: The Remote Job Launchpad. Bring your CV and we go through it live on Zoom. Register at ' + SITE + '/masterclass/', { size: 9.5, leading: 13, color: SOFT, after: 4 });
+    block('Free every Saturday, 4:00 PM WAT: The Remote Job Launchpad. Bring your CV and we go through it live on WhatsApp. Save your place at ' + SITE + '/masterclass/', { size: 9.5, leading: 13, color: SOFT, after: 4 });
     block('This report is a self-scan of one document. It is not a promise of interviews, a job or a salary.', { size: 8.5, leading: 12, color: FAINT });
 
     /* footer on every page: who made it and how to reach us */
