@@ -44080,6 +44080,35 @@
    "confirmed": "2026-12-23",
    "closed": "2026-12-25",
    "closed_reason": "older than the board's age limit"
+  },
+  {
+   "id": "78104bc3e5",
+   "title": "Cloud Infrastructure Engineer (Technical Support Engineer) Assistant",
+   "company": "FocusPlate Studios",
+   "region": "Remote — Nigeria",
+   "type": "Full-Time",
+   "experience": "Not stated",
+   "salary": "₦750,000 – ₦1,000,000 / month",
+   "bullets": [
+    "Excellent written and verbal English communication skills",
+    "Strong hands-on experience troubleshooting a wide range of technical issues",
+    "Strong Linux systems administration and troubleshooting skills",
+    "Strong understanding of networking fundamentals, including TCP/IP, DNS, DHCP, routing, subnetting, NAT, VPNs, and firewalls"
+   ],
+   "apply": "https://www.myjobmag.com/job/cloud-infrastructure-engineer-technical-support-engineer-assistant-focusplate-studios",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "checked": "2026-12-25",
+   "added": "2026-12-25",
+   "listed": "2026-12-25",
+   "source": "MyJobMag",
+   "origin": "feed",
+   "ats_id": null,
+   "family": "Customer Service & Success",
+   "why": "Open to candidates in Nigeria by name, and pay is stated upfront (₦750,000 – ₦1,000,000 / month).",
+   "direct": false,
+   "closed": "2026-12-25",
+   "closed_reason": "office role in one place, not remote"
   }
  ]
 }
