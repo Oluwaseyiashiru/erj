@@ -48,7 +48,7 @@
   "last_day": "2026-12-25"
  },
  "greenhouse:okx": {
-  "read": 424,
+  "read": 423,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-25"
  },
  "greenhouse:cloudflare": {
-  "read": 543,
+  "read": 542,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
@@ -287,7 +287,7 @@
   "last_day": "2026-12-25"
  },
  "lever:rws": {
-  "read": 125,
+  "read": 137,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-25"
  },
  "micro1": {
-  "read": 348,
+  "read": 349,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-25"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 50,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-25"
  },
  "board:Moledao": {
-  "read": 40,
+  "read": 39,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
