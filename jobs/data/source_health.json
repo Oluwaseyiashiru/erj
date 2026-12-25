@@ -997,7 +997,7 @@
   "last_day": "2026-12-25"
  },
  "micro1": {
-  "read": 349,
+  "read": 350,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
@@ -1085,7 +1085,7 @@
   "last_day": "2026-12-25"
  },
  "workable:ratehawk": {
-  "read": 27,
+  "read": 21,
   "error": null,
   "checked": "2026-12-25",
   "quiet_days": 0,
