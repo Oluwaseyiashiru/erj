@@ -279,7 +279,7 @@
   "last_day": "2026-12-26"
  },
  "lever:jobgether": {
-  "read": 2462,
+  "read": 2394,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-26"
  },
  "ashby:Clera": {
-  "read": 307,
+  "read": 281,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-26"
  },
  "workable:toloka-ai": {
-  "read": 4393,
+  "read": 4398,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
