@@ -471,7 +471,7 @@
   "last_day": "2026-12-26"
  },
  "ashby:supabase": {
-  "read": 78,
+  "read": 77,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-26"
  },
  "board:MyJobMag": {
-  "read": 51,
+  "read": 49,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-26"
  },
  "workable:toloka-ai": {
-  "read": 4398,
+  "read": 4393,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
