@@ -334,8 +334,11 @@
                 'Every Saturday at 4:00 PM WAT, live on WhatsApp, we go through CVs one at a time and name the one thing to fix first. Bring this result and your CV.</p>' +
                 '<div class="cr-actions">' +
                 '<a class="cap-btn" id="dxAudit" href="../masterclass/"><span>Join the free Launchpad</span></a>' +
+                '<a class="cap-btn ghost" href="https://wa.me/' + window.ERJ_CONFIG.canon.lines.official + '?text=' +
+                    encodeURIComponent(window.ERJ_CONFIG.messages.paidHelp.replace('{from}', 'my diagnosis. My weak part is ' + j.name)) +
+                    '" target="_blank" rel="noopener"><span>Chat about paid help</span></a>' +
                 '</div>' +
-                '<p class="dxr-privacy">The diagnosis and the Launchpad are free. Personal help from us is paid and starts from \u20a630,000. If you do not need it, we will tell you that too.</p>' +
+                '<p class="dxr-privacy">The diagnosis and the Launchpad are free. Personal help on WhatsApp is paid, from \u20a630,000 to \u20a6250,000. If you do not need it, we will tell you that too.</p>' +
                 '</div>' +
 
                 '<div class="dxr-scores"><div class="dxs-k">How your answers fell</div>' + bars +
