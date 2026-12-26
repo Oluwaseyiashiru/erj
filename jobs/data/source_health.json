@@ -953,8 +953,8 @@
   "last_day": "2026-12-26"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 3,
-  "error": null,
+  "read": 0,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests",
   "checked": "2026-12-26",
   "quiet_days": 0,
   "last_day": "2026-12-26",
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-26"
  },
  "board:MyJobMag": {
-  "read": 50,
+  "read": 52,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1122,6 +1122,206 @@
   "checked": "2026-12-26",
   "quiet_days": 0,
   "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "greenhouse:b12": {
+  "read": 4,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "greenhouse:boosta@eu": {
+  "read": 0,
+  "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "greenhouse:agency@eu": {
+  "read": 0,
+  "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "ashby:duck-duck-go": {
+  "read": 7,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:GR8-TECH": {
+  "read": 40,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:colonist": {
+  "read": 1,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:vio": {
+  "read": 6,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:eneba": {
+  "read": 23,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:kit": {
+  "read": 6,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:quora": {
+  "read": 6,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:wetravel": {
+  "read": 21,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "workable:toloka-ai": {
+  "read": 4398,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "workable:coconutva": {
+  "read": 31,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "bamboohr:bitrise": {
+  "read": 8,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "bamboohr:stellartech": {
+  "read": 14,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "jazzhr:stormideas": {
+  "read": 1,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "jazzhr:pomelohq": {
+  "read": 10,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://haut.ai/careers": {
+  "read": 0,
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "site:https://virtasant.teamtailor.com/jobs": {
+  "read": 19,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://utorg.teamtailor.com/jobs": {
+  "read": 4,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://job.movavi.com/vacancies": {
+  "read": 0,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "site:https://lovon.app/careers": {
+  "read": 2,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://www.gate.com/careers/jobs": {
+  "read": 0,
+  "error": "HTTPError: HTTP Error 403: Forbidden",
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "site:https://www.travelbetter.com/careers": {
+  "read": 0,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "site:https://www.chatdesk.com/jobs": {
+  "read": 0,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 1,
+  "last_day": "2026-12-26"
+ },
+ "site:https://buffer.com/journey": {
+  "read": 0,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 1,
   "last_day": "2026-12-26"
  }
 }
