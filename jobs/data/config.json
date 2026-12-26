@@ -161,7 +161,17 @@
   "umbrellabpo": "Umbrella BPO",
   "rockymountain": "RMI",
   "openhillglobal.com": "OpenHill Global",
-  "10alytics.io": "10Alytics"
+  "10alytics.io": "10Alytics",
+  "duck-duck-go": "DuckDuckGo",
+  "GR8-TECH": "GR8 Tech",
+  "colonist": "Colonist",
+  "vio": "Vio.com",
+  "eneba": "Eneba",
+  "kit": "Kit",
+  "quora": "Quora",
+  "wetravel": "WeTravel",
+  "bitrise": "Bitrise",
+  "stellartech": "StellarTech"
  },
  "feeds": {
   "enabled": true,
@@ -198,7 +208,10 @@
    "sandtechholdingslimited",
    "educate",
    "globalli",
-   "oneacrefund"
+   "oneacrefund",
+   "b12",
+   "boosta",
+   "agency"
   ],
   "lever": [
    "raya",
@@ -256,7 +269,15 @@
    "futuremedia",
    "circle",
    "mati-carbon",
-   "talentsafari"
+   "talentsafari",
+   "duck-duck-go",
+   "GR8-TECH",
+   "colonist",
+   "vio",
+   "eneba",
+   "kit",
+   "quora",
+   "wetravel"
   ],
   "breezy": [
    "20four7va",
@@ -305,7 +326,9 @@
    "matific",
    "chaingpt",
    "ratehawk",
-   "snap-dental-labs"
+   "snap-dental-labs",
+   "toloka-ai",
+   "coconutva"
   ],
   "micro1": {
    "referral_code": "d3605f74-92f0-4f1c-b8e2-4ab757bffc26",
@@ -323,17 +346,24 @@
    "https://www.kashiahq.com/careers/",
    "https://openhillglobal.com/careers",
    "https://10alytics.io/careers",
-   "https://www.tezera.ai/j"
+   "https://www.tezera.ai/j",
+   "https://virtasant.teamtailor.com/jobs",
+   "https://utorg.teamtailor.com/jobs",
+   "https://lovon.app/careers"
   ],
   "boards": [
    "MyJobMag",
    "Moledao"
   ],
   "bamboohr": [
-   "amini"
+   "amini",
+   "bitrise",
+   "stellartech"
   ],
   "jazzhr": [
-   "umbrellabpo"
+   "umbrellabpo",
+   "stormideas",
+   "pomelohq"
   ],
   "workday": [
    "rockymountain.wd1.myworkdayjobs.com/rmi"

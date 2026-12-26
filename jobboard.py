@@ -713,9 +713,11 @@ def location_ok(location, desc="", strict=False):
             return True, ""
         return False, "location says EMEA without naming Nigeria or Africa"
     if loc in ("remote", "fully remote", "100% remote", "remote-first", ""):
+        body = re.sub(r"(?i)south africa", "", body)
         if re.search(r"\b(nigeria|africa)\b", body, re.I) or re.search(
-                r"\b(work from anywhere|anywhere in the world|worldwide|from any country|location[- ]independent)\b", body, re.I):
-            return True, ""
+                r"\b(work from anywhere|anywhere in the world|worldwide|from any country|location[- ]independent)\b", body, re.I) or any(
+                not NOT_HIRING.search(m.group(0)) for m in REACH.finditer(fold(body))):
+            return True, ""  # the gate (rules_on_page) reads the same wording again on the employer's page
         return False, "location only says remote; no country rule stated"
     return False, f"location is {clean(location)[:60]}"
 
@@ -1151,6 +1153,8 @@ def feed_ashby(slug):
             continue
         locs = [x.get("location") or ""] + [s.get("location", "") for s in (x.get("secondaryLocations") or []) if isinstance(s, dict)]
         label = {"Remote": "Remote — ", "Hybrid": "Hybrid — ", "OnSite": "On-site — "}.get(x.get("workplaceType"), "")  # the employer's own setting
+        if locs[0].strip().lower() == "remote" and label.startswith("Remote"):
+            label = ""  # "Remote — Remote" hid the advert's own "work from anywhere" from the rules
         comp = (x.get("compensation") or {}).get("scrapeableCompensationSalarySummary") or \
                (x.get("compensation") or {}).get("compensationTierSummary") or ""
         yield {
@@ -1188,6 +1192,7 @@ FOREIGN_LANGUAGE = re.compile(
     r"german|dutch|swedish|norwegian|danish|finnish|italian|spanish|portuguese|vietnamese|thai|indonesian|malay|tagalog|"
     r"filipino|greek|czech|romanian|hungarian|persian|farsi|swahili|amharic|zulu|afrikaans|tamil|telugu|marathi|gujarati|"
     r"punjabi|burmese|khmer|lao|nepali|sinhala|serbian|croatian|bulgarian|slovak|french|wolof|deutsch|espanol|portugues|francais)\b", re.I)
+EITHER_ENGLISH = re.compile(r"\benglish or (" + FOREIGN_LANGUAGE.pattern + r")", re.I)  # English alone is enough
 LICENSED = re.compile(r"\b(attorney|litigator|bar[- ]admitted|licensed|board[- ]certified|cpa\b|us gov|government|federal|"
                       r"(british|american|australian|canadian|irish|scottish) english)\b", re.I)
 
@@ -2081,7 +2086,7 @@ def names_job(title, page):
 
 
 def rules_on_title(title):
-    t = fold(title)
+    t = EITHER_ENGLISH.sub("english", fold(title))
     if re.search(r"\b(" + OTHER_COUNTRIES + r")\b", t) and not re.search(r"nigeria|\bafrica\b|worldwide|global", t.replace("south africa", "")):
         return "title names another country or region"
     if re.search(FOREIGN_LANGUAGE.pattern + r"|\bbilingual\b", t) and not re.search(r"yoruba|igbo|hausa|pidgin", t):
@@ -2104,7 +2109,7 @@ def rules_on_page(j, page):
     text = re.split(r"(?i)voluntary self-identification|pursuant to VEVRAA", text)[0]
     text = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", re.sub(r"[*_]{2,}", " ", text))
     low = MICRO1_PREFERS.sub("", fold(text))
-    for m in NEEDS_LANGUAGE.finditer(low):
+    for m in NEEDS_LANGUAGE.finditer(EITHER_ENGLISH.sub("english", low)):
         if not re.search(r"plus|bonus|nice|prefer|advantage|asset|desir|or english|optional", m.group(0)):
             return False, "needs another language"
     if limits(low):
@@ -2230,6 +2235,10 @@ def selftest():
     assert not says("Tax Expert", "Location: Global\nLicensed attorney admitted to practice law in the US (any state)")
     assert not says("Product Lead", "We serve 100 million customers worldwide. Work with clients worldwide.", "Acme")
     assert says("Product Lead", "We hire from anywhere in the world.", "Acme")
+    assert location_ok("Remote", "This role is open to candidates globally.")[0]
+    assert not location_ok("Remote", "We serve clients globally. Based in South Africa.")[0]
+    assert says("Recorder | English or Spanish", "Fluent English or Spanish. We hire from anywhere in the world.", "Acme")
+    assert not says("Recorder", "Fluent English or French and fluent Spanish. We hire from anywhere in the world.", "Acme")
     assert not says("Product Lead", "Work from anywhere in the US.", "Acme")
     assert not says("Product Lead", "Anywhere in the World\nWork with us.", "Acme", source="We Work Remotely")
     assert says("Recruiter", "This role is open to candidates based in LATAM, Africa, and Eastern Europe.\nHiring in Africa.", "Acme")

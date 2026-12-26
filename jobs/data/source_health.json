@@ -1,6 +1,6 @@
 {
  "Remotive": {
-  "read": 12,
+  "read": 11,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-26"
  },
  "ashby:Clera": {
-  "read": 306,
+  "read": 307,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -956,9 +956,9 @@
   "read": 0,
   "error": "HTTPError: HTTP Error 429: Too Many Requests",
   "checked": "2026-12-26",
-  "quiet_days": 4,
+  "quiet_days": 0,
   "last_day": "2026-12-26",
-  "last_ok": "2026-12-22"
+  "last_ok": "2026-12-26"
  },
  "Remotiko": {
   "read": 298,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-26"
  },
  "micro1": {
-  "read": 351,
+  "read": 344,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-26"
  },
  "board:MyJobMag": {
-  "read": 50,
+  "read": 51,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1118,6 +1118,166 @@
  },
  "site:https://www.tezera.ai/j": {
   "read": 8,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "greenhouse:b12": {
+  "read": 4,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:duck-duck-go": {
+  "read": 7,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:GR8-TECH": {
+  "read": 40,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:colonist": {
+  "read": 1,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:vio": {
+  "read": 6,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:eneba": {
+  "read": 23,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:kit": {
+  "read": 6,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:quora": {
+  "read": 6,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "ashby:wetravel": {
+  "read": 21,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "workable:toloka-ai": {
+  "read": 4398,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "workable:coconutva": {
+  "read": 31,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "bamboohr:bitrise": {
+  "read": 8,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "bamboohr:stellartech": {
+  "read": 14,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "jazzhr:stormideas": {
+  "read": 1,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "jazzhr:pomelohq": {
+  "read": 10,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://virtasant.teamtailor.com/jobs": {
+  "read": 19,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://utorg.teamtailor.com/jobs": {
+  "read": 4,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "site:https://lovon.app/careers": {
+  "read": 2,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "greenhouse:boosta": {
+  "read": 46,
+  "error": null,
+  "checked": "2026-12-26",
+  "quiet_days": 0,
+  "last_ok": "2026-12-26",
+  "last_day": "2026-12-26"
+ },
+ "greenhouse:agency": {
+  "read": 817,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
