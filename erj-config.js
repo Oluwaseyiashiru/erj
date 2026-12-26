@@ -52,7 +52,8 @@
       scanChoose: 'SCORE\n\nHello ERJ \u2014 I scored {score}/10 on the CV scan and I am not sure which of these fits me:\n{options}\n\nPoints I did not clear: {defaults}\n\nMy question:\n\nI know personal help is paid.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts (Foundation Training only)\n3. I want to do it myself for now\n\nMy choice (1, 2 or 3): ',
       channel: 'AUDIT\n\nI am on the ERJ free job channel and I have been applying for remote roles.\n\nTarget role:\nApplications in the last 30 days:\nInterviews in the last 30 days:\nCV/LinkedIn: I will attach or paste it here.\n\nPlease tell me which part of my search is breaking down and what I should fix first.',
       diagnose: 'AUDIT\n\nMy diagnostic says: {joint} \u2014 {law}\n\nTarget role:\nApplications in the last 30 days:\nInterviews in the last 30 days:\nCV/LinkedIn: I will attach or paste it here.\n\nMy diagnostic answers: {answer}\n\nPlease tell me what I should fix first. If I do not need a paid ERJ service, please tell me that too.',
-      blog: 'Hello ERJ \u2014 I have been reading the blog and I want to sort out my job hunt properly. Where do I start?',
+      /* Paid help: blog pages and the Launchpad page. {from} is where the person tapped. Prices must match canon. */
+      paidHelp: 'PAID HELP\n\nHello ERJ \u2014 I want your help with my job search. I am writing from: {from}\n\nI know personal help is paid: CV Fix \u20a630,000, or Foundation Training \u20a6250,000.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts (Foundation Training only)\n\nMy choice (1 or 2): \nThe work I do now:\nThe role I want:',
       /* Blog post pages (blog/post.js): a reaction or a comment, sent to the official line. */
       blogReact: 'Hello ERJ \u2014 I just read "{title}" on the blog.\n\nMy reaction: {reaction}\n\n{url}',
       blogComment: 'BLOG COMMENT\n\nPost: {title}\n{url}\n\nMy comment: {comment}\n\nName (optional):',
