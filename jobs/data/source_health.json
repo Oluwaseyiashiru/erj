@@ -1,6 +1,6 @@
 {
  "Remotive": {
-  "read": 12,
+  "read": 11,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -953,12 +953,12 @@
   "last_day": "2026-12-26"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "read": 3,
+  "error": null,
   "checked": "2026-12-26",
-  "quiet_days": 4,
+  "quiet_days": 0,
   "last_day": "2026-12-26",
-  "last_ok": "2026-12-22"
+  "last_ok": "2026-12-26"
  },
  "Remotiko": {
   "read": 298,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-26"
  },
  "board:MyJobMag": {
-  "read": 49,
+  "read": 50,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
