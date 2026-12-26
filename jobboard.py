@@ -713,9 +713,11 @@ def location_ok(location, desc="", strict=False):
             return True, ""
         return False, "location says EMEA without naming Nigeria or Africa"
     if loc in ("remote", "fully remote", "100% remote", "remote-first", ""):
+        body = re.sub(r"(?i)south africa", "", body)
         if re.search(r"\b(nigeria|africa)\b", body, re.I) or re.search(
-                r"\b(work from anywhere|anywhere in the world|worldwide|from any country|location[- ]independent)\b", body, re.I):
-            return True, ""
+                r"\b(work from anywhere|anywhere in the world|worldwide|from any country|location[- ]independent)\b", body, re.I) or any(
+                not NOT_HIRING.search(m.group(0)) for m in REACH.finditer(fold(body))):
+            return True, ""  # the gate (rules_on_page) reads the same wording again on the employer's page
         return False, "location only says remote; no country rule stated"
     return False, f"location is {clean(location)[:60]}"
 
@@ -2233,6 +2235,8 @@ def selftest():
     assert not says("Tax Expert", "Location: Global\nLicensed attorney admitted to practice law in the US (any state)")
     assert not says("Product Lead", "We serve 100 million customers worldwide. Work with clients worldwide.", "Acme")
     assert says("Product Lead", "We hire from anywhere in the world.", "Acme")
+    assert location_ok("Remote", "This role is open to candidates globally.")[0]
+    assert not location_ok("Remote", "We serve clients globally. Based in South Africa.")[0]
     assert says("Recorder | English or Spanish", "Fluent English or Spanish. We hire from anywhere in the world.", "Acme")
     assert not says("Recorder", "Fluent English or French and fluent Spanish. We hire from anywhere in the world.", "Acme")
     assert not says("Product Lead", "Work from anywhere in the US.", "Acme")
