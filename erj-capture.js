@@ -376,12 +376,12 @@
             const box = el('div', 'cap-read');
             box.innerHTML =
                 '<div class="cr-k">Before you close this tab</div>' +
-                    '<p>Score your CV free in 90 seconds \u2014 it runs on your own device \u2014 then send me the ' +
-                    'number and I\u2019ll tell you the single fix that moves it most.</p>' +
+                    '<p>Score your CV free in 90 seconds \u2014 it runs on your own device \u2014 and see ' +
+                    'what to fix first. If you want us to fix it with you, that is paid, from \u20a630,000.</p>' +
                     '<div class="cr-actions">' +
                     '<a class="cap-btn" href="' + base + 'cvscan/">Score my CV free <span class="arrow">\u2192</span></a>' +
-                    '<a class="cap-btn ghost" href="' + waLink('blog') + '" target="_blank" rel="noopener">' +
-                    WA_ICON + '<span>Ask me where to start</span></a></div>';
+                    '<a class="cap-btn ghost" href="' + waLink('paidHelp', { from: 'the blog' }) + '" target="_blank" rel="noopener">' +
+                    WA_ICON + '<span>Ask about paid help</span></a></div>';
             node.appendChild(box);
         });
     }

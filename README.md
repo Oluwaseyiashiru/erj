@@ -48,7 +48,7 @@ Cold or uncertain visitors should not be asked to choose among ERJ products firs
 1. **Your Starting Line** — `starthere.html` is the default cold-traffic destination for social posts, ads, QR codes, generic learn-more links and first-contact campaigns.
 2. **Find the problem** — the free five-part diagnostic at `/diagnose/` identifies the earliest failing point and returns a branded PDF report. The result page says the diagnosis and the Launchpad are free and that personal help is paid, from ₦30,000.
 3. **Free first action** — the visitor receives a useful next move before any paid recommendation.
-4. **The Launchpad** — `/masterclass/`, free every Saturday at 4:00 PM WAT on WhatsApp, where CVs are audited live; people who cannot make it send their CV on WhatsApp for a free written verdict within 48 hours. Every job on the board, the diagnosis result and its PDF send people here. A private AUDIT is no longer free: it is a feature for Foundation Training participants and every programme above it.
+4. **The Launchpad** — `/masterclass/`, free every Saturday at 4:00 PM WAT on WhatsApp, where CVs are audited live; people who cannot make it are sent to the free CV Scan, diagnosis and Capacity Audit. There is no free CV review on WhatsApp: every chat button on the blog and the Launchpad page says personal help is paid (`messages.paidHelp`). Every job on the board, the diagnosis result and its PDF send people here. A private AUDIT is no longer free: it is a feature for Foundation Training participants and every programme above it.
    The CV Scan's WhatsApp messages (`scanHelp`, `scanChoose` in `erj-config.js`) end by asking if the person is ready to pay now, ready to pay in parts (Foundation Training only), or wants to do it alone for now.
 5. **Correct ERJ door** — only after diagnosis should the smallest suitable paid route be introduced.
 6. **Register / payment** — `register.html` supports a decision already made. It is not the default first-contact page.
@@ -202,7 +202,7 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 - `/gift/` — Enrol someone else: a sponsor pays Foundation Training for another person; stage updates to the sponsor only with the participant's permission
 - `/jobhunter/` — The Job Hunter: roles scored against the CV and applications prepared, checked by a person; the buyer submits. Paid by transfer, confirmed on WhatsApp (no Paystack link yet)
 - `/innercircle/` — the Inner Circle: twelve months one to one, open only to Foundation Training graduates (and Dream Job Offer buyers, which includes Foundation)
-- `/masterclass/` — The Remote Job Launchpad: the free weekly Saturday walkthrough (4:00 PM WAT) and its WhatsApp event link, plus the free CV verdict route on WhatsApp (the old Cal.com booking box is gone); the countdown rolls to the next Saturday by itself
+- `/masterclass/` — The Remote Job Launchpad: the free weekly Saturday walkthrough (4:00 PM WAT) and its WhatsApp event link, plus the free CV Scan and a paid-help chat for people who cannot come; the countdown rolls to the next Saturday by itself
 - `/self-learn-vs-foundation-training.html` — the honest seller-written comparison
 - `/about.html` — who runs ERJ, the published figures, what we promise and won't, and how to reach us (linked from every footer as "About ERJ", not from the main menu)
 - `/earlybird.html` — the Foundation Training instalment route

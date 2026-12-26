@@ -1,7 +1,7 @@
 /* ERJ blog · shared behaviour for every post page and the archive (Oct 2026).
    Decorative and additive: the article reads the same without it.
    Reactions and comments go to the official WhatsApp line with a prefilled
-   message (ERJ_CONFIG.messages.blogReact / blogComment), so they reach a
+   message (ERJ_CONFIG.messages.blogReact / blogComment / paidHelp), so they reach a
    person and register as a Lead in erj-track.js. */
 (function () {
   'use strict';
@@ -62,7 +62,7 @@
     if (who) who.insertBefore(el('span', 'pz-av', 'OA'), who.firstChild);
 
     /* reactions, comment, share */
-    var RX = [['🔥', 'Fire'], ['💡', 'Insightful'], ['👏', 'Helpful'], ['🤔', 'I have a question'], ['🚀', 'Doing this today']];
+    var RX = [['🔥', 'Fire'], ['💡', 'Insightful'], ['👏', 'Helpful'], ['🚀', 'Doing this today']];
     var talk = el('section', 'pz-talk');
     talk.setAttribute('aria-label', 'Tell us what you think');
     talk.innerHTML = '<span class="pz-k">Your turn</span><h2>Did this help?</h2>' +
@@ -77,8 +77,8 @@
     });
     talk.appendChild(rx);
     var cm = el('div', 'pz-cm',
-      '<label for="pzCm">Leave a comment or ask a question</label>' +
-      '<textarea id="pzCm" placeholder="What did you think? What are you stuck on?"></textarea>' +
+      '<label for="pzCm">Leave a comment on this post</label>' +
+      '<textarea id="pzCm" placeholder="What did you think?"></textarea>' +
       '<div class="pz-cm-row"><button class="pz-wa" type="button">Send on WhatsApp →</button><small>Opens WhatsApp with your comment ready to send.</small></div>');
     cm.querySelector('button').addEventListener('click', function () {
       var t = cm.querySelector('textarea').value.trim();
@@ -86,6 +86,13 @@
       window.open(wa(fill(msgs.blogComment, { title: title, url: url, comment: t || '(I will type it here)' })), '_blank', 'noopener');
     });
     talk.appendChild(cm);
+    /* help with someone's own search: free checks first, then the paid chat, said plainly */
+    var hp = el('div', 'pz-cm pz-help', '<b>Want help with your own job search?</b>' +
+      '<p class="pz-note">Check yourself free: <a href="' + base + 'diagnose/">diagnosis</a>, <a href="' + base + 'capacityscan/">Capacity Audit</a>, <a href="' + base + 'cvscan/">CV Scan</a>, or the <a href="' + base + 'masterclass/">Saturday Launchpad</a>. ' +
+      'Personal help on WhatsApp is paid, from \u20a630,000 to \u20a6250,000.</p>');
+    var pay = el('a', 'pz-wa', 'Chat about paid help →');
+    pay.href = wa(fill(msgs.paidHelp, { from: title })); pay.target = '_blank'; pay.rel = 'noopener';
+    hp.appendChild(pay); talk.appendChild(hp);
     var sh = el('div', 'pz-share', '<b>Share</b>');
     var enc = encodeURIComponent(url), et = encodeURIComponent(title);
     [['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + url)],
