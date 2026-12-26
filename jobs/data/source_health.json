@@ -447,7 +447,7 @@
   "last_day": "2026-12-26"
  },
  "ashby:Clera": {
-  "read": 306,
+  "read": 307,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-26"
  },
  "micro1": {
-  "read": 351,
+  "read": 344,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-26"
  },
  "board:MyJobMag": {
-  "read": 50,
+  "read": 49,
   "error": null,
   "checked": "2026-12-26",
   "quiet_days": 0,
