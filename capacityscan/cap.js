@@ -204,10 +204,8 @@
     });
     box.appendChild(start);
 
-    var other = el('a', 'csc-ask', 'Not listed? Ask us for a manual audit');
-    other.href = 'https://wa.me/2348032925957?text=' + encodeURIComponent(
-      'CAPACITY AUDIT\n\nMy target role is not in the list. The role I want to be hired for is: ');
-    other.rel = 'noopener'; other.target = '_blank';
+    var other = el('a', 'csc-ask', 'Not listed? Bring it to the free Launchpad');
+    other.href = '../masterclass/';
     box.appendChild(other);
   }
 

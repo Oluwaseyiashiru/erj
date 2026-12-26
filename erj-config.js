@@ -45,12 +45,12 @@
     messages: {
       /* Home page "which is true for you?" answers */
       sprint: 'INTERVIEW SPRINT\n\nRole and company:\nInterview or test date:\nType (interview, test, trial task):\nMy CV: I will attach it here.\n\nPlease send me how to pay and book my two sessions.',
-      shapeInterview: 'INTERVIEW SOON\n\nI have a remote interview or test coming up.\n\nRole and company:\nDate:\nMy CV: I will attach it here.\n\nWhat is the fastest way to prepare this week?',
+      shapeInterview: 'INTERVIEW SOON\n\nI have a remote interview or test coming up.\n\nRole and company:\nDate:\n\nI know personal help is paid, from \u20a630,000 to \u20a6250,000.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts (Foundation Training only)\n\nMy choice (1 or 2): ',
       shapeSponsor: 'ENROL SOMEONE\n\nI want to pay for someone else to join Foundation Training.\n\nTheir name:\nTheir field / current work:\nTheir WhatsApp number:\n\nPlease tell me how to enrol them.',
       /* CV scan result (erj-capture.js). {want} is the option the person tapped; {options} is the lettered list. */
       scanHelp: 'SCORE\n\nHello ERJ \u2014 I scored {score}/10 on the CV scan and I have a question about {want} before I decide.\n\nPoints I did not clear: {defaults}\n\nMy question:\n\nI know personal help is paid.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts (Foundation Training only)\n3. I want to do it myself for now\n\nMy choice (1, 2 or 3): ',
       scanChoose: 'SCORE\n\nHello ERJ \u2014 I scored {score}/10 on the CV scan and I am not sure which of these fits me:\n{options}\n\nPoints I did not clear: {defaults}\n\nMy question:\n\nI know personal help is paid.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts (Foundation Training only)\n3. I want to do it myself for now\n\nMy choice (1, 2 or 3): ',
-      /* Paid help: blog, Launchpad page, diagnosis result and job board. {from} is where the person tapped. Prices must match canon. */
+      /* Paid help: every public page's WhatsApp button that is not for one product. {from} is where the person tapped. Prices must match canon. */
       paidHelp: 'PAID HELP\n\nHello ERJ \u2014 I want your help with my job search. I am writing from: {from}\n\nI know personal help is paid: CV Fix \u20a630,000, or Foundation Training \u20a6250,000.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts (Foundation Training only)\n\nMy choice (1 or 2): \nThe work I do now:\nThe role I want:',
       /* Blog post pages (blog/post.js): a reaction or a comment, sent to the official line. */
       blogReact: 'Hello ERJ \u2014 I just read "{title}" on the blog.\n\nMy reaction: {reaction}\n\n{url}',
@@ -67,7 +67,7 @@
       jobHunter: 'THE JOB HUNTER\n\nPlan: {plan}\n\nFull name:\nTarget role(s):\nCountries / time zones I can work in:\nLowest monthly pay I will accept:\nMy CV: I will attach it here.\n\nPlease send me how to pay and when my shortlist will arrive.',
       jobHunterAsk: 'Hello ERJ \u2014 I am looking at The Job Hunter and I have a question first:\n\n',
       /* Foundation Training page: a question before enrolling. */
-      ftAsk: 'Hello ERJ \u2014 I am looking at Foundation Training and I have a question before I enrol:\n\n',
+      ftAsk: 'Hello ERJ \u2014 I am looking at Foundation Training and I have a question before I enrol.\n\nI know the fee is \u20a6250,000.\n1. I am ready to pay now\n2. I am ready, but I need to pay in parts\n\nMy choice (1 or 2): \nMy question: ',
       careerdevIncluded: 'MENTORINE ACCESS\n\nI am in Foundation Training and I need help activating my included 3-month Mentorine partnership.\n\nFull name:\nEmail:\nWhat happened:'
     },
 
@@ -322,17 +322,22 @@
   };
 })();
 
-/* Job board and diagnosis pages: the round WhatsApp button opens the paid-help message, not an empty chat. */
+/* Public pages: the round WhatsApp button (and any a[data-wa-paid]) opens the paid-help message, not an empty chat.
+   Portals and the unlisted product pages are left out on purpose. */
 (function () {
-  if (typeof document === 'undefined' || !/^\/(jobs|diagnose)\//.test(location.pathname)) return;
+  if (typeof document === 'undefined' || !/^\/(((jobs|diagnose|capacityscan|cvscan|foundationtraining|gift)\/.*)|(index|about|register|testimonials)(\.html)?)?$/.test(location.pathname)) return;
   document.addEventListener('DOMContentLoaded', function () {
-    var a = document.querySelector('a.wa-float');
-    if (!a) return;
-    var from = /^\/diagnose\//.test(location.pathname) ? 'the diagnosis page'
-      : /^\/jobs\/[^/]+\//.test(location.pathname) ? 'this job page, ' + document.title.split(' | ')[0] + '\n' + location.origin + location.pathname
-      : 'the job board';
-    a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(window.ERJ_CONFIG.messages.paidHelp.replace('{from}', function () { return from; }));
-    a.title = 'Chat about paid help';
-    a.setAttribute('aria-label', 'Chat about paid help on WhatsApp');
+    var msgs = window.ERJ_CONFIG.messages;
+    var from = { diagnose: 'the diagnosis page', capacityscan: 'the Capacity Audit', cvscan: 'the CV Scan', foundationtraining: 'the Foundation Training page',
+      about: 'the About page', register: 'the Shop', testimonials: 'the success stories', index: 'the home page', '': 'the home page' }[location.pathname.split(/[/.]/)[1]]
+      || (/^\/jobs\/[^/]+\//.test(location.pathname) ? 'this job page, ' + document.title.split(' | ')[0] + '\n' + location.origin + location.pathname
+      : 'the job board');
+    var text = /^\/gift\//.test(location.pathname) ? msgs.shapeSponsor : msgs.paidHelp.replace('{from}', function () { return from; });
+    document.querySelectorAll('a.wa-float,a[data-wa-paid]').forEach(function (a) {
+      a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(text);
+      if (!a.classList.contains('wa-float')) return;
+      a.title = msgs.shapeSponsor === text ? 'Chat about paying for someone' : 'Chat about paid help';
+      a.setAttribute('aria-label', a.title + ' on WhatsApp');
+    });
   });
 })();
