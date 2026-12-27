@@ -184,7 +184,7 @@
   "last_day": "2026-12-27"
  },
  "greenhouse:cloudflare": {
-  "read": 541,
+  "read": 540,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -407,7 +407,7 @@
   "last_day": "2026-12-27"
  },
  "ashby:kraken.com": {
-  "read": 46,
+  "read": 47,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-27"
  },
  "ashby:Clera": {
-  "read": 281,
+  "read": 278,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -655,7 +655,7 @@
   "last_day": "2026-12-27"
  },
  "breezy:minerva-project": {
-  "read": 2,
+  "read": 1,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-27"
  },
  "micro1": {
-  "read": 340,
+  "read": 336,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-27"
  },
  "board:MyJobMag": {
-  "read": 49,
+  "read": 50,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -1117,7 +1117,7 @@
   "last_day": "2026-12-27"
  },
  "site:https://www.tezera.ai/j": {
-  "read": 8,
+  "read": 7,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-27"
  },
  "workable:toloka-ai": {
-  "read": 4398,
+  "read": 4177,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
