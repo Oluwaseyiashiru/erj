@@ -120,7 +120,7 @@
   "last_day": "2026-12-27"
  },
  "greenhouse:elastic": {
-  "read": 316,
+  "read": 315,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-27"
  },
  "lever:jobgether": {
-  "read": 2394,
+  "read": 2184,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -591,7 +591,7 @@
   "last_day": "2026-12-27"
  },
  "ashby:langchain": {
-  "read": 99,
+  "read": 100,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-27"
  },
  "workable:toloka-ai": {
-  "read": 4177,
+  "read": 4401,
   "error": null,
   "checked": "2026-12-27",
   "quiet_days": 0,
