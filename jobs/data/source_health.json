@@ -16,7 +16,7 @@
   "last_day": "2026-12-28"
  },
  "greenhouse:alpaca": {
-  "read": 72,
+  "read": 71,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -48,7 +48,7 @@
   "last_day": "2026-12-28"
  },
  "greenhouse:okx": {
-  "read": 425,
+  "read": 423,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -104,7 +104,7 @@
   "last_day": "2026-12-28"
  },
  "greenhouse:gitlab": {
-  "read": 245,
+  "read": 244,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-28"
  },
  "greenhouse:elastic": {
-  "read": 315,
+  "read": 312,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-28"
  },
  "greenhouse:cloudflare": {
-  "read": 540,
+  "read": 537,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -263,7 +263,7 @@
   "last_day": "2026-12-28"
  },
  "lever:getwingapp": {
-  "read": 432,
+  "read": 433,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -359,7 +359,7 @@
   "last_day": "2026-12-28"
  },
  "ashby:Scale Army Careers": {
-  "read": 73,
+  "read": 74,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-28"
  },
  "ashby:Clera": {
-  "read": 265,
+  "read": 260,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -567,7 +567,7 @@
   "last_day": "2026-12-28"
  },
  "ashby:n8n": {
-  "read": 77,
+  "read": 78,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -583,7 +583,7 @@
   "last_day": "2026-12-28"
  },
  "ashby:sanity": {
-  "read": 35,
+  "read": 34,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -639,7 +639,7 @@
   "last_day": "2026-12-28"
  },
  "breezy:20four7va": {
-  "read": 96,
+  "read": 97,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -773,7 +773,7 @@
   "last_day": "2026-12-28"
  },
  "workable:gramian": {
-  "read": 104,
+  "read": 115,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -1093,7 +1093,7 @@
   "last_day": "2026-12-28"
  },
  "workable:snap-dental-labs": {
-  "read": 43,
+  "read": 49,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-28"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 50,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -1189,7 +1189,7 @@
   "last_day": "2026-12-28"
  },
  "ashby:wetravel": {
-  "read": 21,
+  "read": 19,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-28"
  },
  "workable:toloka-ai": {
-  "read": 4266,
+  "read": 4370,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,
@@ -1269,7 +1269,7 @@
   "last_day": "2026-12-28"
  },
  "greenhouse:boosta": {
-  "read": 44,
+  "read": 41,
   "error": null,
   "checked": "2026-12-28",
   "quiet_days": 0,

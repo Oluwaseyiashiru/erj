@@ -44464,6 +44464,64 @@
    "confirmed": "2026-12-23",
    "closed": "2026-12-28",
    "closed_reason": "older than the board's age limit"
+  },
+  {
+   "id": "b71ba7daa9",
+   "title": "Engineering PhD",
+   "company": "micro1",
+   "region": "Remote — worldwide (micro1 global expert network)",
+   "type": "Contract",
+   "experience": "Not stated",
+   "salary": "$80 – $95 / hour",
+   "bullets": [
+    "PhD",
+    "Mechanichal Engineering",
+    "Electrical Engineer",
+    "Chemical Engineer"
+   ],
+   "apply": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520?referralCode=d3605f74-92f0-4f1c-b8e2-4ab757bffc26&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2026-12-28",
+   "deadline": null,
+   "checked": "2026-12-28",
+   "added": "2026-12-28",
+   "listed": "2026-12-28",
+   "source": "micro1 (ERJ referral)",
+   "origin": "feed",
+   "ats_id": "02dcb4aa-20c7-42c1-9f15-275f34d97520",
+   "family": "Tech & IT",
+   "why": "The job page opens this role worldwide, so you can apply from Nigeria, and pays in foreign currency ($80 – $95 / hour). Contract work: a fast way to earn a first remote reference.",
+   "direct": false,
+   "closed": "2026-12-28",
+   "closed_reason": "page does not say Nigeria, Africa or worldwide"
+  },
+  {
+   "id": "c0d40c774f",
+   "title": "General Counsel",
+   "company": "micro1",
+   "region": "Remote — worldwide (micro1 global expert network)",
+   "type": "Contract",
+   "experience": "Not stated",
+   "salary": "$90 – $110 / hour",
+   "bullets": [
+    "Contract Drafting",
+    "Contract Negotiation",
+    "Redline",
+    "Non-disclosure agreement"
+   ],
+   "apply": "https://jobs.micro1.ai/post/ffd98004-ff80-4c36-9cf5-0b225fb46f2b?referralCode=d3605f74-92f0-4f1c-b8e2-4ab757bffc26&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2026-12-28",
+   "deadline": null,
+   "checked": "2026-12-28",
+   "added": "2026-12-28",
+   "listed": "2026-12-28",
+   "source": "micro1 (ERJ referral)",
+   "origin": "feed",
+   "ats_id": "ffd98004-ff80-4c36-9cf5-0b225fb46f2b",
+   "family": "Legal",
+   "why": "The job page opens this role worldwide, so you can apply from Nigeria, and pays in foreign currency ($90 – $110 / hour). Contract work: a fast way to earn a first remote reference.",
+   "direct": false,
+   "closed": "2026-12-28",
+   "closed_reason": "limited to another country: United States, Remote"
   }
  ]
 }
