@@ -64,7 +64,7 @@
   "last_day": "2026-12-29"
  },
  "greenhouse:primexbt": {
-  "read": 22,
+  "read": 21,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -96,7 +96,7 @@
   "last_day": "2026-12-29"
  },
  "greenhouse:utilityprofit": {
-  "read": 3,
+  "read": 5,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-29"
  },
  "greenhouse:elastic": {
-  "read": 312,
+  "read": 298,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -176,7 +176,7 @@
   "last_day": "2026-12-29"
  },
  "greenhouse:grafanalabs": {
-  "read": 92,
+  "read": 91,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-29"
  },
  "greenhouse:cloudflare": {
-  "read": 535,
+  "read": 534,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -215,7 +215,7 @@
   "last_day": "2026-12-29"
  },
  "greenhouse:nysonian": {
-  "read": 15,
+  "read": 16,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-29"
  },
  "lever:weloglobal": {
-  "read": 386,
+  "read": 387,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-29"
  },
  "lever:jobgether": {
-  "read": 1907,
+  "read": 1913,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -311,7 +311,7 @@
   "last_day": "2026-12-29"
  },
  "lever:toptal": {
-  "read": 11,
+  "read": 10,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -359,7 +359,7 @@
   "last_day": "2026-12-29"
  },
  "ashby:Scale Army Careers": {
-  "read": 73,
+  "read": 76,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -391,7 +391,7 @@
   "last_day": "2026-12-29"
  },
  "ashby:the-global-talent-co": {
-  "read": 22,
+  "read": 23,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -407,7 +407,7 @@
   "last_day": "2026-12-29"
  },
  "ashby:kraken.com": {
-  "read": 47,
+  "read": 46,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-29"
  },
  "ashby:Clera": {
-  "read": 259,
+  "read": 242,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -639,7 +639,7 @@
   "last_day": "2026-12-29"
  },
  "breezy:20four7va": {
-  "read": 97,
+  "read": 98,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -647,7 +647,7 @@
   "last_day": "2026-12-29"
  },
  "breezy:atlasbrands": {
-  "read": 3,
+  "read": 2,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -891,7 +891,7 @@
   "last_day": "2026-12-29"
  },
  "workable:hire-overseas": {
-  "read": 545,
+  "read": 521,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -930,7 +930,7 @@
   "last_day": "2026-12-29"
  },
  "workable:scalesource-1": {
-  "read": 100,
+  "read": 148,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -953,8 +953,8 @@
   "last_day": "2026-12-29"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 3,
-  "error": null,
+  "read": 0,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests",
   "checked": "2026-12-29",
   "quiet_days": 0,
   "last_day": "2026-12-29",
@@ -997,7 +997,7 @@
   "last_day": "2026-12-29"
  },
  "micro1": {
-  "read": 327,
+  "read": 324,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1005,7 +1005,7 @@
   "last_ok": "2026-12-29"
  },
  "greenhouse:globalli": {
-  "read": 16,
+  "read": 17,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1061,7 +1061,7 @@
   "last_day": "2026-12-29"
  },
  "workable:pavago": {
-  "read": 2601,
+  "read": 2606,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-29"
  },
  "board:MyJobMag": {
-  "read": 52,
+  "read": 48,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-29"
  },
  "board:Moledao": {
-  "read": 34,
+  "read": 33,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1117,7 +1117,7 @@
   "last_day": "2026-12-29"
  },
  "site:https://www.tezera.ai/j": {
-  "read": 6,
+  "read": 9,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1157,7 +1157,7 @@
   "last_day": "2026-12-29"
  },
  "ashby:vio": {
-  "read": 6,
+  "read": 5,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-29"
  },
  "workable:toloka-ai": {
-  "read": 4120,
+  "read": 4230,
   "error": null,
   "checked": "2026-12-29",
   "quiet_days": 0,
