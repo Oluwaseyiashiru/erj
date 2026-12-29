@@ -2,1286 +2,1286 @@
  "Remotive": {
   "read": 10,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "We Work Remotely": {
   "read": 100,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:alpaca": {
-  "read": 71,
+  "read": 70,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:alu": {
   "read": 32,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:canonical": {
   "read": 319,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:givedirectly": {
   "read": 24,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:okx": {
   "read": 423,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:techstars57": {
   "read": 3,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:primexbt": {
   "read": 22,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:alxafrica": {
   "read": 14,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:moniepoint": {
   "read": 52,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:remotasks": {
   "read": 2,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:utilityprofit": {
   "read": 3,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:gitlab": {
   "read": 244,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:wikimedia": {
   "read": 17,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:elastic": {
-  "read": 312,
+  "read": 311,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:consensys": {
   "read": 9,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:invisibletech": {
   "read": 20,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:turing": {
   "read": 31,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:sourcegraph91": {
   "read": 8,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:gemini": {
   "read": 5,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:duolingo": {
   "read": 61,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:grafanalabs": {
-  "read": 97,
+  "read": 92,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:cloudflare": {
-  "read": 537,
+  "read": 536,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:datadog": {
   "read": 374,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:mozilla": {
   "read": 129,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:5ca": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "greenhouse:nysonian": {
   "read": 15,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:sandtechholdingslimited": {
   "read": 32,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:educate": {
   "read": 12,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:raya": {
   "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:weloglobal": {
   "read": 396,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:binance": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:getwingapp": {
   "read": 433,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:assist-world": {
   "read": 47,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:jobgether": {
-  "read": 2360,
+  "read": 1729,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:rws": {
   "read": 135,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:vrchat": {
   "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:epoch-ai": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:toptal": {
   "read": 11,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:outreach": {
   "read": 14,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:metabase": {
   "read": 21,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:soum": {
   "read": 14,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:caliza-financial-technologies": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "lever:superside": {
   "read": 11,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:Scale Army Careers": {
-  "read": 74,
+  "read": 73,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:M-KOPA": {
   "read": 47,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:g2i": {
-  "read": 24,
+  "read": 31,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:hirehangar": {
   "read": 128,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:the-global-talent-co": {
   "read": 22,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:trust-wallet": {
   "read": 8,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:kraken.com": {
   "read": 47,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:finagra": {
   "read": 9,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:tem": {
   "read": 17,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:aghanim": {
   "read": 28,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:hercules": {
   "read": 33,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:Clera": {
   "read": 260,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:bjakcareer": {
   "read": 1543,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:centreforeffectivealtruism": {
   "read": 7,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:supabase": {
-  "read": 77,
+  "read": 76,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:brainbaselabs": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:oyster": {
   "read": 15,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:talentpop": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:lilt-production": {
   "read": 447,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:careerswift.ai": {
   "read": 19,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:gismart": {
   "read": 5,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:omniscient": {
   "read": 5,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:simplestudy": {
   "read": 7,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:todoist-inc": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 6,
+  "checked": "2026-12-29",
+  "quiet_days": 7,
   "last_ok": "2026-12-22",
-  "last_day": "2026-12-28"
+  "last_day": "2026-12-29"
  },
  "ashby:zapier": {
   "read": 2,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:posthog": {
   "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:n8n": {
   "read": 78,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:airbyte": {
   "read": 8,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:sanity": {
   "read": 34,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:langchain": {
   "read": 100,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:replit": {
   "read": 31,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:linear": {
-  "read": 30,
+  "read": 31,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:clipboard": {
   "read": 31,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:goodstack": {
   "read": 8,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:rwazi": {
   "read": 25,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:20four7va": {
   "read": 97,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:atlasbrands": {
   "read": 3,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:minerva-project": {
   "read": 1,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:social-discovery-ventures": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "breezy:awarri": {
   "read": 1,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:veta-virtual-inc": {
   "read": 19,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:laulau": {
   "read": 14,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:yellow-labs-software-inc": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "breezy:startupblink": {
   "read": 3,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:census": {
   "read": 12,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:bask-health-1": {
   "read": 580,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:atleanworld": {
   "read": 246,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:gigmos": {
   "read": 3,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:openfn": {
   "read": 28,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:renmoney": {
   "read": 103,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:huzzle": {
   "read": 2243,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:helium-health": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:gramian": {
-  "read": 115,
+  "read": 106,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:bothmade": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:chemin": {
   "read": 54,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:sweat-pants-agency": {
   "read": 223,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:tyk-technologies": {
   "read": 20,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:huggingface": {
   "read": 7,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:toggl": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:flutterwave": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:kuda": {
   "read": 2,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:chipper": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:andela": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:hotjar": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:paystack": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:remote-crew": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:arc": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:awesomic": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:hire-overseas": {
-  "read": 539,
+  "read": 545,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:pearltalent": {
   "read": 252,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:town-web": {
   "read": 7,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:remotepass": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workable:intellecthq": {
   "read": 398,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:scalesource-1": {
-  "read": 78,
+  "read": 82,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "bamboohr:amini": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "jazzhr:umbrellabpo": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
   "read": 0,
   "error": "HTTPError: HTTP Error 429: Too Many Requests",
-  "checked": "2026-12-28",
-  "quiet_days": 2,
-  "last_day": "2026-12-28",
+  "checked": "2026-12-29",
+  "quiet_days": 3,
+  "last_day": "2026-12-29",
   "last_ok": "2026-12-26"
  },
  "Remotiko": {
   "read": 298,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "site:https://www.vtnation.com/careers/": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "site:https://www.kashiahq.com/careers/": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "site:https://openhillglobal.com/careers": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "site:https://10alytics.io/careers": {
   "read": 0,
   "error": null,
-  "checked": "2026-12-28",
-  "quiet_days": 7,
-  "last_day": "2026-12-28"
+  "checked": "2026-12-29",
+  "quiet_days": 8,
+  "last_day": "2026-12-29"
  },
  "micro1": {
-  "read": 328,
+  "read": 324,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_day": "2026-12-28",
-  "last_ok": "2026-12-28"
+  "last_day": "2026-12-29",
+  "last_ok": "2026-12-29"
  },
  "greenhouse:globalli": {
   "read": 16,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:oneacrefund": {
   "read": 54,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:futuremedia": {
   "read": 5,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:circle": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:mati-carbon": {
   "read": 8,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:talentsafari": {
   "read": 21,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "breezy:euler": {
   "read": 20,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:pavago": {
-  "read": 2626,
+  "read": 2601,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:matific": {
   "read": 13,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:chaingpt": {
   "read": 64,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:ratehawk": {
-  "read": 21,
+  "read": 23,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:snap-dental-labs": {
   "read": 49,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "board:MyJobMag": {
-  "read": 50,
+  "read": 49,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "board:Moledao": {
   "read": 38,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "site:https://www.tezera.ai/j": {
-  "read": 7,
+  "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:b12": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:duck-duck-go": {
   "read": 7,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:GR8-TECH": {
-  "read": 40,
+  "read": 42,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:colonist": {
   "read": 1,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:vio": {
   "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:eneba": {
   "read": 24,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:kit": {
   "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:quora": {
   "read": 6,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "ashby:wetravel": {
-  "read": 19,
+  "read": 20,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:toloka-ai": {
-  "read": 4370,
+  "read": 4377,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "workable:coconutva": {
   "read": 31,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "bamboohr:bitrise": {
   "read": 8,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "bamboohr:stellartech": {
-  "read": 14,
+  "read": 13,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "jazzhr:stormideas": {
   "read": 1,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "jazzhr:pomelohq": {
   "read": 10,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "site:https://virtasant.teamtailor.com/jobs": {
-  "read": 19,
+  "read": 20,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "site:https://utorg.teamtailor.com/jobs": {
   "read": 4,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "site:https://lovon.app/careers": {
   "read": 2,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:boosta": {
   "read": 41,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  },
  "greenhouse:agency": {
   "read": 817,
   "error": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "quiet_days": 0,
-  "last_ok": "2026-12-28",
-  "last_day": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "last_day": "2026-12-29"
  }
 }
