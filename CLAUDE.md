@@ -252,9 +252,9 @@ precached; keep it free of shared scripts so it renders with no network.
   board's card styles) and `jobs/data/live.json`, and keeps live job pages in
   `sitemap.xml`. Job pages take their head, menu and footer from
   `jobs/index.html`, so never edit them by hand: change the board or
-  `job_page()`. Shared links point to the job page with UTM tags; the share
-  button alternates Option A (`TEMPLATE`) and E (`TEMPLATE_E`) by Lagos day
-  from `E_FROM` in the board script.
+  `job_page()`. Shared links point to the job page with UTM tags. There is
+  one share format (`TEMPLATE`): our job page link on line two, the company link
+  near the end.
 - The early bird (`earlybird.html`) always moves straight on to the next
   cohort the moment the current cohort's instalment window closes. The page
   carries the next cohort's version in `<template id="ebNext">` and its
@@ -274,10 +274,10 @@ precached; keep it free of shared scripts so it renders with no network.
 - Blog posts are scheduled by date (Africa/Lagos, WAT). Each post has one
   conversion job (diagnose, CV scan, Launchpad, a named product).
 - AUDIT (a private review of someone's search) is only for Foundation Training
-  participants and above. Free routes that used to say "send AUDIT" (job
-  listings, the diagnosis, Start Here, Free For You) now point to the
-  Launchpad, where CVs are audited live. The job listing footer lives in
-  `TEMPLATE` in `jobboard.py`; change it there, then run `jobboard.py build`.
+  participants and above. Free routes that used to say "send AUDIT" (the
+  diagnosis, Start Here, Free For You) now point to the Launchpad, where CVs are
+  audited live. A shared job offers the free CV check on its job page. That text
+  lives in `TEMPLATE` in `jobboard.py`; change it there, then run `jobboard.py build`.
 
 - **Public contact:** the official WhatsApp line and `info@everythingremotejob.com`
   (`canon.lines.email`). Every footer carries the email and an "About ERJ" link

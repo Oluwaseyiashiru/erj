@@ -127,37 +127,10 @@ FAMILY_RULES = [
     ("Tech & IT", r"\b(engineer|developer|devops|sre\b|software|frontend|front-end|backend|back-end|full ?stack|qa\b|test(er|ing)|security|cloud|it\b|sysadmin|network|mobile|android|ios|web)"),
 ]
 
-# Every listing's "unsure you qualify?" line sends people to the free Saturday
-# Launchpad, where CVs are audited live. AUDIT itself is for Foundation Training
-# participants and above, so no listing offers a private check any more.
-LAUNCHPAD_URL = "https://everythingremotejob.com/masterclass/"
-
+# The one format for a shared job (owner's choice, 30 Dec 2026, after the share test):
+# the ERJ job page on line two, the company link near the end. The share button puts
+# the tagged job-page link where %URL% stands.
 TEMPLATE = (
-    "👨🏽‍💻 JOB TITLE: {title}\n\n"
-    "🏢 Company: {company}\n"
-    "🌍 Remote Region: {region}\n"
-    "🇳🇬 Nigeria Eligible: YES\n"
-    "⏰ Job Type: {jtype}\n\n"
-    "💼 Experience: {experience}\n"
-    "💰 Salary: {salary}\n\n"
-    "📌 WHAT THEY'RE LOOKING FOR\n"
-    "{bullets}\n\n"
-    "*WHY IT MADE THE BOARD*\n"
-    "{why}\n\n"
-    "🔗 APPLY HERE:\n"
-    "{apply}\n"
-    "———\n\n"
-    "🙋🏽‍♂️ *Unsure whether you qualify for this role?* Register to join the next Launchpad, "
-    "where we audit your CV live and tell you what is wrong. It is free: {launchpad}\n\n"
-    "Everything Remote Job\n"
-    "Work Beyond Borders."
-)
-
-
-# Option E of the share test (Roast Room, 17 Dec 2026): the ERJ job page moves to
-# line two with a reason to click, the company link stays. The share button puts
-# the tagged job-page link where %URL% stands and alternates E with TEMPLATE by day.
-TEMPLATE_E = (
     "👨🏽‍💻 *{title}* at {company}\n"
     "👉🏽 Free CV check for this role + similar jobs: %URL%\n\n"
     "🌍 Remote Region: {region}\n"
@@ -552,16 +525,8 @@ def finalise(j, cfg):
     return j
 
 
-def copy_text(j, cfg):
+def copy_text(j):
     return TEMPLATE.format(
-        title=j["title"], company=j["company"], region=j["region"], jtype=j["type"],
-        experience=j["experience"], salary=j["salary"],
-        bullets="\n".join("◽ " + b for b in j["bullets"]),
-        why=j["why"], apply=j["apply"], launchpad=LAUNCHPAD_URL)
-
-
-def copy_text_e(j):
-    return TEMPLATE_E.format(
         title=j["title"], company=j["company"], region=j["region"], jtype=j["type"],
         experience=j["experience"], salary=j["salary"],
         bullets="\n".join("◽ " + b for b in j["bullets"]),
@@ -2491,7 +2456,7 @@ def render(cfg):
     key = lambda j: (board_date(j) >= week, j.get("added", ""), board_date(j))
     live.sort(key=key, reverse=True)
     cards = "\n".join(card(j, cfg) for j in live)
-    payload = {j["id"]: {"t": copy_text(j, cfg), "e": copy_text_e(j), "title": j["title"], "company": j["company"]} for j in live}
+    payload = {j["id"]: {"t": copy_text(j), "title": j["title"], "company": j["company"]} for j in live}
     fams = [f for f in FAMILIES if any(j["family"] == f for j in live)]
     counts = {f: sum(1 for j in live if j["family"] == f) for f in fams}
     empty = '<p class="jb-empty">No live roles right now. New ones are added twice a day.</p>' if not live else ""
