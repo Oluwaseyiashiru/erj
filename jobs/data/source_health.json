@@ -16,7 +16,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:alpaca": {
-  "read": 69,
+  "read": 68,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -48,7 +48,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:okx": {
-  "read": 418,
+  "read": 420,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -64,7 +64,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:primexbt": {
-  "read": 21,
+  "read": 20,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:elastic": {
-  "read": 297,
+  "read": 296,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -144,7 +144,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:turing": {
-  "read": 31,
+  "read": 30,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -200,7 +200,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:mozilla": {
-  "read": 129,
+  "read": 119,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-30"
  },
  "lever:weloglobal": {
-  "read": 387,
+  "read": 385,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -263,7 +263,7 @@
   "last_day": "2026-12-30"
  },
  "lever:getwingapp": {
-  "read": 450,
+  "read": 449,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-30"
  },
  "lever:jobgether": {
-  "read": 1440,
+  "read": 1475,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -287,7 +287,7 @@
   "last_day": "2026-12-30"
  },
  "lever:rws": {
-  "read": 136,
+  "read": 111,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -359,7 +359,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:Scale Army Careers": {
-  "read": 76,
+  "read": 77,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -375,7 +375,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:g2i": {
-  "read": 31,
+  "read": 38,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -407,7 +407,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:kraken.com": {
-  "read": 46,
+  "read": 47,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:Clera": {
-  "read": 242,
+  "read": 241,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -583,7 +583,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:sanity": {
-  "read": 34,
+  "read": 33,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -615,7 +615,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:clipboard": {
-  "read": 32,
+  "read": 30,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -639,7 +639,7 @@
   "last_day": "2026-12-30"
  },
  "breezy:20four7va": {
-  "read": 101,
+  "read": 100,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -647,7 +647,7 @@
   "last_day": "2026-12-30"
  },
  "breezy:atlasbrands": {
-  "read": 2,
+  "read": 1,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -733,7 +733,7 @@
   "last_day": "2026-12-30"
  },
  "workable:gigmos": {
-  "read": 0,
+  "read": 2,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -899,7 +899,7 @@
   "last_day": "2026-12-30"
  },
  "workable:pearltalent": {
-  "read": 183,
+  "read": 182,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-30"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 51,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1141,7 +1141,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:GR8-TECH": {
-  "read": 42,
+  "read": 38,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1189,7 +1189,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:wetravel": {
-  "read": 20,
+  "read": 15,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1205,7 +1205,7 @@
   "last_day": "2026-12-30"
  },
  "workable:coconutva": {
-  "read": 31,
+  "read": 30,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1269,7 +1269,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:boosta": {
-  "read": 41,
+  "read": 38,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
