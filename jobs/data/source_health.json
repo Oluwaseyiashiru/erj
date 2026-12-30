@@ -48,7 +48,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:okx": {
-  "read": 421,
+  "read": 418,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -80,7 +80,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:moniepoint": {
-  "read": 48,
+  "read": 52,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:elastic": {
-  "read": 296,
+  "read": 297,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -192,7 +192,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:datadog": {
-  "read": 374,
+  "read": 373,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-30"
  },
  "lever:weloglobal": {
-  "read": 386,
+  "read": 387,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-30"
  },
  "lever:jobgether": {
-  "read": 1256,
+  "read": 1440,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -487,7 +487,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:oyster": {
-  "read": 16,
+  "read": 15,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -733,7 +733,7 @@
   "last_day": "2026-12-30"
  },
  "workable:gigmos": {
-  "read": 1,
+  "read": 0,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -961,7 +961,7 @@
   "last_ok": "2026-12-29"
  },
  "Remotiko": {
-  "read": 298,
+  "read": 297,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2026-12-30"
  },
  "micro1": {
-  "read": 320,
+  "read": 321,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1061,7 +1061,7 @@
   "last_day": "2026-12-30"
  },
  "workable:pavago": {
-  "read": 2608,
+  "read": 2610,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-30"
  },
  "board:MyJobMag": {
-  "read": 49,
+  "read": 48,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-30"
  },
  "board:Moledao": {
-  "read": 33,
+  "read": 34,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1165,7 +1165,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:eneba": {
-  "read": 24,
+  "read": 23,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-30"
  },
  "workable:toloka-ai": {
-  "read": 4230,
+  "read": 4234,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1245,7 +1245,7 @@
   "last_day": "2026-12-30"
  },
  "site:https://virtasant.teamtailor.com/jobs": {
-  "read": 20,
+  "read": 19,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1269,7 +1269,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:boosta": {
-  "read": 42,
+  "read": 41,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
