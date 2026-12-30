@@ -48,7 +48,7 @@
   "last_day": "2026-12-30"
  },
  "greenhouse:okx": {
-  "read": 422,
+  "read": 421,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-30"
  },
  "lever:weloglobal": {
-  "read": 387,
+  "read": 386,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -263,7 +263,7 @@
   "last_day": "2026-12-30"
  },
  "lever:getwingapp": {
-  "read": 433,
+  "read": 450,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-30"
  },
  "lever:jobgether": {
-  "read": 1224,
+  "read": 1256,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -287,7 +287,7 @@
   "last_day": "2026-12-30"
  },
  "lever:rws": {
-  "read": 135,
+  "read": 136,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -455,7 +455,7 @@
   "last_day": "2026-12-30"
  },
  "ashby:bjakcareer": {
-  "read": 1543,
+  "read": 1545,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-30"
  },
  "board:MyJobMag": {
-  "read": 47,
+  "read": 49,
   "error": null,
   "checked": "2026-12-30",
   "quiet_days": 0,
