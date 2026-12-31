@@ -197,6 +197,7 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 - `/launch/` — the September 2026 book launch has passed; the page now forwards to `/fromintenttooffer/` (kept so shared links still work, `noindex`, not in the sitemap)
 - `/selflearn/` — the self-paced Stages 1–4 pack
 - `/foundationtraining/` — live Foundation Training
+- `/beforeyoupay/` — ten questions to ask any remote job service, with our own answers; keep its prices, refund and 90-day terms the same as the product pages
 - `/jobapplication/` — retired; sends visitors to `/jobhunter/`
 - `/interviewsprint/` — The Interview Sprint: two one-to-one sessions before a booked interview or test (₦40,000, transfer + WhatsApp)
 - `/gift/` — Enrol someone else: a sponsor pays Foundation Training for another person; stage updates to the sponsor only with the participant's permission
