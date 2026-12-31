@@ -120,7 +120,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:elastic": {
-  "read": 295,
+  "read": 294,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:cloudflare": {
-  "read": 533,
+  "read": 531,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-31"
  },
  "lever:weloglobal": {
-  "read": 383,
+  "read": 382,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-31"
  },
  "lever:jobgether": {
-  "read": 1159,
+  "read": 1237,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -335,7 +335,7 @@
   "last_day": "2026-12-31"
  },
  "lever:soum": {
-  "read": 14,
+  "read": 15,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -407,7 +407,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:kraken.com": {
-  "read": 49,
+  "read": 44,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -953,8 +953,8 @@
   "last_day": "2026-12-31"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 3,
-  "error": null,
+  "read": 0,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests",
   "checked": "2026-12-31",
   "quiet_days": 0,
   "last_day": "2026-12-31",
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-31"
  },
  "board:Moledao": {
-  "read": 32,
+  "read": 34,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-31"
  },
  "workable:toloka-ai": {
-  "read": 4222,
+  "read": 4156,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1269,7 +1269,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:boosta": {
-  "read": 38,
+  "read": 37,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
