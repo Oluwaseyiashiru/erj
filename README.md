@@ -88,14 +88,16 @@ The Cohort 14 instalment window runs from 30 November to Saturday 19 December 20
 
 Any page still advertising an open instalment window after that date is stale and must be corrected.
 
-> **Note for future cohorts:** the ₦50,000 reservation mechanic used by the previous cohort has been retired. ₦50,000 is the price of an unrelated product, The Job Hunter's One Hunt. Do not reintroduce reservation copy at that figure.
+> **Note for future cohorts:** the seat reservation fee used by an earlier cohort has been retired. Do not bring it back.
 
-## The store — two doors on sale (22 December 2026 to 22 March 2027)
+## The store — what is on sale (until 22 March 2027)
 
-Only **Remote Job Foundation Training** (₦250,000) and **CV Fix** (₦30,000) are on sale (`canon.onSale`). Every other product below is off the public site: no menu, card, blog post or footer names it. Nothing was redesigned or deleted. Each product page is unchanged at its own address, and the original shop is at `register-full.html`; send those links by hand when a product suits someone. They carry `noindex`, are not in `sitemap.xml`, and anyone holding a link can still open and buy.
+Only **Remote Job Foundation Training** (₦250,000), **CV Fix** (₦30,000) and **The Job Hunter** (One Hunt ₦65,000, Hunt Month ₦120,000) are on sale (`canon.onSale`). Every other product below is off the public site: no menu, card, blog post or footer names it. Nothing was redesigned or deleted. Each product page is unchanged at its own address, and the original shop is at `register-full.html`; send those links by hand when a product suits someone. They carry `noindex`, are not in `sitemap.xml`, and anyone holding a link can still open and buy.
 
 The whole site as it stood is on the branch `original-site-2026-12-22`. To bring a product back: put its card in `register.html`, its line in `erj-nav.js` and its id in `canon.onSale`, switch its page back to `index,follow` and add it to `sitemap.xml`. Nine blog posts written about these products are unlisted the same way; their entries are in that branch's `blog.html`.
 
+- **Retired:** the Placement Engine and the Dream Job Offer. ERJ prepares applications and LinkedIn drafts; the buyer submits and edits. `/jobapplication/` sends visitors to `/jobhunter/`.
+- **Job Hunter credit:** the full ₦65,000 (One Hunt) comes off Foundation Training when the buyer joins within 30 days.
 - **CV Fix credit:** the full ₦30,000 comes off Foundation Training when the buyer joins within 7 days. At most 10 CV Fixes a month.
 - **Proof line:** the site states how many people were trained (462+). It states no placed count unless a list of names backs it.
 
@@ -111,7 +113,7 @@ This is the full catalogue, shown at `register-full.html`.
 | Google Search: Best Kept Open Secret (book) | ₦5,000 | Supply — carries the **Start here** badge |
 | The CV Engine | ₦5,000 / month | Representation — the instrument, operated by you |
 | From Intent to Offer (book) | ₦15,000 | The whole method — eighteen chapters, six appendices, instant download |
-| The Job Hunter — One Hunt | ₦50,000 | Aim and Supply — up to 25 roles open to Nigeria scored against the CV, application packs for the top 3; ERJ prepares, the buyer submits |
+| The Job Hunter — One Hunt | ₦65,000 | Aim and Supply — up to 25 roles open to Nigeria scored against the CV, application packs for the top 3 and a LinkedIn draft; ERJ prepares, the buyer submits |
 | The Job Hunter — Hunt Month | ₦120,000 | The same, weekly for 30 days, up to 20 packs; one payment, no auto-renew |
 | Mentorine Year Partner | ₦15,000 | Capacity — every course at The Mentorine School for 365 days; paid on Mentorine's Paystack, code emailed by Mentorine |
 | CV Fix — one CV, one field | ₦30,000 | Representation — the same work, done for you once |
@@ -123,8 +125,6 @@ This is the full catalogue, shown at `register-full.html`.
 | Stage 2 — The Digital Toolkit | ₦130,000 | Capacity |
 | Remote Job Foundation Training (Cohort 14) | ₦250,000 | Capacity, Supply, Representation, Aim |
 | The Inner Circle — 12 months 1:1, Foundation alumni only | ₦250,000 a year | Conversion |
-| Done-For-You Placement Engine — Stage 5 | ₦300,000 | Supply, Representation, Aim |
-| Get Your Dream Job Offer — Stages 1–5 | ₦500,000 | The full route |
 
 Struck-through figures are genuine separate-purchase totals, not invented anchors. They may only be shown where the higher figure is what the same contents actually cost bought individually.
 
@@ -132,7 +132,7 @@ Struck-through figures are genuine separate-purchase totals, not invented anchor
 
 The full **₦35,000** paid for the Self-Learn Pack is credited against Remote Job Foundation Training when the buyer upgrades **within 90 days** of purchase. Foundation then costs **₦215,000**.
 
-- Applies to Foundation Training only — never Stage 5, the Inner Circle or Dream Job Offer
+- Applies to Foundation Training only — never the Inner Circle
 - One per person, non-transferable, evidenced by the Selar receipt
 - Combines with the instalment route, which changes timing rather than price
 - Always described as a **credit**, never as a discount
@@ -150,7 +150,7 @@ There are two routes:
 | Remote Job Foundation Training, Stages 1–4 | The Foundation fee; the benefit is included | ERJ training plus a 3-month Mentorine partnership (every course, ₦5,000 value) |
 | Mentorine Year Partner | ₦15,000, separately | Every course for a year, through the learning portal at The Mentorine School |
 
-- **Who gets the included benefit:** everyone who pays for Foundation Training, and Get Your Dream Job Offer buyers because that bundle contains Foundation Training. Single stages and the Self-Learn Pack do not include it.
+- **Who gets the included benefit:** everyone who pays for Foundation Training. Single stages and the Self-Learn Pack do not include it.
 - **The assessment decides the use, not the eligibility.** A capacity gap gets assigned learning and practical work; sufficient capacity means ERJ prioritises the other gaps and the access stays available.
 - **Scope:** every course at The Mentorine School, with roadmaps and practical exercises. Live mentoring is not promised.
 - **Clock:** 3 months (90 days) from the participant's first activation; the Mentorine dashboard shows the days left.
@@ -197,11 +197,11 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 - `/launch/` — the September 2026 book launch has passed; the page now forwards to `/fromintenttooffer/` (kept so shared links still work, `noindex`, not in the sitemap)
 - `/selflearn/` — the self-paced Stages 1–4 pack
 - `/foundationtraining/` — live Foundation Training
-- `/jobapplication/` — Done-For-You application and placement services
+- `/jobapplication/` — retired; sends visitors to `/jobhunter/`
 - `/interviewsprint/` — The Interview Sprint: two one-to-one sessions before a booked interview or test (₦40,000, transfer + WhatsApp)
 - `/gift/` — Enrol someone else: a sponsor pays Foundation Training for another person; stage updates to the sponsor only with the participant's permission
 - `/jobhunter/` — The Job Hunter: roles scored against the CV and applications prepared, checked by a person; the buyer submits. Paid by transfer, confirmed on WhatsApp (no Paystack link yet)
-- `/innercircle/` — the Inner Circle: twelve months one to one, open only to Foundation Training graduates (and Dream Job Offer buyers, which includes Foundation)
+- `/innercircle/` — the Inner Circle: twelve months one to one, open only to Foundation Training graduates
 - `/masterclass/` — The Remote Job Launchpad: the free weekly Saturday walkthrough (4:00 PM WAT) and its WhatsApp event link, plus the free CV Scan and a paid-help chat for people who cannot come; the countdown rolls to the next Saturday by itself
 - `/self-learn-vs-foundation-training.html` — the honest seller-written comparison
 - `/about.html` — who runs ERJ, the published figures, what we promise and won't, and how to reach us (linked from every footer as "About ERJ", not from the main menu)

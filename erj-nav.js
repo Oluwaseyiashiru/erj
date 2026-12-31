@@ -51,6 +51,7 @@
                 { heading: 'Done for you', sub: 'We do it for you' },
                 { label: 'Remote Job Board', href: 'jobs/', keys: ['jobboard'], free: true },
                 { label: 'CV Fix', href: 'register.html#cvfix', keys: [] },
+                { label: 'The Job Hunter', href: 'jobhunter/', keys: ['jobhunter'] },
                 { all: true, label: 'Not sure? Your starting line', href: 'starthere.html' }
             ]
         },
