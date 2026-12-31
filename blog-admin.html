@@ -403,20 +403,9 @@ html[data-theme="day"] .erj-mark-day{display:block!important;}</style>
 </div>
 <!-- TOAST -->
 <div class="toast-ct" id="toastCt"></div>
+<script src="erj-portal.js?v=20261231a"></script>
 <script>
-/* ════════════════════════════════════════
-   AUTH CHECK
-══════════════════════════════════════════ */
-(function() {
-  const raw = localStorage.getItem('rjm_session');
-  if (!raw) { window.location.href = 'login.html'; return; }
-  try {
-    const s = JSON.parse(raw);
-    if (s.role !== 'admin' && s.role !== 'instructor') {
-      window.location.href = 'login.html'; return;
-    }
-  } catch { window.location.href = 'login.html'; }
-})();
+ERJP.guard(['admin', 'instructor'], 'blog').catch(function () {});
 
 /* ════════════════════════════════════════
    DATA
