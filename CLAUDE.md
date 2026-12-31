@@ -113,7 +113,7 @@ precached; keep it free of shared scripts so it renders with no network.
 - Shared modules in root: `erj-config.js` (canon + capture config),
   `erj-nav.js`, `erj-theme.js`, `erj-track.js`, `erj-capture.js`,
   `erj-product.js`, `erj-schema.js`, `erj-cart.js`, `erj-passcode.js`,
-  `erj-ascend.js`, `erj-private-protection.js`, `product.css`,
+  `erj-portal.js` + `erj-portal.css` (sign-in and class pages), `product.css`,
   `erj-buttons.css`, the site-wide visual layer `erj-alive.css` +
   `erj-alive.js` (loaded last on every page except `blog/**`), and the
   Horizon design system `erj-future.css` + `erj-future.js` (after the alive
@@ -286,17 +286,29 @@ precached; keep it free of shared scripts so it renders with no network.
 
 ## Security reality
 
-There is no backend. Accounts, sessions, progress and blog drafts all live
-in `localStorage` (`rjm_users`, `rjm_session`, `rjm_*`), and login, admin
-and instructor checks run in the browser. Passcodes in `erj-passcode.js`
-are a convenience gate, not security.
+Sign-in, class videos, progress and the staff pages are checked by a server:
+Supabase, schema `erj` (shared project with The Mentorine School, whose schema
+`lock` is never touched from here). Tables are closed to the browser; pages call
+only the `erj_*` functions, through `erj-portal.js`. The key in that file is
+Supabase's public key. `erj_me` returns only what the signed-in person may see,
+and the `erj-video` function sends class videos in small pieces to a signed-in
+person whose stage is open. Never put lesson links, manuals, names or codes in a page.
+
+- Who has access is decided by the owner's private "ERJ Students" sheet. Its
+  script holds its own key in Script Properties and is never committed.
+- Codes are random, stored as a hash, tied to one email, and end on two
+  devices at most. A stage opens when the five days before it are done.
+- `erj-passcode.js` stays at that address: The Mentorine School's activation
+  page loads it and calls `ERJPasscode.validate()` synchronously.
+- Blog drafts (`rjm_blog_posts`) are still only in the browser. The blog
+  manager and the CV tool hide behind the sign-in, but their page code is
+  public like every file here. Screen recording cannot be stopped.
 
 - **Never** add credentials, passwords, access codes, personal emails or
   personal phone numbers to any file, including in comments ("a comment
   explaining a code was removed still publishes the code").
-- Don't describe any of these gates as secure in copy or comments.
-- Real access control would require a server; flag it rather than
-  pretending to solve it client-side.
+- A check that only runs in the browser is not access control. Put it in the
+  server function.
 
 ## Claude Code tooling
 
