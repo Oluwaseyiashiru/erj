@@ -1,6 +1,6 @@
 {
  "Remotive": {
-  "read": 10,
+  "read": 9,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -120,7 +120,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:elastic": {
-  "read": 295,
+  "read": 294,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -176,7 +176,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:grafanalabs": {
-  "read": 92,
+  "read": 93,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -184,7 +184,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:cloudflare": {
-  "read": 533,
+  "read": 531,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-31"
  },
  "lever:weloglobal": {
-  "read": 383,
+  "read": 382,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-31"
  },
  "lever:jobgether": {
-  "read": 1091,
+  "read": 1237,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -335,7 +335,7 @@
   "last_day": "2026-12-31"
  },
  "lever:soum": {
-  "read": 14,
+  "read": 15,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -407,7 +407,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:kraken.com": {
-  "read": 47,
+  "read": 44,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -567,7 +567,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:n8n": {
-  "read": 80,
+  "read": 79,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -583,7 +583,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:sanity": {
-  "read": 33,
+  "read": 32,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -956,9 +956,9 @@
   "read": 0,
   "error": "HTTPError: HTTP Error 429: Too Many Requests",
   "checked": "2026-12-31",
-  "quiet_days": 2,
+  "quiet_days": 0,
   "last_day": "2026-12-31",
-  "last_ok": "2026-12-29"
+  "last_ok": "2026-12-31"
  },
  "Remotiko": {
   "read": 297,
@@ -1013,7 +1013,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:oneacrefund": {
-  "read": 53,
+  "read": 54,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-31"
  },
  "workable:toloka-ai": {
-  "read": 4126,
+  "read": 4156,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1269,7 +1269,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:boosta": {
-  "read": 38,
+  "read": 37,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,

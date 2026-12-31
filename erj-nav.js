@@ -44,6 +44,7 @@
                 { label: 'What\u2019s Holding You Back?', href: 'diagnose/', keys: ['diagnose'], free: true },
                 { label: 'Capacity Audit', href: 'capacityscan/', keys: ['capacityscan'], free: true },
                 { label: 'CV Scan', href: 'cvscan/', keys: ['cvscan'], free: true },
+                { label: 'What to Ask Before You Pay', href: 'beforeyoupay/', keys: ['beforeyoupay'], free: true },
                 { heading: 'Done with you', sub: 'We do it together' },
                 { label: 'Saturday Launchpad', href: 'masterclass/', keys: ['masterclass'], free: true },
                 { label: 'Foundation Training', href: 'foundationtraining/', keys: ['mastery'] },
@@ -646,7 +647,7 @@
             label.setAttribute('aria-hidden', 'true');
             document.body.appendChild(label);
         }
-        const rail = label && document.createElement('nav');
+        const rail = label && document.createElement('div'); /* not <nav>: some pages paint every nav solid */
         if (rail) {
             rail.className = 'erj-tourrail';
             rail.setAttribute('aria-hidden', 'true'); /* the arrows are the keyboard and screen-reader route */

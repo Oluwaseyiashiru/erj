@@ -222,7 +222,15 @@
         ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(p.x, p.y, (sp.home ? 4.2 : 3.2) * S, 0, 7); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.2 * S, 0, 7); ctx.fill();
         ctx.restore();
-        if (age >= 0 && age < 2.6 && c.spots > .6) chip(p, sp.n, col, a * (age < 2 ? 1 : 1 - (age - 2) / .6));
+        if (age >= 0 && age < 2.6 && c.spots > .6) {
+          var bw = (sp.n.length * 7 + 26) * S, bx = [p.x, p.y - 28 * S, bw, 26 * S];
+          if (sp.said !== sp.t0) { // a city keeps its dot but goes unnamed when its name would cover another
+            sp.said = sp.t0;
+            sp.say = !!sp.home || !SPOTS.some(function (o) { var b = o.bx; return o !== sp && o.say && b && spotT - o.t0 < 2.6 && bx[0] < b[0] + b[2] && b[0] < bx[0] + bw && bx[1] < b[1] + b[3] + 6 * S && b[1] < bx[1] + bx[3] + 6 * S; });
+          }
+          sp.bx = bx;
+          if (sp.say) chip(p, sp.n, col, a * (age < 2 ? 1 : 1 - (age - 2) / .6));
+        }
       });
     }
     // the route: each leg drawn as the scroll reaches it, every stop pinned, the current one named

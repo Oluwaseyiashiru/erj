@@ -253,7 +253,7 @@
         { id:'stage2',     name:'Stage 2 \u2014 The Digital Toolkit',       naira:130000, unit:'one-time', part:'capacity',
           href:'register-full.html#stage2', pay:'https://paystack.shop/pay/stage2ai' },
         { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, unit:'one-time', part:'capacity',
-          href:'foundationtraining/', pay:'https://paystack.shop/pay/rjmtstages1-4', badge:'Most recommended' },
+          href:'foundationtraining/', pay:'https://paystack.shop/pay/foundationtraining', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
           href:'innercircle/', pay:'https://paystack.shop/pay/erj-inner-circle' }
       ],

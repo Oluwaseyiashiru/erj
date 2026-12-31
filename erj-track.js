@@ -81,7 +81,7 @@
     'paystack.shop/pay/stage2ai':         { value: 130000, name: 'Stage 2 - Digital Toolkit' },
     'paystack.shop/pay/stage3alony':      { value: 70000,  name: 'Stage 3 - Async Communication' },
     'paystack.shop/pay/stage4only':       { value: 100000, name: 'Stage 4 - Global Ready Package' },
-    'paystack.shop/pay/rjmtstages1-4':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
+    'paystack.shop/pay/foundationtraining':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
     'paystack.shop/pay/earlybirdstages1-4': { value: 200000, name: 'Foundation Training (Early Bird)' },
     'paystack.shop/pay/erj-inner-circle': { value: 250000, name: 'The Inner Circle' },
     'paystack.shop/pay/84mjv4w4x7':       { value: 5000,   name: 'CV Engine Pass (30 days)' },
