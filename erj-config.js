@@ -329,7 +329,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var msgs = window.ERJ_CONFIG.messages;
     var from = { diagnose: 'the diagnosis page', capacityscan: 'the Capacity Audit', cvscan: 'the CV Scan', foundationtraining: 'the Foundation Training page',
-      about: 'the About page', register: 'the Shop', testimonials: 'the success stories', index: 'the home page', '': 'the home page' }[location.pathname.split(/[/.]/)[1]]
+      about: 'the About page', register: 'the Shop', testimonials: 'the testimonials', index: 'the home page', '': 'the home page' }[location.pathname.split(/[/.]/)[1]]
       || (/^\/jobs\/[^/]+\//.test(location.pathname) ? 'this job page, ' + document.title.split(' | ')[0] + '\n' + location.origin + location.pathname
       : 'the job board');
     var text = /^\/gift\//.test(location.pathname) ? msgs.shapeSponsor : msgs.paidHelp.replace('{from}', function () { return from; });
