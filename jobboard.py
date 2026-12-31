@@ -1455,6 +1455,30 @@ def feed_workday(spec):
                 break
 
 
+def feed_brightbeam(old):
+    """BrightBeam (virtual staffing, one page per role). The pages show no date, so the date is the one
+    the employer's own sitemap gives the page. It moves when a page is edited, so roles that were
+    up before we added the source (`old` in config.json) never come in as new."""
+    root = "https://apply.brightbeam.io/"
+    for slug, day in re.findall(r"<loc>" + root + r"([\w-]+)</loc>\s*<lastmod>(\d{4}-\d\d-\d\d)", _get_page(root + "sitemap.xml")):
+        posted = parse_date(day)
+        if slug in old or (today() - posted).days > 7:
+            continue
+        page = _get_page(root + slug)
+        advert = re.search(r"(?is)<h1[^>]*>(.*?)</h1>(.*?)<main", page)
+        if not advert or CLOSED_PAGE.search(page):
+            continue
+        chips = [clean(html_text(c)) for c in re.findall(r'(?s)<span class="[^"]*border-border px-2.5[^"]*">(.*?)</span>', advert[2])]
+        needs = re.search(r"(?s)>Requirements</div>(.*?)</div>", advert[2])
+        remote = "Remote" in chips
+        yield {
+            "title": html_text(advert[1]), "company": "BrightBeam", "desc": needs[1] if needs else advert[2],
+            "location": ("Remote" if remote else "") + (" — Worldwide" if REACH.search(fold(html_text(advert[2]))) else ""),
+            "type": job_type(" ".join(chips)), "salary": next((c for c in chips if "$" in c), ""),
+            "posted": posted, "apply": root + slug, "source": "Company site", "remote": remote,
+        }
+
+
 def feed_remotiko():
     """Remotiko (WordPress job board): each listing carries the employer's own apply link and a
     location line. It is an aggregator, so the strict aggregator rule decides what is eligible."""
@@ -1519,6 +1543,8 @@ def iter_feeds(cfg, log):
         plan.append((f"workday:{b}", lambda n=b: feed_workday(n)))
     if f.get("remotiko"):
         plan.append(("Remotiko", lambda: feed_remotiko()))
+    if f.get("brightbeam"):
+        plan.append(("BrightBeam", lambda: feed_brightbeam(f["brightbeam"]["old"])))
     own = f.get("sitepages", [])
     for b in f.get("boards", []):
         plan.append((f"board:{b}", lambda n=b: feed_board(n, own)))

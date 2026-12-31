@@ -247,7 +247,7 @@ channel post format with a **Copy post** button. It runs itself:
 - **New** means the employer posted the role in the last 7 days. New roles come first, grouped by the day they went onto the site ("Today"); older ones that are still open follow under "Older, still open", for 30 days at most. Each card shows the employer's own date ("Posted 12 Oct").
 - **A role comes off** when its deadline passes, its page closes, nobody could
   confirm it is open for more than 3 days, or it is 30 days past its posting date.
-- **Sources pulled on every run:** Remotive, We Work Remotely, Remotiko, the
+- **Sources pulled on every run:** Remotive, We Work Remotely, Remotiko, BrightBeam, the
   company career pages under `sitepages`, and the Greenhouse / Lever / Ashby /
   Breezy / Workable / BambooHR / JazzHR / Workday company boards listed in
   `config.json`, all free to read. There is no daily cap: every role that passes the rules goes up.

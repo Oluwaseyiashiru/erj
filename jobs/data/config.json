@@ -368,7 +368,10 @@
   "workday": [
    "rockymountain.wd1.myworkdayjobs.com/rmi"
   ],
-  "remotiko": true
+  "remotiko": true,
+  "brightbeam": {
+   "old": ["ai-automations-lead", "operations-and-ai-automation-lead", "business-development-representative", "social-media-specialist-short-form", "appointment-setter-virtual-staffing", "appointment-setter-solar", "appointment-setter-self-storagee", "senior-shopify-developer", "creative-strategist", "inbound-agent", "outbound-agent", "ea-trade-ops", "hg-webmaster", "webmaster", "real-estate-crm", "real-estate-setter", "social-media", "accounting", "admin-va", "cs-rep", "ecommerce", "hr", "it-support", "it-systems-engineer", "marketing", "csm", "general", "pm"]
+  }
  },
  "company_daily_caps": {},
  "indirect_domains": [

@@ -2,9 +2,9 @@
 /* ═══════════════════════════════════════════════════════
    ERJ UNIFIED NAVIGATION
 
-   SEVEN top-level items, everywhere:
+   SIX top-level items, everywhere:
      Home ▾ · How We Help ▾ (free and paid, by DIY / DWY / DFY) ·
-     Success Stories · Shop · Blog
+     Testimonials · Shop · Blog · About Us
    Every dropdown shows the same list on every page; the current
    page is marked inside it. A page's own sections live in its
    in-page tour and the side arrows, never in the main menu.
@@ -24,7 +24,7 @@
     const base = typeof cfg.base === 'string' ? cfg.base : '';
     const onPage = Array.isArray(cfg.onPage) ? cfg.onPage : [];
     const P = (href) => /^(https?:|mailto:|tel:|#|\/)/.test(href) ? href : base + href;
-    /* ── The five items. Each group's title is itself the link to its
+    /* ── The six items. Each group's title is itself the link to its
           page; the chevron opens the sub-menu. Titles only — detail lives
           on the Your Starting Line and Free For You pages. ── */
     const MENU = [
@@ -54,9 +54,10 @@
                 { all: true, label: 'Not sure? Your starting line', href: 'starthere.html' }
             ]
         },
-        { key: 'stories', label: 'Success Stories', href: 'testimonials.html', keys: ['stories', 'jobs'] },
+        { key: 'stories', label: 'Testimonials', href: 'testimonials.html', keys: ['stories', 'jobs'] },
         { key: 'pricing', label: 'Shop', href: 'register.html', keys: ['pricing'] },
-        { key: 'blog', label: 'Blog', href: 'blog.html', keys: ['blog'] }
+        { key: 'blog', label: 'Blog', href: 'blog.html', keys: ['blog'] },
+        { key: 'about', label: 'About Us', href: 'about.html', keys: ['about'] }
     ];
     /* Admin-side menu: the surfaces NOT open to the public live here,
        and only here — Surge Console, the gated CV Engine, the consoles. */
