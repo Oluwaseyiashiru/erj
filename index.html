@@ -2021,8 +2021,14 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 .hs2{overflow:clip;overflow-clip-margin:80px;padding-bottom:0!important;}
 .hs2-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;gap:clamp(1rem,2vw,2rem)!important;align-items:center!important;}
 .hs2-wel{margin:0 0 .9rem;font:600 1.08rem/1.3 var(--font-body);color:var(--ink-soft);}
-.hs2-h{font-size:clamp(2.35rem,4.2vw,3.6rem);line-height:1.08;margin:0 0 1.1rem;max-width:11.5ch;text-wrap:balance;}
+.hs2-h{font-size:clamp(1.6rem,4vw,3.05rem);line-height:1.14;margin:0 0 1.1rem;text-wrap:wrap;}
+@media(max-width:860px){.hs2-h{font-size:min(8.3vw,2.7rem);}}
 .hs2-h em{text-decoration:none;animation:none!important;}
+.hs2-ring{position:relative;display:inline-block;white-space:nowrap;margin:.26em 0 .3em .42em;}
+.hs2-ring svg{position:absolute;left:-.44em;top:-.24em;width:calc(100% + .88em);height:calc(100% + .54em);overflow:visible;pointer-events:none;}
+.hs2-ring path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;}
+@media(prefers-reduced-motion:no-preference){.hs2-ring path{animation:hs2Ring 1s ease .5s backwards;}}
+@keyframes hs2Ring{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
 .hs2-lede{margin:0;max-width:34ch;font-size:clamp(1.08rem,1.5vw,1.25rem);text-wrap:balance;}
 
 .hs2-stage{margin-top:1.9rem;min-height:0;}
@@ -2056,7 +2062,7 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 <div class="hs2-grid">
 <div class="hs2-main">
 <p class="hs2-wel">Welcome to ERJ</p>
-<h1 class="hs2-h">You have the <em>experience.</em> We help you <em>prove it</em> abroad.</h1>
+<h1 class="hs2-h">You have the <br/><em>experience.</em><br/>We help you <em>prove it</em><br/>to <span class="hs2-ring">the employer<svg aria-hidden="true" viewBox="0 0 300 80" preserveAspectRatio="none"><path pathLength="1" d="M212 8C130-2 14 8 7 40c-6 30 96 36 160 34 70-2 128-14 126-38C290 10 190 2 96 13"/></svg></span><br/>abroad.</h1>
 <p class="hs2-lede">Twenty live days. Sixteen pieces of work, each marked by a person.</p>
 <div class="hs2-stage">
 <details class="hs2-drop" id="hs2Drop">

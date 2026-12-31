@@ -81,10 +81,11 @@
     'paystack.shop/pay/stage2ai':         { value: 130000, name: 'Stage 2 - Digital Toolkit' },
     'paystack.shop/pay/stage3alony':      { value: 70000,  name: 'Stage 3 - Async Communication' },
     'paystack.shop/pay/stage4only':       { value: 100000, name: 'Stage 4 - Global Ready Package' },
-    'paystack.shop/pay/foundationtraining':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
-    'paystack.shop/pay/earlybirdstages1-4': { value: 200000, name: 'Foundation Training (Early Bird)' },
-    'paystack.shop/pay/erj-inner-circle': { value: 250000, name: 'The Inner Circle' },
-    'paystack.shop/pay/84mjv4w4x7':       { value: 5000,   name: 'CV Engine Pass (30 days)' },
+    'paystack.shop/pay/erj-foundationtraining':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
+    'paystack.shop/pay/erjft-earlybird': { value: 200000, name: 'Foundation Training (Early Bird)' },
+    'paystack.shop/pay/erj-jobhunter':    { value: 65000,  name: 'The Job Hunter - One Hunt' },
+    'paystack.shop/pay/erj-innercircle': { value: 250000, name: 'The Inner Circle' },
+    'paystack.shop/pay/erjcvbuilder':       { value: 5000,   name: 'CV Engine Pass (30 days)' },
     'paystack.com/buy/google-search-best-kept-open-secret': { value: 5000, name: 'Google Search - Best Kept Open Secret' },
   };
 
