@@ -33,7 +33,7 @@
                 { label: 'Which Is True for You?', href: 'index.html#start' },
                 { label: 'Proof It Works', href: 'index.html#tobi' },
                 { label: 'The Five Parts', href: 'index.html#pledge' },
-                { label: 'Join Cohort 14', href: 'index.html#enrol' }
+                { label: 'Join Cohort 15', href: 'index.html#enrol' }
             ]
         },
         {
