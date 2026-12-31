@@ -25,7 +25,7 @@
 
   var cfg = window.ERJ_CONFIG || {};
   var WA = cfg.whatsapp || '2348032925957';
-  var CART_PAGE = cfg.cartPage || 'https://paystack.shop/pay/erjcart';
+  var CART_PAGE = cfg.cartPage || 'https://paystack.shop/pay/erjshopcart';
 
   function ngn(n) { return '\u20A6' + Number(n).toLocaleString('en-NG'); }
 
@@ -277,10 +277,9 @@
     }
 
     /* Multi-item: one Paystack page that accepts a custom amount. The amount
-       is passed in KOBO, which is what Paystack expects — sending naira would
-       charge a hundredth of the total. */
-    var kobo = total() * 100;
-    window.location.href = CART_PAGE + '?amount=' + kobo;
+       is passed in NAIRA: payment pages read ?amount= as naira, unlike the
+       Inline checkout above, which takes kobo. */
+    window.location.href = CART_PAGE + '?amount=' + total();
   }
 
   /* ── boot ────────────────────────────────────────────────────── */

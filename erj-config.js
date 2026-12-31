@@ -222,14 +222,14 @@
         { id:'book',       name:'Google Search: Best Kept Open Secret', naira:5000,   unit:'one-time', part:'supply',
           href:'register-full.html#book', pay:'https://paystack.com/buy/google-search-best-kept-open-secret', badge:'Start here' },
         { id:'cvpass',     name:'The CV Engine',                       naira:5000,   unit:'monthly',  part:'representation',
-          href:'cvbuilder.html', pay:'https://paystack.shop/pay/84mjv4w4x7' },
+          href:'cvbuilder.html', pay:'https://paystack.shop/pay/erjcvbuilder' },
         { id:'cvfix',      name:'CV Fix \u2014 one CV, one field',         naira:30000,  unit:'one-time', part:'representation',
           href:'register.html#cvfix', pay:'https://wa.me/2348032925957' },
         /* The Job Hunter: ERJ runs the hunt (career-ops method, MIT) for the
            buyer, a person checks every pack, the buyer presses Submit. No
            Paystack link yet, so paid by transfer and confirmed on WhatsApp. */
         { id:'jobhunt',    name:'The Job Hunter \u2014 One Hunt',          naira:65000,  unit:'one-time', part:'aim',
-          href:'jobhunter/', pay:'https://wa.me/2348032925957', badge:'New' },
+          href:'jobhunter/', pay:'https://paystack.shop/pay/erj-jobhunter', badge:'New' },
         { id:'jobhuntmonth', name:'The Job Hunter \u2014 Hunt Month',      naira:120000,  unit:'one-time', part:'aim',
           href:'jobhunter/', pay:'https://wa.me/2348032925957' },
         /* The Interview Sprint: two one-to-one sessions before a booked remote
@@ -261,9 +261,9 @@
         { id:'stage2',     name:'Stage 2 \u2014 The Digital Toolkit',       naira:130000, unit:'one-time', part:'capacity',
           href:'register-full.html#stage2', pay:'https://paystack.shop/pay/stage2ai' },
         { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, unit:'one-time', part:'capacity',
-          href:'foundationtraining/', pay:'https://paystack.shop/pay/foundationtraining', badge:'Most recommended' },
+          href:'foundationtraining/', pay:'https://paystack.shop/pay/erj-foundationtraining', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
-          href:'innercircle/', pay:'https://paystack.shop/pay/erj-inner-circle' }
+          href:'innercircle/', pay:'https://paystack.shop/pay/erj-innercircle' }
       ],
 
       /* Partners. Write the name and domain exactly as below, everywhere.
