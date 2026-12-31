@@ -1,6 +1,6 @@
 {
  "Remotive": {
-  "read": 10,
+  "read": 9,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -176,7 +176,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:grafanalabs": {
-  "read": 92,
+  "read": 93,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-31"
  },
  "lever:jobgether": {
-  "read": 1091,
+  "read": 1159,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -407,7 +407,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:kraken.com": {
-  "read": 47,
+  "read": 49,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -567,7 +567,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:n8n": {
-  "read": 80,
+  "read": 79,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -583,7 +583,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:sanity": {
-  "read": 33,
+  "read": 32,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -953,12 +953,12 @@
   "last_day": "2026-12-31"
  },
  "workday:rockymountain.wd1.myworkdayjobs.com/rmi": {
-  "read": 0,
-  "error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "read": 3,
+  "error": null,
   "checked": "2026-12-31",
-  "quiet_days": 2,
+  "quiet_days": 0,
   "last_day": "2026-12-31",
-  "last_ok": "2026-12-29"
+  "last_ok": "2026-12-31"
  },
  "Remotiko": {
   "read": 297,
@@ -1013,7 +1013,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:oneacrefund": {
-  "read": 53,
+  "read": 54,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2026-12-31"
  },
  "board:Moledao": {
-  "read": 34,
+  "read": 32,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-31"
  },
  "workable:toloka-ai": {
-  "read": 4126,
+  "read": 4222,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
