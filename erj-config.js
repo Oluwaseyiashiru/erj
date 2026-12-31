@@ -263,7 +263,7 @@
           href:'foundationtraining/', pay:'https://paystack.shop/pay/rjmtstages1-4', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
           href:'innercircle/', pay:'https://paystack.shop/pay/erj-inner-circle' },
-        { id:'placement',  name:'Done-For-You Placement Engine',       naira:300000, unit:'one-time', part:'aim',
+        { id:'placement',  name:'Managed Job Search',       naira:300000, unit:'one-time', part:'aim',
           href:'jobapplication/', pay:'https://paystack.shop/pay/gtdj-stage5' },
         { id:'dreamjob',   name:'Get Your Dream Job Offer',            naira:500000, unit:'one-time', part:'conversion',
           href:'jobapplication/', pay:'https://paystack.shop/pay/gydjo-stages1-5', badge:'Best value' }

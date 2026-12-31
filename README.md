@@ -104,7 +104,7 @@ The whole site as it stood is on the branch `original-site-2026-12-22`. To bring
 This is the full catalogue, shown at `register-full.html`.
 
 
-`register-full.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Mentorine Year Partner), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, the Placement Engine and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
+`register-full.html` presents the full catalogue with a basket, in three groups: **DIY — Do It Yourself** (the books, The CV Engine, the Self-Learn Pack, Mentorine Year Partner), **DWY — Done With You** (the live Foundation Training courses, Stages 1–4 individually or all four together, the Interview Sprint, and the Inner Circle 1:1) and **DFY — Done For You** (The Job Hunter, CV Fix, Managed Job Search and Get Your Dream Job Offer). A buyer can add several items or buy any one outright. Every price is a one-time payment unless the product states otherwise.
 
 | Door | Price | Part addressed |
 |------|-------|----------------|
@@ -123,7 +123,7 @@ This is the full catalogue, shown at `register-full.html`.
 | Stage 2 — The Digital Toolkit | ₦130,000 | Capacity |
 | Remote Job Foundation Training (Cohort 14) | ₦250,000 | Capacity, Supply, Representation, Aim |
 | The Inner Circle — 12 months 1:1, Foundation alumni only | ₦250,000 a year | Conversion |
-| Done-For-You Placement Engine — Stage 5 | ₦300,000 | Supply, Representation, Aim |
+| Managed Job Search — Stage 5 | ₦300,000 | Supply, Representation, Aim |
 | Get Your Dream Job Offer — Stages 1–5 | ₦500,000 | The full route |
 
 Struck-through figures are genuine separate-purchase totals, not invented anchors. They may only be shown where the higher figure is what the same contents actually cost bought individually.
