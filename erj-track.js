@@ -83,8 +83,6 @@
     'paystack.shop/pay/stage4only':       { value: 100000, name: 'Stage 4 - Global Ready Package' },
     'paystack.shop/pay/rjmtstages1-4':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
     'paystack.shop/pay/earlybirdstages1-4': { value: 200000, name: 'Foundation Training (Early Bird)' },
-    'paystack.shop/pay/gtdj-stage5':      { value: 300000, name: 'Stage 5 - Placement Engine' },
-    'paystack.shop/pay/gydjo-stages1-5':  { value: 500000, name: 'Dream Job Offer (Stages 1-5)' },
     'paystack.shop/pay/erj-inner-circle': { value: 250000, name: 'The Inner Circle' },
     'paystack.shop/pay/84mjv4w4x7':       { value: 5000,   name: 'CV Engine Pass (30 days)' },
     'paystack.com/buy/google-search-best-kept-open-secret': { value: 5000, name: 'Google Search - Best Kept Open Secret' },
@@ -94,7 +92,7 @@
         so it works from any folder depth. ───────────────────── */
   var PRODUCT_PAGES = [
     { match: '/selflearn/',                          name: 'Self-Learn Pack',        value: 35000 },
-    { match: '/jobapplication/',                     name: 'Job Application DFY',    value: 50000 },
+    { match: '/jobhunter/',                          name: 'The Job Hunter',         value: 65000 },
     { match: '/foundationtraining/',                 name: 'Foundation Training',    value: 250000 },
     { match: '/innercircle/',                        name: 'Inner Circle',           value: 250000 },
     { match: '/register.html',                       name: 'Register - all offers',  value: 250000 },

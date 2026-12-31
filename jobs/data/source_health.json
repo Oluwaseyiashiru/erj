@@ -184,7 +184,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:cloudflare": {
-  "read": 534,
+  "read": 533,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -209,7 +209,7 @@
  },
  "greenhouse:5ca": {
   "read": 0,
-  "error": null,
+  "error": "HTTPError: HTTP Error 404: Not Found",
   "checked": "2026-12-31",
   "quiet_days": 10,
   "last_day": "2026-12-31"
@@ -223,7 +223,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:sandtechholdingslimited": {
-  "read": 32,
+  "read": 33,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-31"
  },
  "lever:weloglobal": {
-  "read": 384,
+  "read": 383,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-31"
  },
  "lever:jobgether": {
-  "read": 933,
+  "read": 1091,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -367,7 +367,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:M-KOPA": {
-  "read": 48,
+  "read": 47,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -487,7 +487,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:oyster": {
-  "read": 15,
+  "read": 14,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-31"
  },
  "board:MyJobMag": {
-  "read": 47,
+  "read": 49,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1197,7 +1197,7 @@
   "last_day": "2026-12-31"
  },
  "workable:toloka-ai": {
-  "read": 4234,
+  "read": 4126,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1278,6 +1278,14 @@
  },
  "greenhouse:agency": {
   "read": 817,
+  "error": null,
+  "checked": "2026-12-31",
+  "quiet_days": 0,
+  "last_ok": "2026-12-31",
+  "last_day": "2026-12-31"
+ },
+ "BrightBeam": {
+  "read": 1,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,

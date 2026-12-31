@@ -107,7 +107,7 @@ precached; keep it free of shared scripts so it renders with no network.
   `blog-admin`, `erj-surge-console`).
 - Directory pages use `<dir>/index.html`: `diagnose/` (diagnostic + PDF
   report), `capacityscan/`, `cvscan/`, `cvbuilder/` (the CV Engine app),
-  and product pages (`selflearn/`, `foundationtraining/`, `jobapplication/`,
+  and product pages (`selflearn/`, `foundationtraining/`, `jobhunter/`,
   `innercircle/`, `masterclass/`, `fromintenttooffer/`).
   `cvbuilder.html` is the public sales page; `cvbuilder/` is the gated tool.
 - Shared modules in root: `erj-config.js` (canon + capture config),
@@ -217,13 +217,13 @@ precached; keep it free of shared scripts so it renders with no network.
   thumbsup, typing, headset, desk), plus the see-through `photo-seyi-suit-cutout`
   that stands before the globe on the home page. A new photo gets a new name; delete the
   file it replaces so no residue ships.
-- On sale until 22 March 2027: only the ids in `canon.onSale` (Foundation Training and
-  CV Fix). Do not name, link to, price or recommend any other product on a public page,
+- On sale until 22 March 2027: only the ids in `canon.onSale` (Foundation Training,
+  CV Fix and The Job Hunter). Do not name, link to, price or recommend any other product on a public page,
   and never add a "not on sale" notice. Their pages and the original shop
   (`register-full.html`) stay unchanged, unlinked, `noindex` and out of
   `sitemap.xml`, for links sent by hand. The site before this change is the
   branch `original-site-2026-12-22`. State the trained figure,
-  never a placed count.
+  never a placed count. ERJ never applies for anyone or logs in to their LinkedIn: it prepares, they submit.
 - The full store (`register-full.html`) is grouped DIY / DWY / DFY. A new product
   goes into the right group, and each card's `h3` is the product name.
 - WhatsApp prefill text lives in `ERJ_CONFIG.messages`; don't inline new

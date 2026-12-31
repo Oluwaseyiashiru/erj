@@ -2501,6 +2501,8 @@ def render(cfg):
         page = f.read()
     out = re.sub(r"<!--JOBS:START.*?<!--JOBS:END-->", lambda m: block, page, flags=re.S)
     out = re.sub(r'(<b id="jbCount"[^>]*>)[^<]*(</b>)', rf"\g<1>{len(live)}\g<2>", out)
+    week = (today() - dt.timedelta(days=7)).isoformat()
+    out = re.sub(r'(<b id="jbNewCount"[^>]*>)[^<]*(</b>)', rf"\g<1>{sum((j.get('posted') or '') >= week for j in live)}\g<2>", out)
     out = re.sub(r'(<b id="jbFields"[^>]*>)[^<]*(</b>)', rf"\g<1>{len(fams)}\g<2>", out)
     out = re.sub(r'(<time id="jbUpdated" datetime=")[^"]*(">)[^<]*(</time>)',
                  rf"\g<1>{t0.isoformat()}\g<2>{fmt_date(t0)}\g<3>", out)
