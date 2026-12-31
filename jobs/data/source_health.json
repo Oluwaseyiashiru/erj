@@ -120,7 +120,7 @@
   "last_day": "2026-12-31"
  },
  "greenhouse:elastic": {
-  "read": 296,
+  "read": 295,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -247,7 +247,7 @@
   "last_day": "2026-12-31"
  },
  "lever:weloglobal": {
-  "read": 385,
+  "read": 384,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -279,7 +279,7 @@
   "last_day": "2026-12-31"
  },
  "lever:jobgether": {
-  "read": 929,
+  "read": 933,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -303,7 +303,7 @@
   "last_day": "2026-12-31"
  },
  "lever:epoch-ai": {
-  "read": 5,
+  "read": 4,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -447,7 +447,7 @@
   "last_day": "2026-12-31"
  },
  "ashby:Clera": {
-  "read": 241,
+  "read": 240,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -796,7 +796,7 @@
   "last_day": "2026-12-31"
  },
  "workable:sweat-pants-agency": {
-  "read": 223,
+  "read": 48,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -891,7 +891,7 @@
   "last_day": "2026-12-31"
  },
  "workable:hire-overseas": {
-  "read": 539,
+  "read": 545,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2026-12-31"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 47,
   "error": null,
   "checked": "2026-12-31",
   "quiet_days": 0,
