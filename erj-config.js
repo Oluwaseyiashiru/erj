@@ -63,7 +63,7 @@
       ambassador: 'AMBASSADOR\n\nHello ERJ \u2014 I would like to become an Everything Remote Job ambassador. Please tell me what it involves, how ambassadors are rewarded and how to get started.\n\nFull name:\nWhere I would share ERJ (WhatsApp groups, LinkedIn, school, church, community):\nRoughly how many people I reach:',
       /* Foundation Training page: hold a seat in a named cohort ({cohort} = 'Cohort 14, begins Mon 4 Jan 2027'). */
       ftSeat: 'FOUNDATION\n\nI want a seat in {cohort}.\n\nMy target role is:\nThe date I want to start applying:\nFull name:\nClass I can keep: 7 PM weekdays / 8 PM weekdays / weekends\n\nPlease send me how to pay and what happens next.',
-      /* The Job Hunter (jobhunter/): {plan} = 'One Hunt \u00b7 \u20a650,000' or 'Hunt Month \u00b7 \u20a6120,000'. */
+      /* The Job Hunter (jobhunter/): {plan} = 'One Hunt \u00b7 \u20a665,000' or 'Hunt Month \u00b7 \u20a6120,000'. */
       jobHunter: 'THE JOB HUNTER\n\nPlan: {plan}\n\nFull name:\nTarget role(s):\nCountries / time zones I can work in:\nLowest monthly pay I will accept:\nMy CV: I will attach it here.\n\nPlease send me how to pay and when my shortlist will arrive.',
       jobHunterAsk: 'Hello ERJ \u2014 I am looking at The Job Hunter and I have a question first:\n\n',
       /* Foundation Training page: a question before enrolling. */
@@ -214,9 +214,10 @@
       /* The store, cheapest first. `part` is the Five-Finger part the
          door addresses. `wasNaira` may only be set where that figure
          is a genuine separate-purchase total. */
-      /* Shown on the site. Every other product below keeps its price, link and
+      /* Shown on the site. Placement Engine and Dream Job Offer are retired: ERJ never applies for anyone.
+         Every other product below keeps its price, link and
          page, but no public page may name or link to it. CV Fix is capped at 10 a month. */
-      onSale: ['foundation', 'cvfix'],
+      onSale: ['foundation', 'cvfix', 'jobhunt', 'jobhuntmonth'],
       products: [
         { id:'book',       name:'Google Search: Best Kept Open Secret', naira:5000,   unit:'one-time', part:'supply',
           href:'register-full.html#book', pay:'https://paystack.com/buy/google-search-best-kept-open-secret', badge:'Start here' },
@@ -227,7 +228,7 @@
         /* The Job Hunter: ERJ runs the hunt (career-ops method, MIT) for the
            buyer, a person checks every pack, the buyer presses Submit. No
            Paystack link yet, so paid by transfer and confirmed on WhatsApp. */
-        { id:'jobhunt',    name:'The Job Hunter \u2014 One Hunt',          naira:50000,  unit:'one-time', part:'aim',
+        { id:'jobhunt',    name:'The Job Hunter \u2014 One Hunt',          naira:65000,  unit:'one-time', part:'aim',
           href:'jobhunter/', pay:'https://wa.me/2348032925957', badge:'New' },
         { id:'jobhuntmonth', name:'The Job Hunter \u2014 Hunt Month',      naira:120000,  unit:'one-time', part:'aim',
           href:'jobhunter/', pay:'https://wa.me/2348032925957' },
@@ -262,17 +263,12 @@
         { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, unit:'one-time', part:'capacity',
           href:'foundationtraining/', pay:'https://paystack.shop/pay/rjmtstages1-4', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
-          href:'innercircle/', pay:'https://paystack.shop/pay/erj-inner-circle' },
-        { id:'placement',  name:'Done-For-You Placement Engine',       naira:300000, unit:'one-time', part:'aim',
-          href:'jobapplication/', pay:'https://paystack.shop/pay/gtdj-stage5' },
-        { id:'dreamjob',   name:'Get Your Dream Job Offer',            naira:500000, unit:'one-time', part:'conversion',
-          href:'jobapplication/', pay:'https://paystack.shop/pay/gydjo-stages1-5', badge:'Best value' }
+          href:'innercircle/', pay:'https://paystack.shop/pay/erj-inner-circle' }
       ],
 
       /* Partners. Write the name and domain exactly as below, everywhere.
          `includedWith` is the list of ERJ products whose buyers receive the
-         benefit automatically, with no second payment: Foundation Training,
-         and Get Your Dream Job Offer because it contains Foundation Training.
+         benefit automatically, with no second payment: Foundation Training.
          Single stages and the Self-Learn Pack do NOT include it. The days are
          counted from the day the participant activates, not the day they pay;
          the activation deadline is stated in the welcome email. */
@@ -284,7 +280,7 @@
           login: 'https://thementorineschool.com/login.html',
           benefitDays: 90,
           clockStarts: 'activation',
-          includedWith: ['foundation', 'dreamjob'],
+          includedWith: ['foundation'],
           /* Self-serve: name, email and the code from the ERJ dashboard. */
           activate: 'https://thementorineschool.com/access.html?via=erj',
           scope: 'A 3-month Mentorine partnership: every course, its roadmaps and practical exercises.'
@@ -300,7 +296,10 @@
           line:'The full \u20a635,000 comes off Foundation Training if you upgrade within 90 days.' },
         { id:'cvfix-to-foundation', from:'cvfix', to:'foundation',
           naira:30000, days:7, word:'credit',
-          line:'The full \u20a630,000 comes off Foundation Training if you join within 7 days.' }
+          line:'The full \u20a630,000 comes off Foundation Training if you join within 7 days.' },
+        { id:'jobhunt-to-foundation', from:'jobhunt', to:'foundation',
+          naira:65000, days:30, word:'credit',
+          line:'The full \u20a665,000 comes off Foundation Training if you join within 30 days.' }
       ],
 
       /* Every term that must never appear anywhere in this repository
