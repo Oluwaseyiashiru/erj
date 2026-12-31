@@ -2476,6 +2476,10 @@ def render(cfg):
     out = re.sub(r"<!--JOBS:START.*?<!--JOBS:END-->", lambda m: block, page, flags=re.S)
     out = re.sub(r'(<b id="jbCount"[^>]*>)[^<]*(</b>)', rf"\g<1>{len(live)}\g<2>", out)
     out = re.sub(r'(<b id="jbFields"[^>]*>)[^<]*(</b>)', rf"\g<1>{len(fams)}\g<2>", out)
+    # The "posted in 7 days" stat is real text too, so readers without JS and search engines
+    # see the same number the page counts up to (it read 0 in the source before).
+    fresh = sum(1 for j in live if board_date(j) >= week)
+    out = re.sub(r'(<b id="jbNewCount"[^>]*>)[^<]*(</b>)', rf"\g<1>{fresh}\g<2>", out)
     out = re.sub(r'(<time id="jbUpdated" datetime=")[^"]*(">)[^<]*(</time>)',
                  rf"\g<1>{t0.isoformat()}\g<2>{fmt_date(t0)}\g<3>", out)
     return page, out, len(live)
