@@ -14,7 +14,7 @@
 <meta name="facebook-domain-verification" content="PASTE_THE_CODE_HERE">
 ───────────────────────────────────────────────────────────── -->
 <!-- Meta Pixel + Google Tag Manager -->
-<script async="" src="erj-track.js?v=20261231c"></script>
+<script async="" src="erj-track.js?v=20261231d"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="manifest.json" rel="manifest"/>
 <meta content="#000000" id="metaThemeColor" name="theme-color"/>
@@ -2026,9 +2026,13 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 .hs2-h em{text-decoration:none;animation:none!important;}
 .hs2-ring{position:relative;display:inline-block;white-space:nowrap;margin:.26em 0 .3em .42em;}
 .hs2-ring svg{position:absolute;left:-.44em;top:-.24em;width:calc(100% + .88em);height:calc(100% + .54em);overflow:visible;pointer-events:none;}
-.hs2-ring path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;}
-@media(prefers-reduced-motion:no-preference){.hs2-ring path{animation:hs2Ring 1s ease .5s backwards;}}
-@keyframes hs2Ring{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+.hs2-ring path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;}
+.hs2-ring .p{stroke:#FFB38A;stroke-width:5.5;stroke-dasharray:1 1;opacity:0;}
+html[data-theme="day"] .hs2-ring .p{stroke:#FF6A35;}
+/* every few seconds the pen goes round "the employer" again, then lifts off */
+@media(prefers-reduced-motion:no-preference){.hs2-ring svg{animation:hs2Hold 6s ease-in-out infinite;}.hs2-ring .p{animation:hs2Pen 6s cubic-bezier(.45,.05,.35,1) .5s infinite;}}
+@keyframes hs2Pen{0%{stroke-dashoffset:1;opacity:1;}30%{stroke-dashoffset:0;opacity:1;}48%{stroke-dashoffset:0;opacity:1;}62%,100%{stroke-dashoffset:0;opacity:0;}}
+@keyframes hs2Hold{0%,30%,64%,100%{transform:none;}42%{transform:scale(1.035) rotate(-1deg);}}
 .hs2-lede{margin:0;max-width:34ch;font-size:clamp(1.08rem,1.5vw,1.25rem);text-wrap:balance;}
 
 .hs2-stage{margin-top:1.9rem;min-height:0;}
@@ -2062,7 +2066,7 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 <div class="hs2-grid">
 <div class="hs2-main">
 <p class="hs2-wel">Welcome to ERJ</p>
-<h1 class="hs2-h">You have the <br/><em>experience.</em><br/>We help you <em>prove it</em><br/>to <span class="hs2-ring">the employer<svg aria-hidden="true" viewBox="0 0 300 80" preserveAspectRatio="none"><path pathLength="1" d="M212 8C130-2 14 8 7 40c-6 30 96 36 160 34 70-2 128-14 126-38C290 10 190 2 96 13"/></svg></span><br/>abroad.</h1>
+<h1 class="hs2-h">You have the <br/><em>experience.</em><br/>We help you <em>prove it</em><br/>to <span class="hs2-ring">the employer<svg aria-hidden="true" viewBox="0 0 300 80" preserveAspectRatio="none"><path pathLength="1" d="M212 8C130-2 14 8 7 40c-6 30 96 36 160 34 70-2 128-14 126-38C290 10 190 2 96 13"/><path class="p" pathLength="1" d="M212 8C130-2 14 8 7 40c-6 30 96 36 160 34 70-2 128-14 126-38C290 10 190 2 96 13"/></svg></span><br/>abroad.</h1>
 <p class="hs2-lede">Twenty live days. Sixteen pieces of work, each marked by a person.</p>
 <div class="hs2-stage">
 <details class="hs2-drop" id="hs2Drop">
@@ -2249,7 +2253,7 @@ html[data-theme="day"] .hst-h em,html[data-theme="day"] .hst-k{color:#0B7A47;}
 <script defer="" src="erj-theme.js?v=20260911a"></script>
 <script defer="" src="erj-product.js?v=20260924c"></script>
 <script defer="" src="erj-nav.js?v=20261231c"></script>
-<script defer="" src="erj-config.js?v=20261231c"></script>
+<script defer="" src="erj-config.js?v=20261231d"></script>
 <script defer="" src="erj-capture.js?v=20261226a"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){var go=function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(function(reg){reg.update();}).catch(function(){});};if("requestIdleCallback" in window){requestIdleCallback(go,{timeout:3000});}else{setTimeout(go,1200);}});}</script>
 <script>
