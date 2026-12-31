@@ -2,7 +2,7 @@
    EVERYTHING REMOTE JOB — SERVICE WORKER
    Cache-first for app shell, network-first for fonts
 ═══════════════════════════════════════════════════════ */
-const CACHE = 'erj-site-20261231e';
+const CACHE = 'erj-site-20261231f';
 const OFFLINE = '/offline.html';
 
 /* SHELL is what a first-time visitor pays for before anything renders. It had
@@ -149,7 +149,7 @@ const NO_SW_HOSTS = [
 const PRIVATE_PATHS = [
   '/dashboard.html', '/participant.html', '/login.html',
   '/admin.html', '/admin-login.html', '/instructor.html', '/instructor-login.html',
-  '/cvbuilder/'
+  '/cvbuilder/', '/blog-admin.html'
 ];
 function isPrivatePath(pathname) {
   return PRIVATE_PATHS.some(function(p){ return p.endsWith('/') ? pathname.startsWith(p) : pathname === p; });

@@ -20,7 +20,6 @@
 
 var $ = function (id) { return document.getElementById(id); };
 var LS = 'erj_cv_engine_v1';
-var LSGATE = 'erj_cv_gate_v1';
 
 /* ─────────────────────────── GATE ─────────────────────────── */
 function openApp() {
@@ -30,73 +29,7 @@ function openApp() {
   if (!jobsEl.children.length) addJob(true);   /* only seed a blank role if none were restored */
   render();
 }
-function fmtDay(iso) {
-  if (!iso) return '';
-  var M = ['January','February','March','April','May','June',
-           'July','August','September','October','November','December'];
-  var p = iso.split('-');
-  return parseInt(p[2], 10) + ' ' + M[parseInt(p[1], 10) - 1] + ' ' + p[0];
-}
-
-/* A CV Engine pass is a rented month, so the person renting it should be
-   able to see how much of it is left without having to work it out. */
-function showPassBanner(r) {
-  var el = $('passBar');
-  if (!el) return;
-  if (!r || r.tier !== 'CVPASS') { el.style.display = 'none'; return; }
-  var urgent = r.daysLeft <= 5;
-  el.style.display = '';
-  el.className = 'passbar' + (urgent ? ' passbar-soon' : '');
-  el.innerHTML = '<span><b>' + r.daysLeft + ' day' + (r.daysLeft === 1 ? '' : 's') +
-    '</b> left on your CV Engine pass \u00b7 ends ' + fmtDay(r.ends) + '</span>' +
-    (urgent
-      ? '<a href="https://paystack.shop/pay/erjcvbuilder">Renew for \u20a65,000</a>'
-      : '<a href="../register.html">See the full programme</a>');
-}
-
-function tryGate(code, quiet) {
-  if (!window.ERJPasscode) {
-    if (!quiet) msg('#F87171', 'Code checker did not load. Refresh and try again.');
-    return false;
-  }
-  var r = window.ERJPasscode.validate(code);
-  if (!r.ok) {
-    /* An expired or dead CV pass is always explained, even on the silent
-       auto-unlock attempt. Someone whose month has just run out deserves to
-       be told that, not shown a login box with no reason given. */
-    var loud = !quiet ||
-               r.reason === 'cv-expired' || r.reason === 'cv-dead' || r.reason === 'cv-not-issued';
-    if (loud) {
-      if (r.reason === 'cv-expired') {
-        msg('#F59E0B', 'That pass has finished its thirty days \u2014 it started on ' +
-            fmtDay(r.activated) + ' and ended on ' + fmtDay(r.ends) +
-            '. Buy another pass, or enrol for a stage and get a code that does not expire.');
-        try { localStorage.removeItem(LSGATE); } catch (e) {}
-      } else if (r.reason === 'cv-dead') {
-        msg('#F59E0B', 'That pass is past its expiry date. Message us on WhatsApp and we will sort it out.');
-        try { localStorage.removeItem(LSGATE); } catch (e) {}
-      } else {
-        msg('#F87171', ({
-          'empty':          'Enter your access code.',
-          'bad-month':      'The last two letters are not a month we recognise.',
-          'unknown-cohort': 'That code is not for a cohort we run. Check it against your receipt.',
-          'cv-bad-check':   'That pass code is not quite right \u2014 check it character by character.',
-          'cv-bad-month':   'That pass code is not quite right \u2014 check it character by character.',
-          'cv-not-issued':  'That pass has not been issued. Send us your payment receipt on WhatsApp and we will send your code.'
-        }[r.reason]) || 'That code is not valid. Check it, or message us on WhatsApp.');
-      }
-    }
-    return false;
-  }
-  try { localStorage.setItem(LSGATE, r.code); } catch (e) {}
-  showPassBanner(r);
-  openApp();
-  return true;
-}
-function msg(c, t) { var m = $('gateMsg'); m.style.color = c; m.textContent = t; }
-
-$('gateGo').addEventListener('click', function () { tryGate($('gateIn').value); });
-$('gateIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryGate($('gateIn').value); });
+/* Anyone with a working ERJ sign-in can use the tool. The check runs on the server (erj-portal.js). */
 /* NB: the auto-unlock attempt lives at the very BOTTOM of this file.
    Running it here would call load() before FIELDS and jobsEl are
    initialised, which throws and kills every listener below. */
@@ -960,10 +893,7 @@ $('btnSample').addEventListener('click', function () {
 });
 
 /* Auto-unlock last, once every function and variable above exists. */
-try {
-  var savedCode = localStorage.getItem(LSGATE);
-  if (savedCode) tryGate(savedCode, true);
-} catch (e) {}
+if (window.ERJP && ERJP.token()) ERJP.mine('erj_me').then(function (me) { if (me) openApp(); }, function () { $('gateMsg').textContent = 'We could not reach the server. Check your network and refresh.'; });
 
 function toast(t) {
   var el = document.createElement('div');

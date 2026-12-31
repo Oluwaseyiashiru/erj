@@ -45,13 +45,6 @@
   .gate-note a{color:var(--accent);}
 
   /* ── CV Engine pass · days remaining ── */
-  .passbar{display:flex;flex-wrap:wrap;gap:0.5rem 1rem;align-items:center;justify-content:space-between;
-    margin:0 0 1.1rem;padding:0.62rem 0.95rem;border-radius:10px;font-size:0.79rem;line-height:1.5;
-    background:rgba(255,87,34,0.07);border:1px solid rgba(255,87,34,0.28);color:var(--ink-soft);}
-  .passbar b{color:var(--ink);font-weight:700;}
-  .passbar a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap;}
-  .passbar a:hover{text-decoration:underline;}
-  .passbar-soon{background:rgba(245,158,11,0.09);border-color:rgba(245,158,11,0.4);}
 
   /* ── header ── */
   .cvhead{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
@@ -224,29 +217,18 @@
 <!-- ══════════════════ GATE ══════════════════ -->
 <div id="gate">
 <div class="gate-card">
-<div class="gate-k">Access code required</div>
+<div class="gate-k">Sign in to use this tool</div>
 <h1 class="gate-h">The ERJ CV Engine</h1>
-<p class="gate-p">This tool is not public. Enter your access code — either the one issued with your enrolment, or this month&rsquo;s CV Engine code.</p>
-<!-- Placeholder stays generic. Never put a specimen code here, in a comment,
-         or in any inline script: comments ship to the browser and are readable in
-         view-source, so a "removed" code written into a comment is still published. -->
-<input aria-label="Access code" autocomplete="off" class="gate-in" id="gateIn" placeholder="Enter your access code" spellcheck="false" type="text"/>
-<button class="gate-btn" id="gateGo">Unlock the engine</button>
-<div class="gate-msg" id="gateMsg"></div>
+<p class="gate-p">Use the same email and ERJ code as your class dashboard.</p>
+<a class="gate-btn" href="../login.html?next=cv" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Sign in</a>
+<div class="gate-msg" id="gateMsg" role="status"></div>
 <div class="gate-note">
-<b>No code?</b> One comes with <a href="../foundationtraining/">Foundation Training</a>.
-      The thirty days start the first time you use the code, not the day you pay.
-      <br/><br/>
-<a href="../register.html">See the enrolment options</a> · WhatsApp +234 803 292 5957
-      <br/><br/>
-      This gate runs in your browser, so treat it as a door rather than a vault.
+<b>No code?</b> One comes with <a href="../foundationtraining/">Foundation Training</a>. For help, message us on WhatsApp: +234 803 292 5957
     </div>
 </div>
 </div>
 <!-- ══════════════════ APP ══════════════════ -->
 <div class="cvwrap" id="app" style="display:none">
-<!-- Shown only for a 30-day CV Engine pass; a cohort code hides it. -->
-<div class="passbar" id="passBar" style="display:none"></div>
 <div class="cvhead">
 <div class="cvbrand">ERJ <span>CV Engine</span>
 <small>ATS-safe · built against the 10-point scan</small></div>
@@ -410,11 +392,10 @@ Google Data Analytics Certificate · 2025" rows="4"></textarea>
 </div>
 </div>
 <div id="printroot"><div class="cvdoc" id="preview2"></div></div>
-<script src="../erj-passcode.js?v=20261223a"></script>
 <script src="docx.js?v=20261001a"></script>
-<script src="engine.js?v=20261231a"></script>
+<script src="../erj-portal.js?v=20261231a"></script>
+<script src="engine.js?v=20261231b"></script>
 <script src="import.js?v=20260911a"></script>
-<script src="../erj-private-protection.js?v=20260911a"></script>
 <script defer="" src="../erj-alive.js?v=20261004a"></script>
 <script defer="" src="../erj-future.js?v=20261224a"></script>
 </body>

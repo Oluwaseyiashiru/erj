@@ -72,7 +72,7 @@ The blog has one post scheduled for every day up to 23 March 2027. Each points t
 
 The countdowns on the home page, the store and the Foundation Training page count down to 31 January 2027. When Cohort 15 closes, promote the next cohort in canon (`cohort.number`, or `cohort.upcoming` while it is still ahead) and update the pages that name it.
 
-New participant logins are labelled with the cohort still enrolling (`nextCohort()` in `erj-passcode.js`, which reads each cohort's `closes`). Existing participants keep the cohort they registered under.
+Class access runs from the owner's private "ERJ Students" Google Sheet: Paystack payers are added by its script, bank-transfer payers are typed in by name and email. The script tells the server who has access and emails each person a random personal code. Codes are stored only as a hash and are never written in this repo or in the sheet.
 
 ### Instalment route
 
@@ -148,7 +148,7 @@ There are two routes:
 - **The assessment decides the use, not the eligibility.** A capacity gap gets assigned learning and practical work; sufficient capacity means ERJ prioritises the other gaps and the access stays available.
 - **Scope:** every course at The Mentorine School, with roadmaps and practical exercises. Live mentoring is not promised.
 - **Clock:** 3 months (90 days) from the participant's first activation; the Mentorine dashboard shows the days left.
-- **Flow (Foundation benefit):** the participant goes to thementorineschool.com/access.html?via=erj and enters their name, email and the access code from their ERJ dashboard (ERJM-CORE-… / ERJM-FULL-…). Mentorine checks it with `erj-passcode.js` and records it. No second payment, no Registrar step.
+- **Flow (Foundation benefit):** the participant goes to thementorineschool.com/access.html?via=erj and enters their name, the email they paid with and the personal ERJ code emailed to them. `erj-passcode.js`, loaded there from this site, asks the server whether that email and code belong together and records it. No second payment, no Registrar step.
 - **Flow (Year Partner):** paid on Mentorine's Paystack page; Mentorine confirms with Paystack and emails the access code.
 - **Ownership:** ERJ owns Foundation enrolment, the assessment and next steps. The Mentorine School owns track access and materials. Both keep one shared record of payment verification, assigned track, code issue, activation and expiry.
 - **Distinct from the Self-Learn Pack:** Career Development builds the skills of the role; Self-Learn teaches ERJ's remote-job process.
@@ -194,6 +194,7 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 - `/beforeyoupay/` — ten questions to ask any remote job service, with our own answers; keep its prices, refund and 90-day terms the same as the product pages
 - `/remotecv/` — the Remote CV Guide: how to write a CV for a remote role from Nigeria; its example is invented and says so
 - `/remoteroles/` — role guides for experienced people: finance, operations, projects, HR, teaching, customer success
+- `/erj-vs-workremote/`, `/trainingprices/` — dated comparisons with other companies' published prices (checked 31 December 2026); re-check their sites and update the date before changing anything
 - `/jobapplication/` — retired; sends visitors to `/jobhunter/`
 - `/interviewsprint/` — The Interview Sprint: two one-to-one sessions before a booked interview or test (₦40,000, transfer + WhatsApp)
 - `/gift/` — Enrol someone else: a sponsor pays Foundation Training for another person; stage updates to the sponsor only with the participant's permission
@@ -210,18 +211,18 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 
 **Private operational surfaces**
 
-- `/login.html` — participant login
-- `/dashboard.html` — participant dashboard
-- `/participant.html` — participant surface
-- `/admin.html`, `/admin-login.html` — admin
-- `/instructor.html`, `/instructor-login.html` — instructor
+- `/login.html` — one sign-in for students, instructors and admins (email and personal code)
+- `/dashboard.html` — class videos, workbooks, progress, certificates
+- `/admin.html` — people, progress, message to students, class group link
+- `/instructor.html` — manuals, session guides, class progress
+- `/participant.html`, `/admin-login.html`, `/instructor-login.html` — old addresses that forward
 - `/blog-admin.html` — blog publishing
 - `/erj-surge-console.html` — campaign console
 - `/offline.html`, `/404.html` — utility
 
 **Shared modules**
 
-`erj-theme.js` · `erj-nav.js` · `erj-product.js` · `erj-config.js` · `erj-capture.js` · `erj-schema.js` · `erj-cart.js` · `erj-passcode.js` · `erj-ascend.js` · `erj-track.js` · `erj-private-protection.js` · `product.css` · `erj-buttons.css` · `sw.js` · `manifest.json`
+`erj-theme.js` · `erj-nav.js` · `erj-product.js` · `erj-config.js` · `erj-capture.js` · `erj-schema.js` · `erj-cart.js` · `erj-passcode.js` · `erj-portal.js` · `erj-portal.css` · `erj-track.js` · `product.css` · `erj-buttons.css` · `sw.js` · `manifest.json`
 
 ## Remote Job Board (`/jobs/`)
 
