@@ -76,13 +76,10 @@
         real money rather than a bare event count. Add a line here
         whenever you create a new Paystack or Selar link. ─────── */
   var CHECKOUTS = {
-    'selar.com/77v230274x':               { value: 35000,  name: 'Self-Learn Pack (Stages 1-4)' },
-    'paystack.shop/pay/Stage1':           { value: 70000,  name: 'Stage 1 - Remote Mindset Blueprint' },
-    'paystack.shop/pay/stage2ai':         { value: 130000, name: 'Stage 2 - Digital Toolkit' },
-    'paystack.shop/pay/stage3alony':      { value: 70000,  name: 'Stage 3 - Async Communication' },
-    'paystack.shop/pay/stage4only':       { value: 100000, name: 'Stage 4 - Global Ready Package' },
+    'paystack.shop/pay/Self-learn-pack':  { value: 35000,  name: 'Self-Learn Pack (Stages 1-4)' },
     'paystack.shop/pay/erj-foundationtraining':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
     'paystack.shop/pay/erjft-earlybird': { value: 200000, name: 'Foundation Training (Early Bird)' },
+    'paystack.shop/pay/erj-jobhuntermonthly': { value: 120000, name: 'The Job Hunter - Hunt Month' },
     'paystack.shop/pay/erj-jobhunter':    { value: 65000,  name: 'The Job Hunter - One Hunt' },
     'paystack.shop/pay/erj-innercircle': { value: 250000, name: 'The Inner Circle' },
     'paystack.shop/pay/erjcvbuilder':       { value: 5000,   name: 'CV Engine Pass (30 days)' },

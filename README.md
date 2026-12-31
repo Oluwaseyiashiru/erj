@@ -198,10 +198,12 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 - `/selflearn/` — the self-paced Stages 1–4 pack
 - `/foundationtraining/` — live Foundation Training
 - `/beforeyoupay/` — ten questions to ask any remote job service, with our own answers; keep its prices, refund and 90-day terms the same as the product pages
+- `/remotecv/` — the Remote CV Guide: how to write a CV for a remote role from Nigeria; its example is invented and says so
+- `/remoteroles/` — role guides for experienced people: finance, operations, projects, HR, teaching, customer success
 - `/jobapplication/` — retired; sends visitors to `/jobhunter/`
 - `/interviewsprint/` — The Interview Sprint: two one-to-one sessions before a booked interview or test (₦40,000, transfer + WhatsApp)
 - `/gift/` — Enrol someone else: a sponsor pays Foundation Training for another person; stage updates to the sponsor only with the participant's permission
-- `/jobhunter/` — The Job Hunter: roles scored against the CV and applications prepared, checked by a person; the buyer submits. One Hunt is paid on Paystack or by transfer, Hunt Month by transfer; confirmed on WhatsApp
+- `/jobhunter/` — The Job Hunter: roles scored against the CV and applications prepared, checked by a person; the buyer submits. both plans are paid on Paystack or by transfer; confirmed on WhatsApp
 - `/innercircle/` — the Inner Circle: twelve months one to one, open only to Foundation Training graduates
 - `/masterclass/` — The Remote Job Launchpad: the free weekly Saturday walkthrough (4:00 PM WAT) and its WhatsApp event link, plus the free CV Scan and a paid-help chat for people who cannot come; the countdown rolls to the next Saturday by itself
 - `/self-learn-vs-foundation-training.html` — the honest seller-written comparison

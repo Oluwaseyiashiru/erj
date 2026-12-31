@@ -231,7 +231,7 @@
         { id:'jobhunt',    name:'The Job Hunter \u2014 One Hunt',          naira:65000,  unit:'one-time', part:'aim',
           href:'jobhunter/', pay:'https://paystack.shop/pay/erj-jobhunter', badge:'New' },
         { id:'jobhuntmonth', name:'The Job Hunter \u2014 Hunt Month',      naira:120000,  unit:'one-time', part:'aim',
-          href:'jobhunter/', pay:'https://wa.me/2348032925957' },
+          href:'jobhunter/', pay:'https://paystack.shop/pay/erj-jobhuntermonthly' },
         /* The Interview Sprint: two one-to-one sessions before a booked remote
            interview or test. Paid by transfer, confirmed on the official line
            (no Paystack link yet), like The Job Hunter. */
@@ -240,7 +240,7 @@
         { id:'intentbook', name:'From Intent to Offer',               naira:15000,  unit:'one-time', part:'capacity',
           href:'fromintenttooffer/', pay:'https://selar.com/from_intent_to_offer', badge:'New' },
         { id:'selflearn',  name:'The Self-Learn Pack',                 naira:35000,  unit:'one-time', part:'capacity',
-          href:'selflearn/', pay:'https://selar.com/77v230274x' },
+          href:'selflearn/', pay:'https://paystack.shop/pay/Self-learn-pack' },
         /* Sold and delivered by the partner school (see `partners.mentorine`):
            a Mentorine Year Partner, paid on Mentorine's own Paystack page.
            Mentorine confirms the payment with Paystack and emails the access
@@ -252,14 +252,15 @@
              partnership, which Mentorine sells for ₦5,000. Never a
              strike-through on ERJ's own price. */
           valueNaira:5000 },
+        /* Single stages are agreed on WhatsApp first: is it the right fit, and when does it run? */
         { id:'stage1',     name:'Stage 1 \u2014 Remote Mindset Blueprint',  naira:70000,  unit:'one-time', part:'capacity',
-          href:'register-full.html#stage1', pay:'https://paystack.shop/pay/Stage1' },
+          href:'register-full.html#stage1', pay:'https://wa.me/2348032925957' },
         { id:'stage3',     name:'Stage 3 \u2014 Async Communication Mastery',naira:70000, unit:'one-time', part:'capacity',
-          href:'register-full.html#stage3', pay:'https://paystack.shop/pay/stage3alony' },
+          href:'register-full.html#stage3', pay:'https://wa.me/2348032925957' },
         { id:'stage4',     name:'Stage 4 \u2014 Start Your Remote Career',  naira:100000, unit:'one-time', part:'representation',
-          href:'register-full.html#stage4', pay:'https://paystack.shop/pay/stage4only' },
+          href:'register-full.html#stage4', pay:'https://wa.me/2348032925957' },
         { id:'stage2',     name:'Stage 2 \u2014 The Digital Toolkit',       naira:130000, unit:'one-time', part:'capacity',
-          href:'register-full.html#stage2', pay:'https://paystack.shop/pay/stage2ai' },
+          href:'register-full.html#stage2', pay:'https://wa.me/2348032925957' },
         { id:'foundation', name:'Remote Job Foundation Training',      naira:250000, unit:'one-time', part:'capacity',
           href:'foundationtraining/', pay:'https://paystack.shop/pay/erj-foundationtraining', badge:'Most recommended' },
         { id:'inner',      name:'The Inner Circle',                    naira:250000, unit:'one-time', part:'conversion',
