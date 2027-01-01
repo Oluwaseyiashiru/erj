@@ -120,7 +120,7 @@
   "last_day": "2027-01-01"
  },
  "greenhouse:elastic": {
-  "read": 294,
+  "read": 293,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2027-01-01"
  },
  "micro1": {
-  "read": 297,
+  "read": 262,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2027-01-01"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 49,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2027-01-01"
  },
  "board:Moledao": {
-  "read": 35,
+  "read": 38,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
