@@ -447,7 +447,7 @@
   "last_day": "2027-01-01"
  },
  "ashby:Clera": {
-  "read": 234,
+  "read": 232,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2027-01-01"
  },
  "micro1": {
-  "read": 262,
+  "read": 264,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
@@ -1093,7 +1093,7 @@
   "last_day": "2027-01-01"
  },
  "workable:snap-dental-labs": {
-  "read": 49,
+  "read": 54,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2027-01-01"
  },
  "board:MyJobMag": {
-  "read": 49,
+  "read": 50,
   "error": null,
   "checked": "2027-01-01",
   "quiet_days": 0,

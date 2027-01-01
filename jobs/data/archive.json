@@ -46217,6 +46217,64 @@
    "confirmed": "2026-12-23",
    "closed": "2027-01-01",
    "closed_reason": "employer page closed"
+  },
+  {
+   "id": "b59a748735",
+   "title": "Image Evaluation Expert (Visual Arts / Photography)",
+   "company": "micro1",
+   "region": "Remote — worldwide (micro1 global expert network)",
+   "type": "Contract",
+   "experience": "Not stated",
+   "salary": "$21 – $45 / hour",
+   "bullets": [
+    "image evaluation",
+    "attention to visual detail",
+    "image editing software",
+    "constructive feedback"
+   ],
+   "apply": "https://jobs.micro1.ai/post/2208e450-8d5c-4f72-9b6e-a70e71c9e049?referralCode=d3605f74-92f0-4f1c-b8e2-4ab757bffc26&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2027-01-01",
+   "deadline": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "listed": "2027-01-01",
+   "source": "micro1 (ERJ referral)",
+   "origin": "feed",
+   "ats_id": "2208e450-8d5c-4f72-9b6e-a70e71c9e049",
+   "family": "Executive & Operations",
+   "why": "The job page opens this role worldwide, so you can apply from Nigeria, and pays in foreign currency ($21 – $45 / hour). Contract work: a fast way to earn a first remote reference.",
+   "direct": false,
+   "closed": "2027-01-01",
+   "closed_reason": "limited to another country: candidates based in the united states"
+  },
+  {
+   "id": "9bc86d3768",
+   "title": "Visual Content Evaluator",
+   "company": "micro1",
+   "region": "Remote — worldwide (micro1 global expert network)",
+   "type": "Contract",
+   "experience": "Not stated",
+   "salary": "$25 – $45 / hour",
+   "bullets": [
+    "image evaluation",
+    "visual content",
+    "imagen editing",
+    "constructive feedback"
+   ],
+   "apply": "https://jobs.micro1.ai/post/c619b632-b151-492c-8bf5-02a7728f13d6?referralCode=d3605f74-92f0-4f1c-b8e2-4ab757bffc26&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2027-01-01",
+   "deadline": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "listed": "2027-01-01",
+   "source": "micro1 (ERJ referral)",
+   "origin": "feed",
+   "ats_id": "c619b632-b151-492c-8bf5-02a7728f13d6",
+   "family": "Marketing & Creative",
+   "why": "The job page opens this role worldwide, so you can apply from Nigeria, and pays in foreign currency ($25 – $45 / hour). Contract work: a fast way to earn a first remote reference.",
+   "direct": false,
+   "closed": "2027-01-01",
+   "closed_reason": "page does not say Nigeria, Africa or worldwide"
   }
  ]
 }
