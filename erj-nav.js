@@ -104,7 +104,7 @@
         '.erj-brand .erj-mark-day{display:none;}',
         'html[data-theme="day"] .erj-brand .erj-mark-night{display:none;}',
         'html[data-theme="day"] .erj-brand .erj-mark-day{display:block;}',
-        '.erj-brand b{font-weight:700;}.erj-brand i{font-style:italic;color:var(--enAccent);font-weight:700;margin-left:-0.08em;}',
+        '.erj-brand .erj-word{display:inline-block;white-space:nowrap;}.erj-brand b{font-weight:700;}.erj-brand i{font-style:italic;color:var(--enAccent);font-weight:700;margin-left:-0.08em;}',
         '.erj-right{display:flex;align-items:center;gap:0.55rem;flex-shrink:0;}',
         '.erj-icon{width:40px;height:40px;flex-shrink:0;border-radius:9px;background:transparent;border:1px solid var(--enLine);',
         'color:var(--enInk);font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;',
@@ -298,7 +298,7 @@
                128px is still 4x for the 31px it renders at. */
             '<img class="erj-mark erj-mark-night" src="' + P('erj-mark-dark-128.png') + '" alt="ERJ" width="31" height="30">' +
             '<img class="erj-mark erj-mark-day" src="' + P('erj-mark-light-128.png') + '" alt="" aria-hidden="true" width="31" height="30">' +
-            '<b>Everything</b><i>RemoteJob</i></a>' +
+            '<span class="erj-word"><b>Everything</b><i>RemoteJob</i></span></a>' +
             (IS_PORTAL ? '' : '<nav class="erj-bar" aria-label="Main menu">' + buildBar() + '</nav>') +
             '<div class="erj-right">' +
             '<button class="erj-icon" data-erj-theme-btn title="Toggle theme" aria-label="Toggle theme">\uD83C\uDF19</button>' +

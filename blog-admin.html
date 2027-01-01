@@ -60,7 +60,10 @@ html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;}
 
 /* NAV */
-.topnav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+/* One header only: the shared menu (erj-nav.js) carries the logo and the theme switch.
+   This bar is the page's own toolbar under it, in the normal flow, never pinned. */
+.topnav{position:static;background:transparent;border-bottom:1px solid var(--border);min-height:52px;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.topnav #themeBtn{display:none;}
 .nav-brand{font-family:var(--font-d);font-weight:800;font-size:1rem;color:var(--text);}
 .nav-brand .hi{color:var(--electric);font-style:italic;font-weight:800;margin-left:-0.08em;}
 .nav-badge{background:rgba(255,87,34,.15);color:var(--electric);font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:100px;border:1px solid rgba(255,87,34,.2);}
@@ -234,7 +237,7 @@ h1 strong,h1 em{ -webkit-text-fill-color:currentColor!important;background:none!
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="https://everythingremotejob.com/preview-portal.jpg" name="twitter:image"/>
 <style id="erjHideLegacy">#themeDropdown,.theme-drop,.theme-drop-menu,#themeMenu,#erjTheme{display:none !important;}</style>
-<style id="erjPortalNavOffset">.topnav{top:61px !important;} .erj-nav{z-index:600 !important;}</style>
+<style id="erjPortalNavOffset">.erj-nav{z-index:600 !important;}</style>
 <meta content="noindex,nofollow" name="robots"/>
 <style>/* the nav mark follows the theme toggle, same rule as every other page */
 html[data-theme="day"] .erj-mark-night{display:none!important;}
@@ -250,7 +253,6 @@ html[data-theme="day"] .erj-mark-day{display:block!important;}</style>
 <script>window.ERJ_NAV={active:'blogadm',portal:true};</script>
 <nav class="topnav">
 <div style="display:flex;align-items:center;gap:.8rem;">
-<span class="nav-brand" style="display:inline-flex;align-items:center;gap:8px"><img alt="ERJ" class="erj-mark erj-mark-night" height="30" src="erj-mark-dark-128.png" style="width:30px;height:30px;flex-shrink:0;display:block;" width="30"/><img alt="" aria-hidden="true" class="erj-mark erj-mark-day" height="30" src="erj-mark-light-128.png" style="width:30px;height:30px;flex-shrink:0;display:none;" width="30"/>Everything<span class="hi">RemoteJob</span></span>
 <span class="nav-badge">BLOG MANAGER</span>
 </div>
 <div class="nav-right">
@@ -826,7 +828,7 @@ renderTable();
 })();
 </script>
 <!-- ===== /Unified Theme Control ===== -->
-<script defer="" src="erj-nav.js?v=20261231c"></script>
+<script defer="" src="erj-nav.js?v=20270101a"></script>
 <script defer="" src="erj-alive.js?v=20261004a"></script>
 <script defer="" src="erj-future.js?v=20261224a"></script>
 </body>
