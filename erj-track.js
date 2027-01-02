@@ -76,7 +76,8 @@
         real money rather than a bare event count. Add a line here
         whenever you create a new Paystack or Selar link. ─────── */
   var CHECKOUTS = {
-    'paystack.shop/pay/Self-learn-pack':  { value: 35000,  name: 'Self-Learn Pack (Stages 1-4)' },
+    'paystack.shop/pay/Self-learn-pack':  { value: 100000, name: 'Self-Learn Pack (Stages 1-4)' },
+    'paystack.shop/pay/Legacy-pack':      { value: 35000,  name: 'The Legacy Pack (Stages 1-4)' },
     'paystack.shop/pay/erj-foundationtraining':    { value: 250000, name: 'Foundation Training (Stages 1-4)' },
     'paystack.shop/pay/erjft-earlybird': { value: 200000, name: 'Foundation Training (Early Bird)' },
     'paystack.shop/pay/erj-jobhuntermonthly': { value: 120000, name: 'The Job Hunter - Hunt Month' },
@@ -89,13 +90,13 @@
   /* ── Pages worth a ViewContent. Matched on the end of the path,
         so it works from any folder depth. ───────────────────── */
   var PRODUCT_PAGES = [
-    { match: '/selflearn/',                          name: 'Self-Learn Pack',        value: 35000 },
+    { match: '/selflearn/',                          name: 'Self-Learn Pack',        value: 100000 },
     { match: '/jobhunter/',                          name: 'The Job Hunter',         value: 65000 },
     { match: '/foundationtraining/',                 name: 'Foundation Training',    value: 250000 },
     { match: '/innercircle/',                        name: 'Inner Circle',           value: 250000 },
     { match: '/register.html',                       name: 'Register - all offers',  value: 250000 },
     { match: '/earlybird.html',                      name: 'Early Bird',             value: 200000 },
-    { match: '/self-learn-vs-foundation-training.html', name: 'Self-Learn vs Foundation', value: 35000 },
+    { match: '/self-learn-vs-foundation-training.html', name: 'Self-Learn vs Foundation', value: 100000 },
     { match: '/masterclass/',                        name: 'Free Masterclass',       value: 0 },
     { match: '/cvscan/',                             name: 'Free CV Scan',           value: 0 },
     { match: '/cvbuilder/',                          name: 'Free CV Builder',        value: 0 },

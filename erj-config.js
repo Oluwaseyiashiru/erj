@@ -239,8 +239,11 @@
           href:'interviewsprint/', pay:'https://wa.me/2348032925957', badge:'New' },
         { id:'intentbook', name:'From Intent to Offer',               naira:15000,  unit:'one-time', part:'capacity',
           href:'fromintenttooffer/', pay:'https://selar.com/from_intent_to_offer', badge:'New' },
-        { id:'selflearn',  name:'The Self-Learn Pack',                 naira:35000,  unit:'one-time', part:'capacity',
-          href:'selflearn/', pay:'https://paystack.shop/pay/Self-learn-pack' },
+        { id:'selflearn',  name:'The Self-Learn Pack',                 naira:100000, unit:'one-time', part:'capacity',
+          href:'selflearn/', pay:'https://paystack.shop/pay/Self-learn-pack', accessDays:365 },
+        /* The earlier Self-Learn download (the manual, slides, kit and prompts of Cohorts 3 to 5), renamed January 2027. */
+        { id:'legacy',     name:'The Legacy Pack',                     naira:35000,  unit:'one-time', part:'capacity',
+          href:'register-full.html#legacy', pay:'https://paystack.shop/pay/Legacy-pack' },
         /* Sold and delivered by the partner school (see `partners.mentorine`):
            a Mentorine Year Partner, paid on Mentorine's own Paystack page.
            Mentorine confirms the payment with Paystack and emails the access
@@ -293,6 +296,9 @@
          whole point of recording it in one place. */
       credits: [
         { id:'selflearn-to-foundation', from:'selflearn', to:'foundation',
+          naira:100000, days:90, word:'credit',
+          line:'The full \u20a6100,000 comes off Foundation Training if you upgrade within 90 days.' },
+        { id:'legacy-to-foundation', from:'legacy', to:'foundation',
           naira:35000, days:90, word:'credit',
           line:'The full \u20a635,000 comes off Foundation Training if you upgrade within 90 days.' },
         { id:'cvfix-to-foundation', from:'cvfix', to:'foundation',

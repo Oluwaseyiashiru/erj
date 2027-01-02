@@ -298,6 +298,10 @@ person whose stage is open. Never put lesson links, manuals, names or codes in a
   script holds its own key in Script Properties and is never committed.
 - Codes are random, stored as a hash, tied to one email, and end on two
   devices at most. A stage opens when the five days before it are done.
+- A person's plan is `foundation` or `selflearn` (sheet Role `Self-Learn`). For Self-Learn the server
+  sends the lessons, scripts, slides, workbooks and templates, but never the class link or notice, and
+  `erj_code_ok` refuses the code so Mentorine stays shut. The dashboard hides the certificate and
+  the CV Engine page does not open for it. Lesson scripts live in the database, never in a page.
 - `erj-passcode.js` stays at that address: The Mentorine School's activation
   page loads it and calls `ERJPasscode.validate()` synchronously.
 - Blog drafts (`rjm_blog_posts`) are still only in the browser. The blog

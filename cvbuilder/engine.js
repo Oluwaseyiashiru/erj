@@ -29,7 +29,7 @@ function openApp() {
   if (!jobsEl.children.length) addJob(true);   /* only seed a blank role if none were restored */
   render();
 }
-/* Anyone with a working ERJ sign-in can use the tool. The check runs on the server (erj-portal.js). */
+/* A working ERJ sign-in opens the tool, except on the Self-Learn plan. The sign-in check runs on the server (erj-portal.js). */
 /* NB: the auto-unlock attempt lives at the very BOTTOM of this file.
    Running it here would call load() before FIELDS and jobsEl are
    initialised, which throws and kills every listener below. */
@@ -893,7 +893,7 @@ $('btnSample').addEventListener('click', function () {
 });
 
 /* Auto-unlock last, once every function and variable above exists. */
-if (window.ERJP && ERJP.token()) ERJP.mine('erj_me').then(function (me) { if (me) openApp(); }, function () { $('gateMsg').textContent = 'We could not reach the server. Check your network and refresh.'; });
+if (window.ERJP && ERJP.token()) ERJP.mine('erj_me').then(function (me) { if (me && me.plan !== 'selflearn') openApp(); else if (me) $('gateMsg').textContent = 'The CV Engine is not part of the Self-Learn Pack. The free CV Scan is open to you at any time.'; }, function () { $('gateMsg').textContent = 'We could not reach the server. Check your network and refresh.'; });
 
 function toast(t) {
   var el = document.createElement('div');

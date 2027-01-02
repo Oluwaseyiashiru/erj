@@ -101,7 +101,7 @@ The whole site as it stood is on the branch `original-site-2026-12-22`. To bring
 - **CV Fix credit:** the full ₦30,000 comes off Foundation Training when the buyer joins within 7 days. At most 10 CV Fixes a month.
 - **Proof line:** the site states how many people were trained (462+). It states no placed count unless a list of names backs it.
 
-## The full catalogue — sixteen doors
+## The full catalogue — seventeen doors
 
 This is the full catalogue, shown at `register-full.html`.
 
@@ -117,7 +117,8 @@ This is the full catalogue, shown at `register-full.html`.
 | The Job Hunter — Hunt Month | ₦120,000 | The same, weekly for 30 days, up to 20 packs; one payment, no auto-renew |
 | Mentorine Year Partner | ₦15,000 | Capacity — every course at The Mentorine School for 365 days; paid on Mentorine's Paystack, code emailed by Mentorine |
 | CV Fix — one CV, one field | ₦30,000 | Representation — the same work, done for you once |
-| The Self-Learn Pack — Stages 1–4 | ₦35,000 | Capacity and Representation |
+| The Self-Learn Pack — Stages 1–4 | ₦100,000 | Capacity and Representation — the twenty video lessons, their scripts, the slides and the workbooks on the student platform, 12 months, no instructor |
+| The Legacy Pack | ₦35,000 | Capacity and Representation — the earlier Self-Learn download (manual, slides, kit, prompts, a past workbook); files sent after payment |
 | The Interview Sprint | ₦40,000 | Conversion — two one-to-one sessions before a booked remote interview, test or trial task; paid by transfer, confirmed on WhatsApp |
 | Stage 1 — Remote Mindset Blueprint | ₦70,000 | Capacity |
 | Stage 3 — Async Communication Mastery | ₦70,000 | Capacity |
@@ -130,14 +131,18 @@ Struck-through figures are genuine separate-purchase totals, not invented anchor
 
 ### The Self-Learn credit
 
-The full **₦35,000** paid for the Self-Learn Pack is credited against Remote Job Foundation Training when the buyer upgrades **within 90 days** of purchase. Foundation then costs **₦215,000**.
+The full **₦100,000** paid for the Self-Learn Pack is credited against Remote Job Foundation Training when the buyer upgrades **within 90 days** of purchase. Foundation then costs **₦150,000** more.
 
 - Applies to Foundation Training only — never the Inner Circle
-- One per person, non-transferable, evidenced by the Selar receipt
+- One per person, non-transferable, evidenced by the payment receipt
 - Combines with the instalment route, which changes timing rather than price
 - Always described as a **credit**, never as a discount
 
 This is published on the Self-Learn card, the Self-Learn product page and the comparison page. It is not a concession offered privately during a negotiation.
+
+### What the Self-Learn Pack is
+
+From January 2027 it is a place on the student platform, not a download: the twenty video lessons, the script of each lesson, the stage slides, the workbooks and the templates, for 12 months, on one person's own sign-in. It leaves out an instructor, marking, the certificate, the private audit, the class group, the CV Engine and the Mentorine benefit. In the owner's sheet the person's Role is `Self-Learn`; the server then sends only what the pack includes. The earlier download is now **The Legacy Pack** (₦35,000, its own Paystack page). Its files are sent by hand after payment, and its ₦35,000 credit runs 90 days. People who already bought it keep their files and credit.
 
 ## Partnership — The Mentorine School
 
@@ -174,7 +179,7 @@ There are two routes:
 Depending on the product, the website uses:
 
 - **Paystack** — cards, bank transfer and USSD
-- **Selar** — the Self-Learn Pack
+- **Selar** — *From Intent to Offer*
 - **Business Play Ltd bank transfer** — GTBank 0761646755, receipt confirmed through the official WhatsApp line
 
 Access or download arrives within 24 hours of confirmed payment.
@@ -195,7 +200,7 @@ The site is a static HTML/CSS/JavaScript website hosted on **GitHub Pages** with
 - `/cvbuilder/` — the CV Engine
 - `/fromintenttooffer/` — *From Intent to Offer*, the book
 - `/launch/` — the September 2026 book launch has passed; the page now forwards to `/fromintenttooffer/` (kept so shared links still work, `noindex`, not in the sitemap)
-- `/selflearn/` — the self-paced Stages 1–4 pack
+- `/selflearn/` — the self-paced Stages 1–4 pack: videos, scripts, slides and workbooks on the student platform (unlisted, `noindex`)
 - `/foundationtraining/` — live Foundation Training
 - `/beforeyoupay/` — ten questions to ask any remote job service, with our own answers; keep its prices, refund and 90-day terms the same as the product pages
 - `/remotecv/` — the Remote CV Guide: how to write a CV for a remote role from Nigeria; its example is invented and says so

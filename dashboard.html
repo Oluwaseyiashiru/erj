@@ -36,7 +36,7 @@
 <link href="/appletouchicon.png" rel="apple-touch-icon"/>
 <link href="erj-alive.css?v=20261028b" rel="stylesheet" media="print" onload="this.media='all'"/><noscript><link href="erj-alive.css?v=20261028b" rel="stylesheet"/></noscript>
 <link href="erj-future.css?v=20261122b" rel="stylesheet"/>
-<link href="erj-portal.css?v=20261231a" rel="stylesheet"/>
+<link href="erj-portal.css?v=20270104a" rel="stylesheet"/>
 </head>
 <body>
 <div id="erjNavMount"></div>
@@ -47,7 +47,8 @@
 <section class="box notice" hidden id="nt"></section>
 <div class="tabs" id="tabs" role="tablist"></div>
 <section class="box" id="sb"></section>
-<section class="box"><h2>The live evening class</h2><p>It holds in your WhatsApp class group. Watch the day's video first, then come with your questions and your work.</p><div class="row" id="cg"></div></section>
+<section class="box" id="lv"><h2>The live evening class</h2><p>It holds in your WhatsApp class group. Watch the day's video first, then come with your questions and your work.</p><div class="row" id="cg"></div></section>
+<section class="box" hidden id="sl"><h2>You are on the Self-Learn Pack</h2><p>These are the lessons the live class watches. When one tells you to submit work, or to post in the cohort channel, save that work in your own folder instead, then check it against the lesson script.</p><p>Want a person to mark it? Join Foundation Training within 90 days of buying and the full ₦100,000 is credited, so you pay ₦150,000 more.</p><div class="row"><a class="b" href="https://wa.me/2348032925957?text=UPGRADE%0A%0AI%20am%20on%20the%20Self-Learn%20Pack%20and%20I%20want%20to%20join%20Foundation%20Training%20with%20my%20credit.%0A%0AMy%20email%3A%0AThe%20date%20I%20bought%20it%3A">Ask about upgrading</a></div></section>
 <section class="box" hidden id="mt"><h2>3 months of every course at The Mentorine School</h2><p>It comes with your Foundation Training at no extra cost. Use this same email and your ERJ code there. The 3 months start the first time you activate.</p><div class="row"><a class="b" href="https://thementorineschool.com/access.html?via=erj" rel="noopener" target="_blank">Activate at Mentorine</a></div></section>
 <p style="margin-top:26px">These lessons are for you alone. Please do not record or share them. Your email shows on every video.</p>
 <div class="row"><a class="b" href="https://wa.me/2348032925957?text=Hello%20ERJ%2C%20I%20need%20help%20with%20my%20class%20dashboard.">Get help</a><button class="b" id="out" type="button">Sign out</button></div>
@@ -56,7 +57,7 @@
 <script src="erj-portal.js?v=20261231a"></script>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i);}, esc=ERJP.esc, me, done, cur={s:0,d:0};
+var $=function(i){return document.getElementById(i);}, esc=ERJP.esc, me, done, own=false, cur={s:0,d:0};
 var INFO={1:['Remote Mindset Blueprint','Your personal remote operating system: calendar blocks, KPI sheet, Pomodoro tracker and end-of-day report.'],
 2:['The Digital Toolkit','The Integrated Sprint: a project board with 5 task cards, a linked document and a 2-minute recorded walkthrough.'],
 3:['Async Communication Mastery','5 professional communication assets, ready for day one of a remote role.'],
@@ -194,7 +195,7 @@ function stage(n){ return me.stages[n-1]; }
 function firstDay(n){ for(var d=1;d<=5;d++) if(!has(n,d)) return d; return 1; }
 function head(){
   var paid=me.stages.filter(function(s){return s.paid;}), n=paid.reduce(function(a,s){return a+count(s.n);},0), of=paid.length*5, h=new Date().getHours();
-  $('top').innerHTML='<h1>'+(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+esc(me.name.split(' ')[0]||'there')+'</h1><p>'+esc(me.cohort)+(me.cohort?'. ':'')+(of?n+' of '+of+' days done.':'')+'</p>'+(of?'<div class="bar"><i style="width:'+n/of*100+'%"></i></div>':'')+
+  $('top').innerHTML='<h1>'+(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+esc(me.name.split(' ')[0]||'there')+'</h1><p>'+esc(me.cohort)+(me.cohort?'. ':'')+(of?n+' of '+of+' days done.':'')+(own&&me.ends?' Open until '+new Date(me.ends+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.':'')+'</p>'+(of?'<div class="bar"><i style="width:'+n/of*100+'%"></i></div>':'')+
     (me.role!=='student'?'<div class="row"><a class="b" href="'+ERJP.HOME[me.role]+'">Back to your console</a></div>':'');
 }
 function tabs(){
@@ -206,21 +207,31 @@ function list(){
   $('ct').hidden=count(cur.s)<5;
 }
 function watch(d,start){
-  cur.d=d; var v=stage(cur.s).days[d-1]; $('vt').textContent='Day '+d+': '+v.title;
+  cur.d=d; var v=stage(cur.s).days[d-1]; $('rs').hidden=!v.script; script(false); $('vt').textContent='Day '+d+': '+v.title;
   if(!v.secs) $('vp').innerHTML='<div class="say">This video is coming soon.</div>';
   else if(start) ERJP.play($('vp'),me,cur.s,v);
   else { $('vp').innerHTML='<div class="say"><button class="b go" type="button">Play day '+d+'</button></div>'; $('vp').querySelector('button').onclick=function(){ watch(d,true); }; }
   list();
 }
+function script(open){
+  var t=$('tx'), b=$('rs'), s=cur.s, d=cur.d; t.hidden=!open; b.textContent=open?'Hide the script':'Read the script'; b.setAttribute('aria-expanded',open);
+  if(!open) return;
+  t.innerHTML='<p>Opening the script</p>';
+  ERJP.mine('erj_script',{p_stage:s,p_day:d}).then(function(x){
+    if(cur.s!==s||cur.d!==d) return; if(!x) throw 0;
+    t.innerHTML=x.map(function(p){return '<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>';}).join('');
+  }).catch(function(){ if(cur.s===s&&cur.d===d) t.innerHTML='<p>The script did not open. Check your network, then press the button again.</p>'; });
+}
 function show(n){
   cur.s=n; tabs(); var s=stage(n), b=$('sb'), old=b.querySelector('video'); if(old) old.pause();
   if(!s.open){ b.innerHTML='<h2>Stage '+n+': '+INFO[n][0]+'</h2><p>'+(s.paid?'This stage opens once you mark all five days of the stage before it as done.':'This stage is not on your plan. Message us if you want to add it.')+'</p>'; return; }
   var files=me.items.filter(function(i){return i.stage===n&&i.url&&i.kind!=='Manual';});
-  b.innerHTML='<h2>Stage '+n+': '+INFO[n][0]+'</h2><div class="stage" style="margin-top:16px"><div><div class="vp" id="vp"></div><h3 id="vt" style="margin-top:14px"></h3><div class="row"><button class="b go" id="md" type="button"></button><button class="b" id="fs" type="button">Full screen</button></div><div class="msg" id="sm" role="status"></div></div><ol class="days" id="dl"></ol></div>'+
-    '<div id="ct" hidden><h3>Stage '+n+' is done</h3><div class="row"><button class="b go" id="cb" type="button">Download certificate</button></div></div>'+
+  b.innerHTML='<h2>Stage '+n+': '+INFO[n][0]+'</h2><div class="stage" style="margin-top:16px"><div><div class="vp" id="vp"></div><h3 id="vt" style="margin-top:14px"></h3><div class="row"><button class="b go" id="md" type="button"></button><button class="b" id="fs" type="button">Full screen</button><button class="b" hidden id="rs" type="button" aria-expanded="false" aria-controls="tx">Read the script</button></div><div class="msg" id="sm" role="status"></div><div class="script" hidden id="tx"></div></div><ol class="days" id="dl"></ol></div>'+
+    '<div id="ct" hidden><h3>Stage '+n+' is done</h3><p>'+(own?'Keep everything you built in one folder. That is what you show an employer.':'')+'</p><div class="row"><button class="b go" id="cb" type="button"'+(own?' hidden':'')+'>Download certificate</button></div></div>'+
     (files.length?'<h3 style="margin-top:24px">Workbooks and slides</h3><div class="files">'+files.map(function(i){return '<a target="_blank" rel="noopener" href="'+esc(i.url)+'">'+esc(i.title)+'<small>'+esc(i.note)+'</small></a>';}).join('')+'</div>':'');
   $('vp').oncontextmenu=function(){return false;};
   $('fs').onclick=function(){ ERJP.fullscreen($('vp')); };
+  $('rs').onclick=function(){ script($('tx').hidden); };
   $('dl').onclick=function(e){ var t=e.target.closest('[data-d]'); if(t) watch(+t.dataset.d,true); };
   $('md').onclick=function(){
     var k=cur.s+'.'+cur.d, to=!has(cur.s,cur.d), at={s:cur.s,d:cur.d}; $('md').disabled=true; $('sm').textContent='';
@@ -232,10 +243,11 @@ function show(n){
   watch(firstDay(n),false);
 }
 ERJP.guard().then(function(x){
-  me=x; done=x.done; head(); $('app').hidden=false; $('out').onclick=ERJP.signOut;
+  me=x; done=x.done; own=me.plan==='selflearn'&&me.role==='student'; head(); $('app').hidden=false; $('out').onclick=ERJP.signOut;
   if(me.settings.notice){ $('nt').textContent=me.settings.notice; $('nt').hidden=false; }
   $('cg').innerHTML=me.settings.class_link?'<a class="b go" target="_blank" rel="noopener" href="'+esc(me.settings.class_link)+'">Open the class group</a>':'<a class="b" href="https://wa.me/2348032925957?text=Hello%20ERJ%2C%20please%20send%20me%20the%20link%20to%20my%20class%20group.">Ask for the group link</a>';
-  $('mt').hidden=!(me.role==='student'&&me.stages.every(function(s){return s.paid;}));
+  $('lv').hidden=own; $('sl').hidden=!own;
+  $('mt').hidden=own||!(me.role==='student'&&me.stages.every(function(s){return s.paid;}));
   $('tabs').onclick=function(e){ var t=e.target.closest('[data-s]'); if(t) show(+t.dataset.s); };
   var open=me.stages.filter(function(s){return s.open;}); show((open.filter(function(s){return count(s.n)<5;})[0]||open[0]||{n:1}).n);
 }).catch(function(){ $('ls').textContent='We could not reach the server. Check your network, then refresh this page.'; });
