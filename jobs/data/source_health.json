@@ -104,7 +104,7 @@
   "last_day": "2027-01-02"
  },
  "greenhouse:gitlab": {
-  "read": 242,
+  "read": 240,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2027-01-02"
  },
  "board:MyJobMag": {
-  "read": 50,
+  "read": 48,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
