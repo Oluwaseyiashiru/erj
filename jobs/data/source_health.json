@@ -192,7 +192,7 @@
   "last_day": "2027-01-02"
  },
  "greenhouse:datadog": {
-  "read": 373,
+  "read": 378,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -535,7 +535,7 @@
   "last_day": "2027-01-02"
  },
  "ashby:simplestudy": {
-  "read": 7,
+  "read": 4,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -997,7 +997,7 @@
   "last_day": "2027-01-02"
  },
  "micro1": {
-  "read": 256,
+  "read": 266,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -1093,7 +1093,7 @@
   "last_day": "2027-01-02"
  },
  "workable:snap-dental-labs": {
-  "read": 54,
+  "read": 55,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -1101,7 +1101,7 @@
   "last_day": "2027-01-02"
  },
  "board:MyJobMag": {
-  "read": 48,
+  "read": 49,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -1109,7 +1109,7 @@
   "last_day": "2027-01-02"
  },
  "board:Moledao": {
-  "read": 38,
+  "read": 39,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
@@ -1117,7 +1117,7 @@
   "last_day": "2027-01-02"
  },
  "site:https://www.tezera.ai/j": {
-  "read": 7,
+  "read": 12,
   "error": null,
   "checked": "2027-01-02",
   "quiet_days": 0,
