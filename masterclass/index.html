@@ -212,7 +212,7 @@
 </style>
 <meta content="en_NG" property="og:locale"/>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationEvent", "name": "The Remote Job Launchpad: a free weekly walkthrough of your CV", "description": "A free weekly live walkthrough on WhatsApp. Participants bring their CV, and a remote job advert if they have one, and see where they stand for a remote job under the ERJ Five-Finger Model, with the first thing to fix.", "url": "https://everythingremotejob.com/masterclass/", "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "startDate": "2026-11-14T16:00:00+01:00", "eventSchedule": {"@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Saturday", "startTime": "16:00:00", "scheduleTimezone": "Africa/Lagos", "startDate": "2026-11-14"}, "location": {"@type": "VirtualLocation", "url": "https://everythingremotejob.com/masterclass/"}, "organizer": {"@type": "Organization", "name": "Everything Remote Job", "url": "https://everythingremotejob.com/", "@id": "https://everythingremotejob.com/#organization"}, "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NGN", "availability": "https://schema.org/InStock", "url": "https://everythingremotejob.com/masterclass/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationEvent", "name": "The Remote Job Launchpad: a free weekly walkthrough of your CV", "description": "A free weekly live walkthrough on WhatsApp. Participants bring their CV, and a remote job advert if they have one, and see where they stand for a remote job under the ERJ Five-Finger Model, with the first thing to fix.", "url": "https://everythingremotejob.com/masterclass/", "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "startDate": "2027-01-09T16:00:00+01:00", "eventSchedule": {"@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Saturday", "startTime": "16:00:00", "scheduleTimezone": "Africa/Lagos", "startDate": "2026-11-14"}, "location": {"@type": "VirtualLocation", "url": "https://everythingremotejob.com/masterclass/"}, "organizer": {"@type": "Organization", "name": "Everything Remote Job", "url": "https://everythingremotejob.com/", "@id": "https://everythingremotejob.com/#organization"}, "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NGN", "availability": "https://schema.org/InStock", "url": "https://everythingremotejob.com/masterclass/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://everythingremotejob.com/"}, {"@type": "ListItem", "position": 2, "name": "The Remote Job Launchpad", "item": "https://everythingremotejob.com/masterclass/"}]}</script>
 <style id="erjNavReserve">body{padding-top:63px}@media(min-width:980px){body{padding-top:65px}}
 /* Button labels stay on one line. The type size is NOT reduced to make them
@@ -263,8 +263,8 @@
 </div>
 <div class="mc-count" id="mcCount">
 <div>
-<div class="mc-lbl" id="mcLbl">Next Saturday starts in</div>
-<div class="mc-when" id="mcWhen">Loading…</div>
+<div class="mc-lbl" id="mcLbl">Next Launchpad starts in</div>
+<div class="mc-when" id="mcWhen"><strong>Saturday, 9 January 2027 · 4:00 PM WAT</strong></div>
 </div>
 <div class="mc-blocks">
 <div class="mc-b"><div class="mc-n" id="mcD">–</div><div class="mc-l">Days</div></div>
@@ -394,7 +394,7 @@
 <section class="section-line wrap" id="reserve">
 <div class="cta-panel reveal">
 <span class="live-badge"><span class="live-dot"></span> Free · Every Saturday · 4:00 PM WAT</span>
-<h2 class="cta-h">Save your place for <em>the next Saturday.</em></h2>
+<h2 class="cta-h">Save your place for <em id="ctaDate">Saturday, 9 January.</em></h2>
 <p class="cta-p">Join the WhatsApp event to save your place.</p>
 <div class="zoom-steps">
 <div class="zoom-step">
@@ -444,7 +444,7 @@
 <script>
   /* Weekly countdown: every Saturday 4:00 PM WAT (15:00 UTC). It rolls on to the next Saturday by itself, so no date is ever edited by hand. */
   (function () {
-    var LIVE_MINUTES = 120; /* keep the "live now" state while a session may still be running */
+    var LIVE_MINUTES = 90; /* keep the "live now" state while a session may still be running (about.html uses the same) */
     /* Saturdays with no walkthrough (WAT date, YYYY-MM-DD). While the next Saturday is one of these, the page
        shows a short notice and points people to the free CV Scan instead of the countdown. */
     var SKIP = ['2026-12-26'];
@@ -452,7 +452,7 @@
     var d = document.getElementById('mcD'), h = document.getElementById('mcH'),
         m = document.getElementById('mcM'), s = document.getElementById('mcS'),
         when = document.getElementById('mcWhen'), lbl = document.getElementById('mcLbl'),
-        blocks = document.querySelector('.mc-blocks');
+        blocks = document.querySelector('.mc-blocks'), cta = document.getElementById('ctaDate');
     if (!d) return;
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
     function thisOrNextStart(now) {
@@ -475,7 +475,9 @@
       return w.getUTCDate() + ' ' + MONTHS[w.getUTCMonth()];
     }
     function tick() {
-      var now = Date.now(), start = thisOrNextStart(now);
+      var now = Date.now(), start = thisOrNextStart(now), open = now < start && SKIP.indexOf(watKey(start)) === -1;
+      var place = open ? 'Saturday, ' + dayMonth(start) + '.' : 'the next Saturday.';
+      if (cta && cta.textContent !== place) cta.textContent = place;
       if (SKIP.indexOf(watKey(start)) !== -1) {
         lbl.textContent = 'No walkthrough this Saturday';
         when.innerHTML = '<strong>There is no walkthrough on Saturday, ' + dayMonth(start) + '.</strong> <a href="../cvscan/">Scan your CV free</a> today, and join us next Saturday.';
@@ -489,7 +491,7 @@
         return;
       }
       if (blocks) blocks.style.display = '';
-      lbl.textContent = 'Next Saturday starts in';
+      lbl.textContent = 'Next Launchpad starts in';
       when.innerHTML = '<strong>' + label(start) + '</strong>';
       var diff = start - now;
       d.textContent = pad(Math.floor(diff / 86400000));
